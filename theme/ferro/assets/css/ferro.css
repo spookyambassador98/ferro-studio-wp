@@ -240,6 +240,7 @@ html.js:not(.is-returning):not(.reduced-motion):not(.is-transit) .ferro-preloade
 	position: fixed; inset: 0 0 auto; z-index: 50; margin: 0 !important;
 	transition: transform .7s var(--ease-out), background-color .5s, backdrop-filter .5s;
 }
+@media (min-width: 601px) { .admin-bar :is(.ferro-header-wrap, .ferro-progress) { top: var(--wp-admin--admin-bar--height, 0px); } }
 .ferro-header-wrap.is-hidden { transform: translateY(-110%); }
 .ferro-header-wrap.is-scrolled { background: var(--f-glass); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); }
 .ferro-header { padding: 14px var(--g); gap: 1rem; min-height: var(--header-h); }
@@ -540,7 +541,7 @@ html:not(.js) .ferro-cycle em { word-spacing: -.2em; }
 	.ferro-index__row::before { display: none; }
 	.ferro-index__img { display: block; grid-row: span 2; margin: 0; }
 	.ferro-index__img img { width: 4.6rem; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
-	.ferro-index__name { font-size: 1.7rem !important; }
+	.ferro-index__name { font-size: 1.7rem !important; grid-row: 1; grid-column: 2; }
 	.ferro-index__tags { display: none; }
 	.ferro-index__client { grid-column: 2 / span 2; }
 	.ferro-index__year { grid-row: 1; grid-column: 3; }
