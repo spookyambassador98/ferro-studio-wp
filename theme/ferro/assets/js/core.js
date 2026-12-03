@@ -2,7 +2,7 @@
  * FERRO motion core.
  *
  * - Registers GSAP plugins and the brand easings.
- * - Runs Lenis smooth scroll from gsap.ticker so Lenis and ScrollTrigger share ONE RAF loop.
+ * - Keeps native scrolling (no smooth-scroll library) and tracks scroll velocity.
  * - Exposes a tiny event bus and the "entered" promise (resolved when the
  *   preloader / page curtain has revealed the page) that hero animations await.
  *
@@ -21,7 +21,6 @@
 		touch: matchMedia( '(hover: none), (pointer: coarse)' ).matches,
 		mobile: () => innerWidth < 782,
 		modules: [],
-		lenis: null,
 		velocity: 0,
 
 		/** Bus */
@@ -53,8 +52,9 @@
 		},
 
 		scrollTo( target, opts = {} ) {
-			if ( Ferro.lenis ) Ferro.lenis.scrollTo( target, { duration: 1.6, easing: ( t ) => 1 - Math.pow( 1 - t, 4 ), ...opts } );
-			else ( typeof target === 'number' ? window.scrollTo( 0, target ) : document.querySelector( target )?.scrollIntoView() );
+			const behavior = Ferro.reduced ? 'auto' : 'smooth';
+			if ( typeof target === 'number' ) window.scrollTo( { top: target, behavior, ...opts } );
+			else document.querySelector( target )?.scrollIntoView( { behavior, block: 'start' } );
 		},
 	} );
 
@@ -74,25 +74,18 @@
 			return true;
 		}
 
-		// Smooth scroll — skipped on touch devices (native momentum feels better there).
-		if ( window.Lenis && ! Ferro.touch ) {
-			const lenis = ( Ferro.lenis = new window.Lenis( { lerp: 0.085, wheelMultiplier: 1, smoothWheel: true } ) );
-			lenis.on( 'scroll', ( l ) => {
-				Ferro.velocity = l.velocity;
-				ScrollTrigger.update();
-			} );
-			gsap.ticker.add( ( t ) => lenis.raf( t * 1000 ) );
-			gsap.ticker.lagSmoothing( 0 );
-		} else {
-			// Native scroll still reports velocity for the marquee / shader.
-			let last = scrollY, lastT = performance.now();
-			addEventListener( 'scroll', () => {
-				const now = performance.now();
-				Ferro.velocity = ( ( scrollY - last ) / Math.max( 1, now - lastT ) ) * 16;
-				last = scrollY; lastT = now;
-			}, { passive: true } );
-			gsap.ticker.add( () => ( Ferro.velocity *= 0.9 ) );
-		}
+		// Native scroll on every device: no scroll hijacking, so wheel, trackpad,
+		// keyboard, scrollbar, anchors and iframes (WordPress Playground) behave
+		// exactly as the visitor expects. We only measure velocity for effects.
+		ScrollTrigger.config( { ignoreMobileResize: true } );
+		let last = scrollY, lastT = performance.now();
+		addEventListener( 'scroll', () => {
+			const now = performance.now();
+			const v = ( ( scrollY - last ) / Math.max( 1, now - lastT ) ) * 16;
+			Ferro.velocity = Math.max( -60, Math.min( 60, v ) );
+			last = scrollY; lastT = now;
+		}, { passive: true } );
+		gsap.ticker.add( () => ( Ferro.velocity *= 0.9 ) );
 		return true;
 	};
 } )();

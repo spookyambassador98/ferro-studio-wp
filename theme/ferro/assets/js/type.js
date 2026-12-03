@@ -1,15 +1,13 @@
 /**
- * Living type.
+ * Kinetic type helpers.
  *
- * 1. Liquid letters — the display face (Roboto Flex) is variable in weight
- *    and width. Letters near the magnet (cursor) swell and widen, as if the
- *    metal were pulled toward it; on touch screens an invisible magnet
- *    sweeps across the line on its own. Used by the hero title and any
- *    heading with the class "ferro-liquid-type".
+ * 1. Word cycler — inside any heading with the class "ferro-cycle", the
+ *    <em> holds several words separated by " / " (editors type them right in
+ *    the block editor). The words then flip through a slot, one by one, and
+ *    the slot's width eases to fit each word.
  *
  * 2. Departure-board scramble — mono labels shuffle through random glyphs
- *    before settling, when they enter the screen and on hover for nav and
- *    buttons.
+ *    before settling, when they reach the screen and on hover for nav links.
  */
 ( function ( Ferro ) {
 	'use strict';
@@ -42,92 +40,69 @@
 		} );
 	};
 
-	/**
-	 * Liquid letters for an array of char elements (from SplitText).
-	 * Base weight/width are read from CSS so editors' choices are kept.
-	 */
-	Ferro.liquidType = function ( host, chars ) { // eslint-disable-line no-param-reassign
-		if ( Ferro.reduced || ! chars.length ) return;
-		if ( host._liquid ) return host._liquid( chars ); // re-split on resize
+	/** Build the slot for one <em>. Runs before SplitText, which then ignores it. */
+	function buildCycle( em ) {
+		const words = em.textContent.split( '/' ).map( ( w ) => w.trim() ).filter( Boolean );
+		if ( words.length < 2 ) return;
+		em.classList.add( 'ferro-cycle__slot' );
+		em.setAttribute( 'aria-hidden', 'true' );
+		em.innerHTML = '<span class="ferro-cycle__track">' + [ ...words, words[ 0 ] ].map( ( w ) => `<span class="ferro-cycle__word">${ w.replace( /</g, '&lt;' ) }</span>` ).join( '' ) + '</span>';
+		const sr = document.createElement( 'span' );
+		sr.className = 'screen-reader-text';
+		sr.textContent = words.join( ', ' );
+		em.after( sr );
+		if ( Ferro.reduced ) return;
+
 		const { gsap } = window;
-		const cs = getComputedStyle( host );
-		const baseW = parseFloat( cs.fontWeight ) || 700;
-		const baseS = parseFloat( cs.fontStretch ) || 100;
-		const maxW = Math.min( 1000, baseW + 240 );
-		const maxS = Math.min( 151, baseS + 26 );
-		let centres = [];
-		const measure = () => {
-			chars.forEach( ( c ) => { c.style.fontWeight = ''; c.style.fontStretch = ''; } );
-			const hr = host.getBoundingClientRect();
-			centres = chars.map( ( c ) => {
-				const r = c.getBoundingClientRect();
-				return [ r.left - hr.left + r.width / 2, r.top - hr.top + r.height / 2 ];
-			} );
+		const track = em.firstElementChild;
+		const items = Array.from( track.children );
+		const widths = () => items.map( ( w ) => w.getBoundingClientRect().width );
+		let w = widths();
+		gsap.set( em, { width: w[ 0 ] } );
+		addEventListener( 'resize', () => { w = widths(); gsap.set( em, { width: w[ i % words.length ] } ); } );
+		document.fonts?.ready.then( () => { w = widths(); gsap.set( em, { width: w[ i % words.length ] } ); } );
+
+		let i = 0;
+		const step = () => {
+			i++;
+			const tl = gsap.timeline();
+			tl.to( track, { yPercent: ( -100 / items.length ) * i, duration: 0.9, ease: 'expo.inOut' } )
+				.to( em, { width: w[ i % words.length ], duration: 0.9, ease: 'expo.inOut' }, 0 );
+			if ( i === words.length ) {
+				tl.add( () => { i = 0; gsap.set( track, { yPercent: 0 } ); } );
+			}
 		};
-		measure();
-		host._liquid = ( next ) => { chars = next; cur.length = 0; next.forEach( () => cur.push( 0 ) ); measure(); };
-		addEventListener( 'resize', () => gsap.delayedCall( 0.2, measure ) );
-		document.fonts?.ready.then( measure );
-
-		const m = { x: -9999, y: -9999, tx: -9999, ty: -9999, last: 0 };
-		addEventListener( 'pointermove', ( e ) => { m.tx = e.clientX; m.ty = e.clientY; m.last = performance.now(); }, { passive: true } );
-		const cur = chars.map( () => 0 );
-		let visible = true;
-		new IntersectionObserver( ( [ en ] ) => ( visible = en.isIntersecting ) ).observe( host );
-
-		gsap.ticker.add( () => {
-			if ( ! visible ) return;
-			const hr = host.getBoundingClientRect();
-			const idle = Ferro.touch || performance.now() - m.last > 2500;
-			let mx, my;
-			if ( idle ) {
-				// A slow autonomous magnet sweeps along the lines.
-				const t = performance.now() / 1000;
-				mx = hr.width * ( 0.5 + 0.55 * Math.sin( t * 0.55 ) );
-				my = hr.height * ( 0.5 + 0.45 * Math.sin( t * 0.9 ) );
-			} else {
-				mx = m.tx - hr.left;
-				my = m.ty - hr.top;
-			}
-			m.x += ( mx - m.x ) * 0.12;
-			m.y += ( my - m.y ) * 0.12;
-			const reach = Math.max( 140, hr.height * 0.45 );
-			for ( let i = 0; i < chars.length; i++ ) {
-				const c = centres[ i ];
-				if ( ! c ) continue;
-				const d = Math.hypot( c[ 0 ] - m.x, ( c[ 1 ] - m.y ) * 1.4 );
-				const target = Math.exp( -( d * d ) / ( 2 * reach * reach ) );
-				cur[ i ] += ( target - cur[ i ] ) * 0.18;
-				const v = cur[ i ];
-				if ( v < 0.002 && ! chars[ i ].style.fontWeight ) continue;
-				chars[ i ].style.fontWeight = ( baseW + ( maxW - baseW ) * v ).toFixed( 0 );
-				chars[ i ].style.fontStretch = ( baseS + ( maxS - baseS ) * v ).toFixed( 1 ) + '%';
-			}
-		} );
-	};
+		let timer = null;
+		const start = () => { if ( ! timer ) timer = setInterval( step, 2400 ); };
+		const stop = () => { clearInterval( timer ); timer = null; };
+		Ferro.entered.then( () => setTimeout( start, 1400 ) );
+		// Pause off-screen and in background tabs.
+		new IntersectionObserver( ( [ e ] ) => ( e.isIntersecting && Ferro._entered ? start() : stop() ) ).observe( em );
+		document.addEventListener( 'visibilitychange', () => ( document.hidden ? stop() : start() ) );
+	}
 
 	Ferro.module( 'type', function () {
+		document.querySelectorAll( '.ferro-cycle em' ).forEach( buildCycle );
 		if ( Ferro.reduced ) return;
 		const { ScrollTrigger } = window;
 		const $ = ( s ) => Array.from( document.querySelectorAll( s ) );
 
 		// Labels shuffle in as they reach the screen.
-		$( '.is-style-ferro-label, .ferro-meta__v, .ferro-tags li, .ferro-fluid__hint span, .ferro-footer__bar p' ).forEach( ( el ) => {
+		$( '.is-style-ferro-label, .ferro-meta__v, .ferro-tags li, .ferro-hero__hint span, .ferro-footer__bar p' ).forEach( ( el ) => {
 			if ( el.children.length ) return;
-			const inHero = el.closest( '.ferro-hero' );
-			if ( inHero ) {
-				Ferro.entered.then( () => Ferro.scramble( el, { delay: 0.5 + Math.random() * 0.5, duration: 1.1 } ) );
+			if ( el.closest( '.ferro-hero' ) ) {
+				Ferro.entered.then( () => Ferro.scramble( el, { delay: 0.4 + Math.random() * 0.5, duration: 1 } ) );
 				return;
 			}
 			ScrollTrigger.create( { trigger: el, start: 'top 92%', once: true, onEnter: () => Ferro.scramble( el ) } );
 		} );
 
-		// Nav links and mono buttons shuffle on hover (desktop only).
+		// Nav links and filters shuffle on hover (desktop only).
 		if ( ! Ferro.touch ) {
 			document.addEventListener( 'pointerover', ( e ) => {
-				const a = e.target.closest?.( '.ferro-nav .wp-block-navigation-item__label, .ferro-nav a.wp-block-navigation-item__content, .ferro-filter a, .ferro-index__cta' );
+				const a = e.target.closest?.( '.ferro-nav a.wp-block-navigation-item__content, .ferro-filter a' );
 				if ( ! a ) return;
-				const leaf = a.children.length ? a.querySelector( '.wp-block-navigation-item__label' ) : a;
+				const leaf = a.querySelector( '.wp-block-navigation-item__label' ) || ( a.children.length ? null : a );
 				if ( leaf ) Ferro.scramble( leaf, { duration: 0.45 } );
 			} );
 		}

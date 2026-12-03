@@ -1,17 +1,18 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"ferro-header-wrap"} /-->
 
 <!-- wp:group {"tagName":"main","anchor":"main","className":"ferro-main ferro-404","layout":{"type":"default"}} -->
-<main id="main" class="wp-block-group ferro-main ferro-404"><!-- wp:ferro/ferrofluid {"align":"full","intensity":1.6} -->
+<main id="main" class="wp-block-group ferro-main ferro-404"><!-- wp:group {"tagName":"section","align":"full","className":"ferro-404__stage","layout":{"type":"default"}} -->
+<section class="wp-block-group alignfull ferro-404__stage">
 <!-- wp:paragraph {"className":"is-style-ferro-label"} -->
-<p class="is-style-ferro-label">(404) Страница растеклась</p>
+<p class="is-style-ferro-label">(404) Страница не найдена</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":1,"className":"ferro-giant is-style-ferro-chars"} -->
-<h1 class="wp-block-heading ferro-giant is-style-ferro-chars">404</h1>
+<!-- wp:heading {"level":1,"className":"ferro-giant is-style-ferro-chars ferro-drift"} -->
+<h1 class="wp-block-heading ferro-giant is-style-ferro-chars ferro-drift">404</h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Такой страницы нет — или она утекла. Попробуйте поиск или вернитесь на главную.</p>
+<p>Такой страницы нет — или её переименовали. Попробуйте поиск или вернитесь на главную.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:search {"label":"Поиск","showLabel":false,"placeholder":"Что ищем?","buttonText":"Найти","className":"ferro-search"} /-->
@@ -21,7 +22,8 @@
 <div class="wp-block-button is-style-ferro-magnet"><a class="wp-block-button__link wp-element-button" href="/">На главную</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons -->
-<!-- /wp:ferro/ferrofluid --></main>
+</section>
+<!-- /wp:group --></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer","className":"ferro-footer-wrap"} /-->

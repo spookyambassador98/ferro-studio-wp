@@ -88,3 +88,17 @@ add_filter( 'woocommerce_get_country_locale_default', function ( $locale ) {
 	}
 	return $locale;
 } );
+
+/**
+ * Fill gaps in the official Russian WooCommerce language pack (strings it
+ * ships untranslated, so the cart would show English on a Russian site).
+ */
+add_filter( 'gettext_woocommerce', function ( $translation, $text ) {
+	static $ru = array(
+		'Your cart is empty' => 'Корзина пуста',
+	);
+	if ( $translation === $text && isset( $ru[ $text ] ) && str_starts_with( determine_locale(), 'ru' ) ) {
+		return $ru[ $text ];
+	}
+	return $translation;
+}, 10, 2 );

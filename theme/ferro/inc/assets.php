@@ -3,12 +3,12 @@
  * Styles and scripts. Every file is local to the theme — no CDN, no Google.
  *
  * Motion layer (assets/js) is plain, readable ES2020 split by responsibility:
- *   core.js        GSAP registration, Lenis on gsap.ticker (ONE RAF loop), ready-bus
- *   preloader.js   counter 000→100, wordmark through masks, liquid drain
- *   curtain.js     liquid page transitions between any two URLs
- *   ferrofluid.js  raw WebGL ferrofluid that grows spikes toward the cursor
- *   scroll.js      scroll choreography (pour-out hero, pins, stacks, marquee…)
- *   interaction.js cursor, magnetic buttons, tilt, ripple images, gooey nav
+ *   core.js        GSAP registration, native-scroll velocity, ready-bus
+ *   preloader.js   counter 000→100, wordmark through masks, shutters lift
+ *   curtain.js     shutter page transitions between any two URLs
+ *   type.js        word cycler + departure-board label scramble
+ *   scroll.js      scroll choreography (no pinning: drifting type, reveals, reel…)
+ *   interaction.js cursor, magnetic buttons, tilt, nav pill, index preview
  *   ui.js          theme ink-drop toggle, clock, contact form send-off
  *
  * @package ferro
@@ -30,13 +30,12 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_register_script( 'gsap-splittext', "$uri/vendor/SplitText.min.js", array( 'gsap' ), '3.15.1', $arg );
 	wp_register_script( 'gsap-customease', "$uri/vendor/CustomEase.min.js", array( 'gsap' ), '3.15.1', $arg );
 	wp_register_script( 'gsap-flip', "$uri/vendor/Flip.min.js", array( 'gsap' ), '3.15.1', $arg );
-	wp_register_script( 'lenis', "$uri/vendor/lenis.min.js", array(), '1.3.30', $arg );
 
-	wp_register_script( 'ferro-core', "$uri/js/core.js", array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'gsap-customease', 'gsap-flip', 'lenis' ), $v, $arg );
-	foreach ( array( 'preloader', 'curtain', 'ambient', 'ferrofluid', 'type', 'scroll', 'interaction', 'ui' ) as $mod ) {
+	wp_register_script( 'ferro-core', "$uri/js/core.js", array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'gsap-customease', 'gsap-flip' ), $v, $arg );
+	foreach ( array( 'preloader', 'curtain', 'type', 'scroll', 'interaction', 'ui' ) as $mod ) {
 		wp_register_script( "ferro-$mod", "$uri/js/$mod.js", array( 'ferro-core' ), $v, $arg );
 	}
-	wp_enqueue_script( 'ferro-app', "$uri/js/app.js", array( 'ferro-preloader', 'ferro-curtain', 'ferro-ambient', 'ferro-ferrofluid', 'ferro-type', 'ferro-scroll', 'ferro-interaction', 'ferro-ui' ), $v, $arg );
+	wp_enqueue_script( 'ferro-app', "$uri/js/app.js", array( 'ferro-preloader', 'ferro-curtain', 'ferro-type', 'ferro-scroll', 'ferro-interaction', 'ferro-ui' ), $v, $arg );
 
 	wp_add_inline_script( 'ferro-core', 'window.FERRO_CONFIG = ' . wp_json_encode( array(
 		'home'     => home_url( '/' ),

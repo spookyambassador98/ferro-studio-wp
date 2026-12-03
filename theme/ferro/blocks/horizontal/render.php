@@ -1,6 +1,6 @@
 <?php
 /**
- * Horizontal pinned passage. $content = panels.
+ * Horizontal strip (native swipe / drag, no pinning). $content = panels.
  *
  * @package ferro
  */

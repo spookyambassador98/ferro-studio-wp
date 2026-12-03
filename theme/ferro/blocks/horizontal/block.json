@@ -2,10 +2,10 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "ferro/horizontal",
-	"title": "Горизонтальный проезд",
+	"title": "Горизонтальная лента",
 	"category": "ferro",
 	"icon": "slides",
-	"description": "Закреплённая сцена: вложенные панели едут горизонтально, пока страница скроллится вниз. На телефоне — свайп-лента.",
+	"description": "Лента панелей, которую листают вбок: свайпом на телефоне, колесом или перетаскиванием на компьютере. Страница не залипает.",
 	"textdomain": "ferro",
 	"attributes": {},
 	"supports": {

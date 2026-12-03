@@ -1,15 +1,14 @@
 /* Editor-only adjustments: show final states (no JS motion in the editor). */
 .editor-styles-wrapper { background: var(--f-bg); color: var(--f-fg); }
-.editor-styles-wrapper .ferro-hero__title,
-.editor-styles-wrapper .ferro-hero__meta,
-.editor-styles-wrapper .ferro-404 .ferro-giant { mix-blend-mode: normal; color: var(--f-fg); }
-.editor-styles-wrapper .ferro-fluid.is-editor { min-height: 70vh; }
-.editor-styles-wrapper .ferro-fluid__poster { opacity: .55; }
-.editor-styles-wrapper .ferro-hscroll__track { width: auto; overflow-x: auto; }
+.editor-styles-wrapper .ferro-hero { min-height: 70vh; }
+.editor-styles-wrapper .ferro-hero__side { position: relative; top: 0; width: auto; }
+.editor-styles-wrapper .ferro-cycle em { white-space: normal; }
+.editor-styles-wrapper .ferro-reel .wp-block-query { display: block; width: auto; }
+.editor-styles-wrapper .ferro-reel__row { flex-wrap: wrap; }
 .editor-styles-wrapper .ferro-hscroll__track > .block-editor-block-list__layout { display: flex; }
-.editor-styles-wrapper .ferro-panel { min-height: 60vh; }
+.editor-styles-wrapper .ferro-panel { min-height: 40vh; }
 .editor-styles-wrapper .is-style-ferro-stack > li { position: relative; top: 0; }
-.editor-styles-wrapper .ferro-flood__word { font-size: 12vw !important; }
+.editor-styles-wrapper .ferro-cta__band { transform: none; }
 .editor-styles-wrapper .ferro-marquee__row + .ferro-marquee__row { display: none; }
 .editor-styles-wrapper :is(.is-style-ferro-reveal, .is-style-ferro-chars) { visibility: visible !important; animation: none !important; }
 .editor-styles-wrapper .ferro-header-wrap { position: relative; }

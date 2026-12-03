@@ -6,7 +6,7 @@
 		"demo": "wp-playground-cli server --mount=./theme/ferro:/wordpress/wp-content/themes/ferro --blueprint=./blueprint.json --port=9400",
 		"env:start": "wp-env start",
 		"env:stop": "wp-env stop",
-		"zip": "cd theme && zip -qr ../ferro.zip ferro -x '*.DS_Store' && echo 'ferro.zip ready'"
+		"zip": "rm -f ferro.zip && cd theme && zip -qr ../ferro.zip ferro -x '*.DS_Store' && echo 'ferro.zip ready'"
 	},
 	"devDependencies": {
 		"@wordpress/env": "^12.3.0",

@@ -67,7 +67,7 @@ function ferro_seed_demo() {
 
 	// Basics.
 	update_option( 'blogname', 'FERRO' );
-	update_option( 'blogdescription', 'Жидкая веб-студия' );
+	update_option( 'blogdescription', 'Веб-студия: сайты и магазины на WordPress' );
 	update_option( 'permalink_structure', '/%postname%/' );
 	update_option( 'timezone_string', 'Europe/Moscow' );
 	// Russian admin + WooCommerce strings (language packs are installed by the blueprint / `wp language`).
@@ -178,12 +178,12 @@ function ferro_seed_demo() {
 		}
 
 		$products = array(
-			array( 'monolith', 'Monolith', 'themes', 7900, null, 'Блочная тема для брендов и студий: огромная типографика, жидкие переходы и 40 паттернов. Всё редактируется в Gutenberg.' ),
-			array( 'liquid-motion', 'Liquid Motion Kit', 'motion', 4900, 3900, 'GSAP-хореография в одном файле: 24 пресета скролла, SplitText-появления, пины и горизонтальные проезды.' ),
+			array( 'monolith', 'Monolith', 'themes', 7900, null, 'Блочная тема для брендов и студий: огромная типографика, переходы-шторки и 40 паттернов. Всё редактируется в Gutenberg.' ),
+			array( 'liquid-motion', 'Liquid Motion Kit', 'motion', 4900, 3900, 'GSAP-хореография в одном файле: 24 пресета скролла, SplitText-появления, смена слов и бегущие строки.' ),
 			array( 'ferro-ui', 'Ferro UI Kit', 'ui', 3500, null, 'Figma-кит на 300 компонентов, связанный с theme.json: токены, сетки, тёмная и светлая тема.' ),
 			array( 'magnet-cursor', 'Magnet Cursor', 'motion', 1900, null, 'Физический курсор с инерцией, магнитные кнопки и контекстные подписи. 3 КБ, без зависимостей.' ),
-			array( 'ink-transitions', 'Ink Transitions', 'motion', 2900, null, 'Жидкие переходы между страницами WordPress: SVG-занавес, чернильная капля и шумовое растворение.' ),
-			array( 'studio-starter', 'Studio Starter', 'themes', 12900, null, 'Эта самая тема FERRO: студийный сайт + магазин на WooCommerce. Шейдер, прелоадер, все блоки.' ),
+			array( 'ink-transitions', 'Ink Transitions', 'motion', 2900, null, 'Переходы между страницами WordPress: шторки-колонны, маски и заливка цветом с подписью следующей страницы.' ),
+			array( 'studio-starter', 'Studio Starter', 'themes', 12900, null, 'Эта самая тема FERRO: студийный сайт + магазин на WooCommerce. Прелоадер, переходы-шторки, все блоки.' ),
 		);
 		$images = array( 'monolith' => 'monolith', 'liquid-motion' => 'motion', 'ferro-ui' => 'uikit', 'magnet-cursor' => 'cursor', 'ink-transitions' => 'ink', 'studio-starter' => 'starter' );
 		foreach ( $products as $i => $p ) {

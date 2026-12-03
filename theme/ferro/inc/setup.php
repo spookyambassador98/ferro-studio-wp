@@ -34,17 +34,18 @@ add_action( 'init', function () {
 			'ferro-reveal'  => __( 'Reveal: lines rise', 'ferro' ),
 			'ferro-chars'   => __( 'Reveal: letters rise', 'ferro' ),
 			'ferro-outline' => __( 'Outline', 'ferro' ),
+			'ferro-drift'   => __( 'Drifts sideways on scroll', 'ferro' ),
 		),
 		'core/paragraph' => array(
 			'ferro-fill'    => __( 'Scroll fill (word by word)', 'ferro' ),
 			'ferro-label'   => __( 'Index label (mono)', 'ferro' ),
 		),
 		'core/image'     => array(
-			'ferro-liquid'  => __( 'Liquid (mask reveal + ripple on hover)', 'ferro' ),
+			'ferro-liquid'  => __( 'Shutter reveal on scroll', 'ferro' ),
 			'ferro-parallax' => __( 'Parallax', 'ferro' ),
 		),
 		'core/button'    => array(
-			'ferro-magnet'  => __( 'Magnet (liquid fill)', 'ferro' ),
+			'ferro-magnet'  => __( 'Signal (filled)', 'ferro' ),
 			'ferro-ghost'   => __( 'Ghost', 'ferro' ),
 		),
 		'core/group'     => array(
@@ -52,7 +53,7 @@ add_action( 'init', function () {
 			'ferro-stagger' => __( 'Children reveal in stagger', 'ferro' ),
 		),
 		'core/post-template' => array(
-			'ferro-stack'   => __( 'Stacking cards (pinned)', 'ferro' ),
+			'ferro-stack'   => __( 'Stacking cards (sticky)', 'ferro' ),
 		),
 		'core/separator' => array(
 			'ferro-draw'    => __( 'Draws on scroll', 'ferro' ),

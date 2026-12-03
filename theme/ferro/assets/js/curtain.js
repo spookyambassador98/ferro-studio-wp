@@ -1,20 +1,14 @@
 /**
- * Liquid page transitions for a classic multi-page WordPress site.
+ * Shutter page transitions for a classic multi-page WordPress site.
  *
- * Leaving: two SVG sheets (magnet, then bone) rise with a bulging top edge
- * (we tween the path's `d`), the destination's name rises through a mask,
- * then the browser navigates normally — URLs, SEO, WooCommerce forms and
- * caching are untouched.
+ * Leaving: five columns shoot up from the floor in a quick stagger, the
+ * destination's name rises through a mask, then the browser navigates
+ * normally — URLs, SEO, WooCommerce forms and caching are untouched.
  * Arriving: the page boots already covered (class set in <head>) and the
- * sheet drains downward with a sagging edge.
+ * columns lift away one after another.
  */
 ( function ( Ferro ) {
 	'use strict';
-
-	const EMPTY_BOTTOM = 'M0 100H100V100Q50 100 0 100Z';
-	const BULGE_UP = 'M0 100H100V45Q50 -5 0 45Z';
-	const FULL = 'M0 100H100V0Q50 0 0 0Z';
-	const SAG = 'M0 100H100V55Q50 105 0 55Z';
 
 	function eligible( a, e ) {
 		if ( ! a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey ) return false;
@@ -35,32 +29,30 @@
 		const { gsap } = window;
 		const root = document.querySelector( '.ferro-curtain' );
 		if ( ! root ) return;
-		const a = root.querySelector( '.ferro-curtain__a' );
-		const b = root.querySelector( '.ferro-curtain__b' );
+		const cols = root.querySelectorAll( '.ferro-shutters i' );
 		const label = root.querySelector( '.ferro-curtain__label .ferro-mask > span' );
 		const html = document.documentElement;
+		const reset = () => {
+			gsap.set( cols, { scaleY: 0 } );
+			gsap.set( label, { yPercent: 110 } );
+			root.classList.remove( 'is-busy' );
+		};
 
 		/* Arrive ---------------------------------------------------------- */
 		if ( html.classList.contains( 'is-transit' ) ) {
 			try { sessionStorage.removeItem( 'ferro:transit' ); } catch ( e ) {}
-			gsap.set( b, { attr: { d: FULL } } );
+			gsap.set( cols, { scaleY: 1, transformOrigin: '50% 0%' } );
 			html.classList.remove( 'is-transit' );
 			root.classList.add( 'is-busy' );
 			gsap.timeline( { delay: 0.05, onComplete: () => root.classList.remove( 'is-busy' ) } )
-				.add( () => Ferro.enter(), 0.15 )
-				.to( b, { attr: { d: SAG }, duration: 0.5, ease: 'power2.in' } )
-				.to( b, { attr: { d: 'M0 100H100V100Q50 100 0 100Z' }, duration: 0.6, ease: 'power3.out' } );
+				.add( () => Ferro.enter(), 0.1 )
+				.to( cols, { scaleY: 0, duration: 0.7, ease: 'expo.inOut', stagger: { each: 0.05, from: 'start' } } );
+		} else {
+			reset();
 		}
 
 		// Back/forward cache: never come back to a covered page.
-		addEventListener( 'pageshow', ( e ) => {
-			if ( e.persisted ) {
-				gsap.set( [ a, b ], { attr: { d: EMPTY_BOTTOM } } );
-				gsap.set( label, { yPercent: 110 } );
-				root.classList.remove( 'is-busy' );
-				Ferro.lenis?.start();
-			}
-		} );
+		addEventListener( 'pageshow', ( e ) => { if ( e.persisted ) reset(); } );
 
 		if ( Ferro.reduced ) return;
 
@@ -80,16 +72,16 @@
 			const text = ( link.dataset.transitionLabel || link.textContent || '' ).replace( /[↗→←↑↓]/g, '' ).trim().slice( 0, 28 );
 			label.textContent = text || 'FERRO';
 			root.classList.add( 'is-busy' );
-			Ferro.lenis?.stop();
 			try { sessionStorage.setItem( 'ferro:transit', '1' ); } catch ( err ) {}
 
-			gsap.timeline( { onComplete: () => ( location.href = link.href ) } )
-				.set( [ a, b ], { attr: { d: EMPTY_BOTTOM } } )
-				.to( a, { attr: { d: BULGE_UP }, duration: 0.45, ease: 'power2.in' } )
-				.to( a, { attr: { d: FULL }, duration: 0.45, ease: 'power3.out' } )
-				.to( b, { attr: { d: BULGE_UP }, duration: 0.45, ease: 'power2.in' }, 0.14 )
-				.to( b, { attr: { d: FULL }, duration: 0.45, ease: 'power3.out' }, '>' )
-				.fromTo( label, { yPercent: 110 }, { yPercent: 0, duration: 0.6, ease: 'expo.out' }, 0.55 );
+			let gone = false;
+			const go = () => { if ( ! gone ) { gone = true; location.href = link.href; } };
+			gsap.timeline( { onComplete: go } )
+				.set( cols, { transformOrigin: '50% 100%' } )
+				.to( cols, { scaleY: 1, duration: 0.6, ease: 'expo.inOut', stagger: { each: 0.05, from: 'end' } } )
+				.fromTo( label, { yPercent: 110 }, { yPercent: 0, duration: 0.5, ease: 'expo.out' }, 0.45 )
+				.to( {}, { duration: 0.1 } );
+			setTimeout( go, 1600 ); // never strand the visitor
 		} );
 
 		// Warm the next page while the curtain runs.

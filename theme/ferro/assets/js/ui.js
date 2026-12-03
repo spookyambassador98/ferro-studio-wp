@@ -68,12 +68,9 @@
 				status.textContent = json.data.message;
 				form.classList.add( 'is-sent' );
 				if ( Ferro.reduced ) return;
-				const disp = document.querySelector( '#ferro-melt feDisplacementMap' );
-				const o = { s: 0 };
 				gsap.timeline()
-					.to( o, { s: 90, duration: 1, ease: 'power2.in', onUpdate: () => disp.setAttribute( 'scale', o.s ) } )
-					.to( $( '.ferro-form__set', form ), { autoAlpha: 0, y: 30, duration: 0.6 }, 0.4 )
-					.fromTo( form.querySelector( '.ferro-form__stamp' ), { scale: 2.4, autoAlpha: 0, rotate: -40 }, { scale: 1, autoAlpha: 1, rotate: -14, duration: 0.7, ease: 'back.out(2.2)' }, 0.75 );
+					.to( $( '.ferro-form__set', form ), { autoAlpha: 0, yPercent: -20, duration: 0.6, ease: 'expo.in', stagger: 0.06 }, 0 )
+					.fromTo( form.querySelector( '.ferro-form__stamp' ), { scale: 2.4, autoAlpha: 0, rotate: -40 }, { scale: 1, autoAlpha: 1, rotate: -14, duration: 0.7, ease: 'back.out(2.2)' }, 0.55 );
 			} catch ( err ) {
 				status.textContent = err.message;
 				btn.disabled = false;

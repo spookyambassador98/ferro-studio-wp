@@ -1,15 +1,15 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"ferro-header-wrap"} /-->
 
 <!-- wp:group {"tagName":"main","anchor":"main","className":"ferro-main","layout":{"type":"default"}} -->
-<main id="main" class="wp-block-group ferro-main"><!-- wp:ferro/ferrofluid {"align":"full","className":"ferro-hero"} -->
-<!-- wp:group {"className":"ferro-hero__meta","layout":{"type":"default"}} -->
+<main id="main" class="wp-block-group ferro-main"><!-- wp:group {"tagName":"section","align":"full","className":"ferro-hero","layout":{"type":"default"}} -->
+<section class="wp-block-group alignfull ferro-hero"><!-- wp:group {"className":"ferro-hero__meta","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-hero__meta"><!-- wp:group {"className":"ferro-meta","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-meta"><!-- wp:paragraph {"className":"is-style-ferro-label"} -->
 <p class="is-style-ferro-label">(00) Студия</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"ferro-meta__v"} -->
-<p class="ferro-meta__v">FERRO — жидкая веб-студия</p>
+<p class="ferro-meta__v">FERRO — веб-студия</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -45,13 +45,13 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"ferro-hero__stage","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-hero__stage"><!-- wp:heading {"level":1,"className":"ferro-hero__title is-style-ferro-reveal"} -->
-<h1 class="wp-block-heading ferro-hero__title is-style-ferro-reveal">Сайты, которые <em>притягивают</em></h1>
+<div class="wp-block-group ferro-hero__stage"><!-- wp:heading {"level":1,"className":"ferro-hero__title is-style-ferro-reveal ferro-cycle"} -->
+<h1 class="wp-block-heading ferro-hero__title is-style-ferro-reveal ferro-cycle">Сайты, которые <em>продают / цепляют / запоминаются / работают</em></h1>
 <!-- /wp:heading -->
 
 <!-- wp:group {"className":"ferro-hero__side","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-hero__side"><!-- wp:paragraph {"className":"ferro-hero__note"} -->
-<p class="ferro-hero__note">Жидкий металл в форме сайта. Спокоен — пока вы не поднесёте курсор.</p>
+<p class="ferro-hero__note">Типографика, которая двигается. Сайты и магазины на WordPress, которые ваша команда правит сама.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:list {"className":"ferro-tags"} -->
@@ -64,7 +64,7 @@
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
-<li>WebGL</li>
+<li>Моушн</li>
 <!-- /wp:list-item -->
 
 <!-- wp:list-item -->
@@ -76,7 +76,7 @@
 
 <!-- wp:group {"className":"ferro-hero__foot","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group ferro-hero__foot"><!-- wp:paragraph {"className":"ferro-hero__lead"} -->
-<p class="ferro-hero__lead">Проектируем и отливаем сайты и магазины на WordPress — с WebGL, моушном и кодом, который ваша команда сможет поддерживать без нас.</p>
+<p class="ferro-hero__lead">Проектируем и отливаем сайты и магазины на WordPress — с моушн-дизайном и кодом, который ваша команда сможет поддерживать без нас.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:buttons -->
@@ -89,7 +89,19 @@
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group -->
-<!-- /wp:ferro/ferrofluid -->
+
+<!-- wp:group {"className":"ferro-reel","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-reel"><!-- wp:query {"queryId":7,"query":{"perPage":6,"pages":0,"offset":0,"postType":"ferro_project","order":"asc","orderBy":"menu_order","inherit":false},"className":"ferro-reel__query"} -->
+<div class="wp-block-query ferro-reel__query"><!-- wp:post-template {"className":"ferro-reel__row"} -->
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3","className":"ferro-reel__item"} /-->
+<!-- /wp:post-template --></div>
+<!-- /wp:query --></div>
+<!-- /wp:group -->
+
+<!-- wp:paragraph {"className":"ferro-hero__hint"} -->
+<p class="ferro-hero__hint"><span>(00) Пролистайте вниз</span><span>Скролл ↓</span></p>
+<!-- /wp:paragraph --></section>
+<!-- /wp:group -->
 
 <!-- wp:group {"className":"ferro-section ferro-manifesto","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-section ferro-manifesto"><!-- wp:paragraph {"className":"is-style-ferro-label"} -->
@@ -97,7 +109,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"ferro-manifesto__text is-style-ferro-fill"} -->
-<p class="ferro-manifesto__text is-style-ferro-fill">Мы — независимая студия из восьми человек. Наши сайты ведут себя как <em>жидкий металл</em>: спокойны в покое и мгновенно собираются в форму, когда к ним прикасается человек. Без шаблонов. Без компромиссов по скорости. На WordPress, который ваша команда откроет и <em>поймёт</em>.</p>
+<p class="ferro-manifesto__text is-style-ferro-fill">Мы — независимая студия из восьми человек. Делаем сайты, в которых движение работает на смысл: <em>типографика</em> ведёт взгляд, анимация объясняет, а не отвлекает. Без шаблонов. Без компромиссов по скорости. На WordPress, который ваша команда откроет и <em>поймёт</em>.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:group {"className":"ferro-manifesto__aside","layout":{"type":"flex","flexWrap":"wrap"}} -->
@@ -111,122 +123,120 @@
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 
-<!-- wp:ferro/horizontal {"align":"full","className":"ferro-services"} -->
-<!-- wp:group {"className":"ferro-panel ferro-panel--intro","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-panel ferro-panel--intro"><!-- wp:paragraph {"className":"is-style-ferro-label"} -->
-<p class="is-style-ferro-label">(02) Что мы отливаем</p>
-<!-- /wp:paragraph -->
-
-<!-- wp:heading {"level":2,"className":"is-style-ferro-reveal"} -->
-<h2 class="wp-block-heading is-style-ferro-reveal">Четыре сплава.<br><em>Одна команда.</em></h2>
+<!-- wp:group {"tagName":"section","className":"ferro-section ferro-services","layout":{"type":"default"}} -->
+<section class="wp-block-group ferro-section ferro-services"><!-- wp:group {"className":"ferro-section__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+<div class="wp-block-group ferro-section__head"><!-- wp:heading {"level":2,"className":"is-style-ferro-reveal"} -->
+<h2 class="wp-block-heading is-style-ferro-reveal">Четыре дисциплины.<br><em>Одна команда.</em></h2>
 <!-- /wp:heading -->
 
-<!-- wp:paragraph -->
-<p>От первой встречи до запуска — без подрядчиков и потерь на передаче. Листайте →</p>
+<!-- wp:paragraph {"className":"is-style-ferro-label"} -->
+<p class="is-style-ferro-label">(02) Что мы делаем</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"ferro-panel","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-panel"><!-- wp:paragraph {"className":"ferro-panel__n"} -->
-<p class="ferro-panel__n">01</p>
+<!-- wp:group {"className":"ferro-services__list","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-services__list"><!-- wp:group {"className":"ferro-service","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-service"><!-- wp:paragraph {"className":"ferro-service__n"} -->
+<p class="ferro-service__n">01</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Концепт и арт-дирекшн</h3>
+<!-- wp:heading {"level":3,"className":"ferro-service__title"} -->
+<h3 class="wp-block-heading ferro-service__title">Концепт и арт-дирекшн</h3>
 <!-- /wp:heading -->
 
-<!-- wp:list {"className":"ferro-panel__list"} -->
-<ul class="wp-block-list ferro-panel__list"><!-- wp:list-item -->
-<li>Исследование и позиционирование</li>
-<!-- /wp:list-item -->
+<!-- wp:paragraph {"className":"ferro-service__text"} -->
+<p class="ferro-service__text">Находим одну мысль, из которой растёт всё: шрифт, цвет, движение.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:list-item -->
-<li>Идея, из которой растёт всё</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Моушн-гайд и тон бренда</li>
+<!-- wp:list {"className":"ferro-service__tags"} -->
+<ul class="wp-block-list ferro-service__tags"><!-- wp:list-item -->
+<li>Исследование</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Позиционирование</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Моушн-гайд</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"ferro-panel","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-panel"><!-- wp:paragraph {"className":"ferro-panel__n"} -->
-<p class="ferro-panel__n">02</p>
+<!-- wp:group {"className":"ferro-service","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-service"><!-- wp:paragraph {"className":"ferro-service__n"} -->
+<p class="ferro-service__n">02</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Дизайн-системы</h3>
+<!-- wp:heading {"level":3,"className":"ferro-service__title"} -->
+<h3 class="wp-block-heading ferro-service__title">Дизайн-системы</h3>
 <!-- /wp:heading -->
 
-<!-- wp:list {"className":"ferro-panel__list"} -->
-<ul class="wp-block-list ferro-panel__list"><!-- wp:list-item -->
-<li>Типографика и сетки</li>
-<!-- /wp:list-item -->
+<!-- wp:paragraph {"className":"ferro-service__text"} -->
+<p class="ferro-service__text">Типографика, сетки и токены, которые живут в theme.json, а не только в Figma.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:list-item -->
-<li>Токены, темы, компоненты</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Figma, связанная с theme.json</li>
+<!-- wp:list {"className":"ferro-service__tags"} -->
+<ul class="wp-block-list ferro-service__tags"><!-- wp:list-item -->
+<li>Типографика</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Сетки</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Компоненты</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"ferro-panel","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-panel"><!-- wp:paragraph {"className":"ferro-panel__n"} -->
-<p class="ferro-panel__n">03</p>
+<!-- wp:group {"className":"ferro-service","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-service"><!-- wp:paragraph {"className":"ferro-service__n"} -->
+<p class="ferro-service__n">03</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Креативная разработка</h3>
+<!-- wp:heading {"level":3,"className":"ferro-service__title"} -->
+<h3 class="wp-block-heading ferro-service__title">Моушн и разработка</h3>
 <!-- /wp:heading -->
 
-<!-- wp:list {"className":"ferro-panel__list"} -->
-<ul class="wp-block-list ferro-panel__list"><!-- wp:list-item -->
-<li>WebGL и шейдеры</li>
-<!-- /wp:list-item -->
+<!-- wp:paragraph {"className":"ferro-service__text"} -->
+<p class="ferro-service__text">Хореография скролла на GSAP, переходы страниц, кинетическая типографика.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:list-item -->
-<li>GSAP-хореография скролла</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Жидкие переходы страниц</li>
+<!-- wp:list {"className":"ferro-service__tags"} -->
+<ul class="wp-block-list ferro-service__tags"><!-- wp:list-item -->
+<li>GSAP</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>Переходы</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>60 fps</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"ferro-panel","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-panel"><!-- wp:paragraph {"className":"ferro-panel__n"} -->
-<p class="ferro-panel__n">04</p>
+<!-- wp:group {"className":"ferro-service","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-service"><!-- wp:paragraph {"className":"ferro-service__n"} -->
+<p class="ferro-service__n">04</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">WordPress и WooCommerce</h3>
+<!-- wp:heading {"level":3,"className":"ferro-service__title"} -->
+<h3 class="wp-block-heading ferro-service__title">WordPress и WooCommerce</h3>
 <!-- /wp:heading -->
 
-<!-- wp:list {"className":"ferro-panel__list"} -->
-<ul class="wp-block-list ferro-panel__list"><!-- wp:list-item -->
-<li>Блочные темы и свои блоки</li>
-<!-- /wp:list-item -->
+<!-- wp:paragraph {"className":"ferro-service__text"} -->
+<p class="ferro-service__text">Блочные темы, свои блоки, магазины с ЮKassa и СБП, интеграции с 1С и CRM.</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:list-item -->
-<li>Магазины, ЮKassa, СБП</li>
-<!-- /wp:list-item -->
-
-<!-- wp:list-item -->
-<li>Интеграции с 1С и CRM</li>
+<!-- wp:list {"className":"ferro-service__tags"} -->
+<ul class="wp-block-list ferro-service__tags"><!-- wp:list-item -->
+<li>Gutenberg</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>WooCommerce</li>
+<!-- /wp:list-item --><!-- wp:list-item -->
+<li>1С / CRM</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list --></div>
+<!-- /wp:group --></div>
+<!-- /wp:group --></section>
 <!-- /wp:group -->
-<!-- /wp:ferro/horizontal -->
 
 <!-- wp:group {"className":"ferro-section ferro-work","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-section ferro-work"><!-- wp:group {"className":"ferro-section__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
-<div class="wp-block-group ferro-section__head"><!-- wp:heading {"level":2,"className":"is-style-ferro-chars ferro-giant"} -->
-<h2 class="wp-block-heading is-style-ferro-chars ferro-giant">Работы</h2>
+<div class="wp-block-group ferro-section__head"><!-- wp:heading {"level":2,"className":"is-style-ferro-chars ferro-giant ferro-drift"} -->
+<h2 class="wp-block-heading is-style-ferro-chars ferro-giant ferro-drift">Работы</h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-ferro-label"} -->
@@ -251,7 +261,7 @@
 <!-- wp:group {"className":"ferro-index","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-index"><!-- wp:group {"className":"ferro-index__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group ferro-index__head"><!-- wp:heading {"level":2,"className":"ferro-index__title is-style-ferro-reveal"} -->
-<h2 class="wp-block-heading ferro-index__title is-style-ferro-reveal">Шесть проектов. <em>Один сплав.</em></h2>
+<h2 class="wp-block-heading ferro-index__title is-style-ferro-reveal">Шесть проектов. <em>Шесть историй.</em></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"is-style-ferro-label"} -->
@@ -339,11 +349,11 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading">Отливка</h3>
+<h3 class="wp-block-heading">Разработка</h3>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Блочная тема, свои Gutenberg-блоки, WooCommerce, шейдеры. Каждую пятницу — демо на стейджинге.</p>
+<p>Блочная тема, свои Gutenberg-блоки, WooCommerce, анимации. Каждую пятницу — демо на стейджинге.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -381,18 +391,16 @@
 
 <!-- wp:pattern {"slug":"ferro/foundry-teaser"} /-->
 
-<!-- wp:group {"className":"ferro-flood","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-flood"><!-- wp:heading {"level":2,"className":"ferro-flood__word"} -->
-<h2 class="wp-block-heading ferro-flood__word">Обсудим?</h2>
-<!-- /wp:heading -->
+<!-- wp:group {"tagName":"section","align":"full","className":"ferro-cta","layout":{"type":"default"}} -->
+<section class="wp-block-group alignfull ferro-cta"><!-- wp:ferro/marquee {"items":"Обсудим проект · Есть задача? · Напишите нам","speed":1.3,"className":"ferro-cta__band"} /-->
 
-<!-- wp:group {"className":"ferro-flood__after","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-flood__after"><!-- wp:paragraph {"className":"is-style-ferro-label"} -->
+<!-- wp:group {"className":"ferro-cta__body","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-cta__body"><!-- wp:paragraph {"className":"is-style-ferro-label"} -->
 <p class="is-style-ferro-label">(07) Новый проект</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":2} -->
-<h2 class="wp-block-heading">Расскажите, что нужно <em>притянуть</em> — ответим в течение дня.</h2>
+<!-- wp:heading {"level":2,"className":"is-style-ferro-reveal"} -->
+<h2 class="wp-block-heading is-style-ferro-reveal">Расскажите задачу — <em>ответим в течение дня.</em></h2>
 <!-- /wp:heading -->
 
 <!-- wp:buttons -->
@@ -404,7 +412,7 @@
 <div class="wp-block-button is-style-ferro-ghost"><a class="wp-block-button__link wp-element-button" href="https://t.me/ferro_studio">Telegram ↗</a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
-<!-- /wp:group --></div>
+<!-- /wp:group --></section>
 <!-- /wp:group --></main>
 <!-- /wp:group -->
 

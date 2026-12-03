@@ -1,6 +1,6 @@
 /**
- * Interaction layer: physical cursor, magnetic buttons, 3D tilt + glow on
- * cards, liquid ripple on images and the gooey navigation indicator.
+ * Interaction layer: cursor with labels, magnetic buttons, 3D tilt + glow on
+ * cards, the sliding navigation pill and the index preview.
  * Pointer-only effects are skipped on touch devices.
  */
 ( function ( Ferro ) {
@@ -49,7 +49,7 @@
 
 			const labelFor = ( el ) => {
 				if ( el.dataset.cursor ) return el.dataset.cursor;
-				if ( el.closest( '.ferro-card__media, .ferro-card__title' ) ) return i18n.view;
+				if ( el.closest( '.ferro-card__media, .ferro-card__title, .ferro-reel__item' ) ) return i18n.view;
 				if ( el.closest( '.ferro-product__media, .ferro-product__title' ) ) return i18n.open;
 				return '';
 			};
@@ -93,43 +93,17 @@
 			card.addEventListener( 'pointerleave', () => { rx( 0 ); ry( 0 ); } );
 		} );
 
-		/* Liquid ripple on images (one shared SVG displacement filter) -------- */
-		const disp = document.querySelector( '#ferro-ripple feDisplacementMap' );
-		const turb = document.querySelector( '#ferro-ripple feTurbulence' );
-		if ( disp ) {
-			const o = { s: 0, f: 0.008 };
-			let active = null;
-			$( '.ferro-card__media, .is-style-ferro-liquid, .ferro-product__media' ).forEach( ( fig ) => {
-				fig.addEventListener( 'pointerenter', () => {
-					const img = fig.querySelector( 'img' );
-					if ( ! img ) return;
-					if ( active && active !== img ) active.style.filter = '';
-					active = img;
-					img.style.filter = 'url(#ferro-ripple)';
-					gsap.timeline( { onComplete: () => { if ( active === img ) { img.style.filter = ''; active = null; } } } )
-						.fromTo( o, { s: 0, f: 0.004 }, {
-							s: 55, f: 0.016, duration: 0.45, ease: 'power2.out',
-							onUpdate: () => { disp.setAttribute( 'scale', o.s ); turb.setAttribute( 'baseFrequency', `${ o.f } ${ o.f * 2.4 }` ); },
-						} )
-						.to( o, {
-							s: 0, duration: 1.1, ease: 'elastic.out(1, .4)',
-							onUpdate: () => disp.setAttribute( 'scale', o.s ),
-						} );
-				} );
-			} );
-		}
-
-		/* Gooey nav indicator: lead pill fast, tail elastic → they fuse ------ */
+		/* Nav indicator: a pill slides under the hovered link ---------------- */
 		$( '.ferro-nav .wp-block-navigation__container' ).forEach( ( list ) => {
 			if ( list.closest( '.is-menu-open' ) ) return;
 			const nav = list.closest( '.ferro-nav' );
-			const goo = document.createElement( 'span' );
-			goo.className = 'ferro-goo';
-			goo.setAttribute( 'aria-hidden', 'true' );
-			goo.innerHTML = '<i></i><i></i>';
-			list.prepend( goo );
-			nav.classList.add( 'has-goo' );
-			const [ lead, tail ] = goo.children;
+			const pill = document.createElement( 'span' );
+			pill.className = 'ferro-pill';
+			pill.setAttribute( 'aria-hidden', 'true' );
+			pill.innerHTML = '<i></i>';
+			list.prepend( pill );
+			nav.classList.add( 'has-pill' );
+			const [ lead ] = pill.children;
 			const items = $( ':scope > .wp-block-navigation-item', list );
 			let current = null;
 			items.forEach( ( item ) => {
@@ -137,18 +111,17 @@
 					const a = item.querySelector( 'a' );
 					const x = a.offsetLeft + item.offsetLeft - a.offsetLeft, w = a.offsetWidth;
 					const first = ! current;
-					current?.classList.remove( 'is-goo-hover' );
-					item.classList.add( 'is-goo-hover' );
+					current?.classList.remove( 'is-pill-hover' );
+					item.classList.add( 'is-pill-hover' );
 					current = item;
-					if ( first ) gsap.set( [ lead, tail ], { x, width: w } );
-					gsap.to( lead, { x, width: w, opacity: 1, duration: 0.35, ease: 'expo.out', overwrite: true } );
-					gsap.to( tail, { x, width: w, opacity: 1, duration: 0.9, ease: 'elastic.out(1, .55)', overwrite: true } );
+					if ( first ) gsap.set( lead, { x, width: w } );
+					gsap.to( lead, { x, width: w, opacity: 1, duration: 0.5, ease: 'expo.out', overwrite: true } );
 				} );
 			} );
 			list.addEventListener( 'pointerleave', () => {
-				current?.classList.remove( 'is-goo-hover' );
+				current?.classList.remove( 'is-pill-hover' );
 				current = null;
-				gsap.to( [ lead, tail ], { opacity: 0, duration: 0.35 } );
+				gsap.to( lead, { opacity: 0, duration: 0.3 } );
 			} );
 		} );
 		/* Index rows: a preview of the project floats after the cursor ------- */

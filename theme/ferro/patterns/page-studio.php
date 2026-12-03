@@ -14,7 +14,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"ferro-studio-hero__title is-style-ferro-reveal"} -->
-<h1 class="wp-block-heading ferro-studio-hero__title is-style-ferro-reveal">Восемь человек.<br><em>Один сплав.</em></h1>
+<h1 class="wp-block-heading ferro-studio-hero__title is-style-ferro-reveal">Восемь человек.<br><em>Одна команда.</em></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"ferro-manifesto__text is-style-ferro-fill"} -->
@@ -22,7 +22,8 @@
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:ferro/ferrofluid {"tall":false,"align":"full","className":"ferro-studio-fluid"} -->
+<!-- wp:group {"tagName":"section","className":"ferro-section ferro-studio-values","layout":{"type":"default"}} -->
+<section class="wp-block-group ferro-section ferro-studio-values">
 <!-- wp:paragraph {"className":"is-style-ferro-label"} -->
 <p class="is-style-ferro-label">(Принципы)</p>
 <!-- /wp:paragraph -->
@@ -54,11 +55,12 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Анимируем только transform и opacity, шейдеры засыпают вне экрана. Lighthouse от 90 — пункт договора.</p>
+<p>Анимируем только transform и opacity, никакой подмены скролла. Lighthouse от 90 — пункт договора.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
-<!-- /wp:ferro/ferrofluid -->
+</section>
+<!-- /wp:group -->
 
 <!-- wp:group {"className":"ferro-section ferro-table","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-section ferro-table"><!-- wp:group {"className":"ferro-section__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
