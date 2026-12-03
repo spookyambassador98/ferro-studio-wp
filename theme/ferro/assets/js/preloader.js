@@ -1,5 +1,7 @@
 /**
- * Preloader (first visit of the session only, skippable with a click/key).
+ * Preloader on every full page load (not under the page-transition curtain),
+ * skippable with a click/key. It holds on the finished page until the window
+ * has loaded and has been on screen for a moment, so it is never missed.
  * While the counter runs 000 → 100, four sheets of a web page fly in as an
  * exploded stack and snap together into one page; the wordmark rises out
  * of masks; then the whole sheet lifts away. ~1.9s in total.
@@ -12,7 +14,7 @@
 		const el = document.querySelector( '.ferro-preloader' );
 		const visible = el && getComputedStyle( el ).display !== 'none';
 		if ( ! visible ) {
-			// Returning visitor (or arrival under the curtain, handled by curtain.js).
+			// Reduced motion, or arrival under the curtain (handled by curtain.js).
 			if ( ! html.classList.contains( 'is-transit' ) ) Ferro.enter();
 			return;
 		}
@@ -25,6 +27,8 @@
 		const kit = el.querySelector( '.ferro-preloader__kit' );
 		const letters = el.querySelectorAll( '.ferro-preloader__word .ferro-mask > span' );
 		const counter = { v: 0 };
+		const loaded = document.readyState === 'complete' ? Promise.resolve() : new Promise( ( r ) => addEventListener( 'load', r, { once: true } ) );
+		const ready = loaded.then( () => new Promise( ( r ) => setTimeout( r, 700 ) ) );
 
 		gsap.set( kit, { rotateX: 56, rotateZ: -34, transformStyle: 'preserve-3d' } );
 		gsap.set( sheets, { z: ( i ) => i * 46, y: -40, opacity: 0 } );
@@ -42,14 +46,15 @@
 			.to( kit, { rotateX: 0, rotateZ: 0, duration: 0.9, ease: 'ferro.inout' }, 0.7 )
 			.to( sheets, { z: 0, duration: 0.9, ease: 'ferro.inout' }, 0.7 )
 			.to( letters, { yPercent: 0, duration: 0.9, stagger: 0.04 }, 0.95 )
-			.add( 'out', 1.75 )
+			.addPause( 1.75, () => ready.then( () => tl.play() ) )
+			.add( 'out', 1.76 )
 			.to( el, { clipPath: 'inset(0% 0% 100% 0%)', duration: 1, ease: 'ferro.inout' }, 'out' )
 			.to( [ kit, el.querySelector( '.ferro-preloader__word' ) ], { y: -80, duration: 1, ease: 'ferro.inout' }, 'out' )
 			.call( () => Ferro.enter(), null, 'out+=0.35' )
 			.set( el, { display: 'none' } );
 		gsap.set( el, { clipPath: 'inset(0% 0% 0% 0%)' } );
 
-		const skip = () => tl.progress() < 0.9 && tl.seek( 'out' );
+		const skip = () => tl.progress() < 0.9 && tl.seek( 'out' ).play();
 		el.addEventListener( 'click', skip );
 		addEventListener( 'keydown', skip, { once: true } );
 	} );

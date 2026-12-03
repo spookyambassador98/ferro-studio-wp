@@ -26,8 +26,8 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"tagName":"section","className":"ferro-section ferro-manifest","layout":{"type":"default"}} -->
-<section class="wp-block-group ferro-section ferro-manifest"><!-- wp:paragraph {"className":"ferro-manifest__text is-style-ferro-develop"} -->
-<p class="ferro-manifest__text is-style-ferro-develop">Мы начинали вдвоём — два разработчика, уставших от сайтов, которые красивы на макете и мертвы в браузере. Теперь нас двенадцать: дизайнеры, инженеры и продюсеры, которые думают <em>движением</em> и пишут код, который не стыдно передать вашей команде.</p>
+<section class="wp-block-group ferro-section ferro-manifest"><!-- wp:paragraph {"className":"ferro-manifest__text is-style-ferro-shout"} -->
+<p class="ferro-manifest__text is-style-ferro-shout">Думаем <em>движением.</em> Пишем код.</p>
 <!-- /wp:paragraph --></section>
 <!-- /wp:group -->
 
@@ -53,7 +53,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Каждый сайт растёт из одной идеи. Она определяет шрифт, цвет и то, как всё движется.</p>
+<p>Одна идея задаёт всё.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -67,7 +67,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Блочные темы WordPress, theme.json, свои блоки. Любой WP-разработчик продолжит с того места, где мы закончили.</p>
+<p>Любой WP-разработчик продолжит за нами.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -81,7 +81,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p>Анимируем только transform и opacity. Lighthouse от 90 — пункт договора, а не обещание.</p>
+<p>Lighthouse от 90 — в договоре.</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></div>
 <!-- /wp:group --></section>

@@ -27,7 +27,7 @@
 <!-- wp:group {"tagName":"section","className":"ferro-contact","layout":{"type":"default"}} -->
 <section class="wp-block-group ferro-contact"><!-- wp:group {"className":"ferro-contact__aside","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-contact__aside"><!-- wp:paragraph {"className":"ferro-contact__lead"} -->
-<p class="ferro-contact__lead"><?php echo wp_kses_post( __( 'Четыре вопроса — и через день у вас будет <em>смета и план</em>. Не любите формы — пишите как удобно.', 'ferro' ) ); ?></p>
+<p class="ferro-contact__lead"><?php echo wp_kses_post( __( 'Четыре вопроса — и завтра у вас <em>смета</em>.', 'ferro' ) ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph {"className":"ferro-contact__line"} -->

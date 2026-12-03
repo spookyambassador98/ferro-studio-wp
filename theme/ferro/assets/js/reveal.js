@@ -9,7 +9,8 @@
  *   Image     "Параллакс"          → depth drift
  *   Group     "Дети по очереди"    → children rise in stagger
  *   Separator "Рисуется"           → hairline draws
- *   ferro/counter                  → numbers roll up
+ *   Paragraph "Слова влетают"      → words fly in from both sides (scrubbed)
+ *   ferro/counter                  → odometer digits roll with the scroll
  *   ferro/marquee                  → speed + skew follow scroll velocity
  *   ferro/wordmark                 → letters rise from the floor (scrubbed)
  *
@@ -92,15 +93,77 @@
 			once( el, () => gsap.to( el, { scaleX: 1, duration: 1.4, ease: 'ferro.inout' } ), 'top 94%' );
 		} );
 
-		/* Counters ---------------------------------------------------- */
+		/* Counters: odometer columns that roll with the scroll ---------- */
 		document.querySelectorAll( '[data-count]' ).forEach( ( el ) => {
 			const to = parseFloat( el.dataset.count ) || 0;
 			const dec = parseInt( el.dataset.decimals || '0', 10 );
-			const o = { v: 0 };
-			const fmt = ( v ) => v.toLocaleString( 'ru-RU', { minimumFractionDigits: dec, maximumFractionDigits: dec } );
-			el.textContent = fmt( 0 );
-			once( el, () => gsap.to( o, { v: to, duration: 2, ease: 'power3.out', onUpdate: () => ( el.textContent = fmt( o.v ) ) } ), 'top 92%' );
+			const str = to.toLocaleString( 'ru-RU', { minimumFractionDigits: dec, maximumFractionDigits: dec } );
+			if ( Ferro.reduced ) return; // the server already printed the number
+			el.textContent = '';
+			el.classList.add( 'ferro-odo' );
+			el.setAttribute( 'aria-label', str );
+			const strips = [];
+			const digits = [ ...str ].filter( ( c ) => /\d/.test( c ) ).length;
+			let k = 0;
+			[ ...str ].forEach( ( ch ) => {
+				if ( ! /\d/.test( ch ) ) {
+					const sep = document.createElement( 'span' );
+					sep.className = 'ferro-odo__sep';
+					sep.setAttribute( 'aria-hidden', 'true' );
+					sep.textContent = ch;
+					el.append( sep );
+					return;
+				}
+				// The further right, the more turns: like a real mechanical counter.
+				const n = ( 1 + digits - k++ ) * 10 + Number( ch );
+				const col = document.createElement( 'span' );
+				col.className = 'ferro-odo__col';
+				col.setAttribute( 'aria-hidden', 'true' );
+				const strip = document.createElement( 'span' );
+				strip.className = 'ferro-odo__strip';
+				strip.textContent = Array.from( { length: n + 1 }, ( _, i ) => i % 10 ).join( '\n' );
+				strip.dataset.n = n;
+				col.append( strip );
+				el.append( col );
+				strips.push( strip );
+			} );
+			gsap.fromTo( strips, { yPercent: 0 }, {
+				yPercent: ( i, t ) => ( -100 * t.dataset.n ) / ( +t.dataset.n + 1 ), ease: 'none',
+				scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 35%', scrub: 0.9 },
+			} );
 		} );
+
+		/* Statement: words fly in from both sides, scrubbed ------------ */
+		document.querySelectorAll( '.is-style-ferro-shout' ).forEach( ( el ) => {
+			if ( Ferro.reduced ) return;
+			const split = SplitText.create( el, { type: 'words', wordsClass: 'ferro-w' } );
+			gsap.fromTo( split.words, {
+				xPercent: ( i ) => ( i % 2 ? 1 : -1 ) * ( 70 + ( i % 3 ) * 25 ), opacity: 0.08, rotate: ( i ) => ( i % 2 ? 4 : -4 ),
+			}, {
+				xPercent: 0, opacity: 1, rotate: 0, ease: 'none', stagger: 0.05,
+				scrollTrigger: { trigger: el, start: 'top 95%', end: 'center 52%', scrub: 0.8 },
+			} );
+		} );
+
+		/* Big headings lean with scroll speed -------------------------- */
+		if ( ! Ferro.reduced ) {
+			let sk = 0;
+			gsap.ticker.add( () => {
+				const t = Math.max( -5, Math.min( 5, -Ferro.velocity * 0.22 ) );
+				if ( Math.abs( t - sk ) < 0.005 ) return;
+				sk += ( t - sk ) * 0.14;
+				html.style.setProperty( '--vskew', sk.toFixed( 3 ) + 'deg' );
+			} );
+		}
+
+		/* Work rows slide in one after another ------------------------- */
+		if ( ! Ferro.reduced ) {
+			const rows = document.querySelectorAll( '.ferro-index__list > li' );
+			if ( rows.length ) {
+				gsap.set( rows, { x: -70, opacity: 0 } );
+				ScrollTrigger.batch( rows, { start: 'top 92%', once: true, onEnter: ( b ) => gsap.to( b, { x: 0, opacity: 1, duration: 1.1, stagger: 0.07, ease: 'expo.out' } ) } );
+			}
+		}
 
 		/* Marquees: base drift + scroll velocity, reverses on scroll up -- */
 		document.querySelectorAll( '.ferro-marquee' ).forEach( ( el ) => {

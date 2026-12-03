@@ -19,6 +19,6 @@
 			}
 		} );
 		// Safety net: never leave the page hidden.
-		setTimeout( () => Ferro.enter(), 3000 );
+		setTimeout( () => Ferro.enter(), 6000 );
 	} );
 } )( window.Ferro );

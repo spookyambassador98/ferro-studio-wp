@@ -18,7 +18,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Ссылка на скачивание приходит на почту сразу после оплаты и живёт в личном кабинете.', 'ferro' ); ?></p>
+<p><?php esc_html_e( 'Ссылка приходит сразу после оплаты.', 'ferro' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -32,7 +32,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Каждая новая версия WordPress и WooCommerce — бесплатное обновление и заметки на русском.', 'ferro' ); ?></p>
+<p><?php esc_html_e( 'Под каждую версию WordPress — бесплатно.', 'ferro' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
@@ -46,7 +46,7 @@
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
-<p><?php esc_html_e( 'Карта любого российского банка, СБП или счёт для юрлиц с закрывающими документами.', 'ferro' ); ?></p>
+<p><?php esc_html_e( 'Карта, СБП или счёт для юрлиц.', 'ferro' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group --></section>
 <!-- /wp:group -->

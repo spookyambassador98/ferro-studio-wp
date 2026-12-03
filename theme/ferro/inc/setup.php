@@ -37,6 +37,7 @@ add_action( 'init', function () {
 		'core/paragraph' => array(
 			'ferro-label'   => __( 'Метка (моно)', 'ferro' ),
 			'ferro-develop' => __( 'Проявляется по словам при скролле', 'ferro' ),
+			'ferro-shout'   => __( 'Слова влетают при скролле', 'ferro' ),
 		),
 		'core/image'     => array(
 			'ferro-reveal'   => __( 'Раскрытие маской', 'ferro' ),
@@ -96,8 +97,7 @@ remove_action( 'wp_head', 'rsd_link' );
 
 /**
  * Color scheme bootstrap — runs before first paint so there is no flash.
- * Also flags returning visitors (skip preloader) and in-flight page
- * transitions (the new page starts under the closed curtain).
+ * Also flags in-flight page transitions (the new page starts under the closed curtain).
  */
 add_action( 'wp_head', function () {
 	?>
@@ -111,7 +111,6 @@ add_action( 'wp_head', function () {
 		h.classList.add('js');
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('reduced-motion'); return; }
 		try {
-			if (s.getItem('ferro:seen')) h.classList.add('is-returning');
 			if (s.getItem('ferro:transit')) h.classList.add('is-transit');
 		} catch (e) {}
 	})(document, sessionStorage);
