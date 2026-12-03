@@ -354,6 +354,16 @@ html[data-theme="dark"].is-transit .ferro-curtain { background: #1C2FC4; }
 .ferro-header__actions { justify-self: end; gap: 8px !important; }
 .ferro-header__cta { margin: 0 !important; }
 .ferro-header__cta .wp-block-button__link { padding: 12px 18px; }
+.ferro-header__actions > * { flex: none; }
+.ferro-header__cta .wp-block-button__link { white-space: nowrap; }
+/* Tablets and small laptops: the status line steps aside for the menu. */
+@media (min-width: 782px) and (max-width: 1180px) {
+	.ferro-hero__foot { flex-direction: column; align-items: flex-start; }
+	.ferro-hero__lead { max-width: 44ch; }
+	.ferro-header { grid-template-columns: auto 1fr auto; }
+	.ferro-status { display: none !important; }
+	.ferro-nav { justify-self: center; }
+}
 
 /* Theme toggle. */
 .ferro-toggle {
@@ -772,10 +782,11 @@ html:not(.js) .ferro-build :is(.bs-brief, .bs-blue, .bs-code) { display: none; }
 }
 .lv-stamp em { font-size: 6cqi; line-height: 1; }
 
-@media (max-width: 781px) {
+/* Phones and portrait tablets: the window rides on top, chapters scroll under it. */
+@media (max-width: 781px), (min-width: 782px) and (max-width: 1180px) and (orientation: portrait) {
 	.ferro-build { display: flex; flex-direction: column; }
 	.ferro-build__stage { order: -1; position: sticky; top: var(--header-h); z-index: 3; }
-	.admin-bar .ferro-build__stage { top: calc(var(--header-h) + 46px); }
+	.admin-bar .ferro-build__stage { top: calc(var(--header-h) + var(--wp-admin--admin-bar--height, 46px)); }
 	.ferro-build__sticky {
 		position: relative; top: 0; height: auto; padding: 14px 0 26px; gap: 10px;
 		background: linear-gradient(var(--bg) 82%, transparent);
