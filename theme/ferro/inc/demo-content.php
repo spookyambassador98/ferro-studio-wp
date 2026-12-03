@@ -208,6 +208,7 @@ function ferro_seed_demo() {
 		$log[] = count( $products ) . ' products';
 	}
 
+	update_option( 'ferro_demo_seeded', class_exists( 'WooCommerce' ) ? 'full' : 'site' );
 	flush_rewrite_rules();
 	return $log;
 }
@@ -232,9 +233,48 @@ add_action( 'admin_menu', function () {
 			echo '<div class="notice notice-success"><p>Готово: ' . esc_html( implode( ', ', $done ) ) . '</p></div>';
 		}
 		echo '<p>Создаёт 6 проектов, страницы «Студия» и «Контакты», магазин «Литейная» с 6 товарами и настраивает WooCommerce под рубли. Повторный запуск ничего не дублирует.</p>';
+		if ( ! class_exists( 'WooCommerce' ) ) {
+			echo '<div class="notice notice-warning inline"><p>WooCommerce не активен — магазин не будет создан. <a href="' . esc_url( ferro_woo_install_url() ) . '">Установить WooCommerce</a>, затем вернуться сюда.</p></div>';
+		}
 		echo '<form method="post">';
 		wp_nonce_field( 'ferro_seed' );
 		submit_button( 'Импортировать демо', 'primary', 'ferro_seed' );
 		echo '</form></div>';
 	} );
+} );
+
+/**
+ * Link to the standard "Add plugin" screen, pre-searched for WooCommerce.
+ */
+function ferro_woo_install_url() {
+	return admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' );
+}
+
+/**
+ * Setup hints after the theme is activated: 1) install WooCommerce, 2) import the demo.
+ * Plain admin notices — they disappear by themselves once each step is done.
+ */
+add_action( 'admin_notices', function () {
+	if ( ! current_user_can( 'manage_options' ) ) {
+		return;
+	}
+	$screen = get_current_screen();
+	if ( $screen && 'appearance_page_ferro-demo' === $screen->id ) {
+		return;
+	}
+	$seeded = get_option( 'ferro_demo_seeded' );
+	$woo    = class_exists( 'WooCommerce' );
+	if ( $woo && 'full' === $seeded ) {
+		return;
+	}
+	echo '<div class="notice notice-info"><p><strong>Тема FERRO:</strong> ';
+	if ( ! $woo ) {
+		echo 'для магазина «Литейная» нужен бесплатный плагин WooCommerce. <a class="button button-primary" href="' . esc_url( ferro_woo_install_url() ) . '">Установить WooCommerce</a>';
+		if ( ! $seeded ) {
+			echo ' &nbsp;или <a href="' . esc_url( admin_url( 'themes.php?page=ferro-demo' ) ) . '">импортировать демо без магазина</a>';
+		}
+	} else {
+		echo 'остался один шаг — наполнить сайт демо-контентом. <a class="button button-primary" href="' . esc_url( admin_url( 'themes.php?page=ferro-demo' ) ) . '">Импортировать демо</a>';
+	}
+	echo '</p></div>';
 } );
