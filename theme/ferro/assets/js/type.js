@@ -1,13 +1,7 @@
 /**
- * Kinetic type helpers.
- *
- * 1. Word cycler — inside any heading with the class "ferro-cycle", the
- *    <em> holds several words separated by " / " (editors type them right in
- *    the block editor). The words then flip through a slot, one by one, and
- *    the slot's width eases to fit each word.
- *
- * 2. Departure-board scramble — mono labels shuffle through random glyphs
- *    before settling, when they reach the screen and on hover for nav links.
+ * Departure-board scramble: mono labels (slates, meta, timecodes) shuffle
+ * through random glyphs before settling — when they reach the screen, and
+ * on hover for navigation links and filters.
  */
 ( function ( Ferro ) {
 	'use strict';
@@ -40,55 +34,13 @@
 		} );
 	};
 
-	/** Build the slot for one <em>. Runs before SplitText, which then ignores it. */
-	function buildCycle( em ) {
-		const words = em.textContent.split( '/' ).map( ( w ) => w.trim() ).filter( Boolean );
-		if ( words.length < 2 ) return;
-		em.classList.add( 'ferro-cycle__slot' );
-		em.setAttribute( 'aria-hidden', 'true' );
-		em.innerHTML = '<span class="ferro-cycle__track">' + [ ...words, words[ 0 ] ].map( ( w ) => `<span class="ferro-cycle__word">${ w.replace( /</g, '&lt;' ) }</span>` ).join( '' ) + '</span>';
-		const sr = document.createElement( 'span' );
-		sr.className = 'screen-reader-text';
-		sr.textContent = words.join( ', ' );
-		em.after( sr );
-		if ( Ferro.reduced ) return;
-
-		const { gsap } = window;
-		const track = em.firstElementChild;
-		const items = Array.from( track.children );
-		const widths = () => items.map( ( w ) => w.getBoundingClientRect().width );
-		let w = widths();
-		gsap.set( em, { width: w[ 0 ] } );
-		addEventListener( 'resize', () => { w = widths(); gsap.set( em, { width: w[ i % words.length ] } ); } );
-		document.fonts?.ready.then( () => { w = widths(); gsap.set( em, { width: w[ i % words.length ] } ); } );
-
-		let i = 0;
-		const step = () => {
-			i++;
-			const tl = gsap.timeline();
-			tl.to( track, { yPercent: ( -100 / items.length ) * i, duration: 0.9, ease: 'expo.inOut' } )
-				.to( em, { width: w[ i % words.length ], duration: 0.9, ease: 'expo.inOut' }, 0 );
-			if ( i === words.length ) {
-				tl.add( () => { i = 0; gsap.set( track, { yPercent: 0 } ); } );
-			}
-		};
-		let timer = null;
-		const start = () => { if ( ! timer ) timer = setInterval( step, 2400 ); };
-		const stop = () => { clearInterval( timer ); timer = null; };
-		Ferro.entered.then( () => setTimeout( start, 1400 ) );
-		// Pause off-screen and in background tabs.
-		new IntersectionObserver( ( [ e ] ) => ( e.isIntersecting && Ferro._entered ? start() : stop() ) ).observe( em );
-		document.addEventListener( 'visibilitychange', () => ( document.hidden ? stop() : start() ) );
-	}
-
 	Ferro.module( 'type', function () {
-		document.querySelectorAll( '.ferro-cycle em' ).forEach( buildCycle );
 		if ( Ferro.reduced ) return;
 		const { ScrollTrigger } = window;
 		const $ = ( s ) => Array.from( document.querySelectorAll( s ) );
 
 		// Labels shuffle in as they reach the screen.
-		$( '.is-style-ferro-label, .ferro-meta__v, .ferro-tags li, .ferro-hero__hint span, .ferro-footer__bar p' ).forEach( ( el ) => {
+		$( '.is-style-ferro-label, .ferro-meta__v, .ferro-hero__hint span, .ferro-footer__bar p, .ferro-step__n, .ferro-index__cols span' ).forEach( ( el ) => {
 			if ( el.children.length ) return;
 			if ( el.closest( '.ferro-hero' ) ) {
 				Ferro.entered.then( () => Ferro.scramble( el, { delay: 0.4 + Math.random() * 0.5, duration: 1 } ) );

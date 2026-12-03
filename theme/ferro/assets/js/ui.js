@@ -62,7 +62,8 @@
 			const btn = form.querySelector( 'button[type=submit]' );
 			btn.disabled = true;
 			try {
-				const res = await fetch( form.action, { method: 'POST', body: new FormData( form ), headers: { Accept: 'application/json' }, credentials: 'same-origin' } );
+				// Not form.action: that returns the hidden <input name="action">.
+				const res = await fetch( form.getAttribute( 'action' ), { method: 'POST', body: new FormData( form ), headers: { Accept: 'application/json' }, credentials: 'same-origin' } );
 				const json = await res.json();
 				if ( ! json.success ) throw new Error( json.data?.message || 'Ошибка' );
 				status.textContent = json.data.message;

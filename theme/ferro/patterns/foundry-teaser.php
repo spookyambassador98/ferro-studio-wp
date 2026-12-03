@@ -7,11 +7,11 @@
  * Inserter: true
  */
 ?>
-<!-- wp:group {"className":"ferro-section ferro-foundry","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-section ferro-foundry"><!-- wp:group {"className":"ferro-section__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
+<!-- wp:group {"className":"ferro-section ferro-foundry ferro-scene","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-section ferro-foundry ferro-scene"><!-- wp:group {"className":"ferro-section__head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
 <div class="wp-block-group ferro-section__head"><!-- wp:group {"layout":{"type":"default"}} -->
-<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-ferro-label"} -->
-<p class="is-style-ferro-label"><?php echo esc_html__( '(06) Литейная — магазин студии', 'ferro' ); ?></p>
+<div class="wp-block-group"><!-- wp:paragraph {"className":"is-style-ferro-label ferro-slate"} -->
+<p class="is-style-ferro-label ferro-slate"><?php echo esc_html__( 'Сцена 08 · Литейная', 'ferro' ); ?></p>
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":2,"className":"is-style-ferro-reveal"} -->
@@ -20,7 +20,7 @@
 <!-- /wp:group -->
 
 <!-- wp:paragraph {"className":"ferro-foundry__lead"} -->
-<p class="ferro-foundry__lead"><?php echo esc_html__( 'Блочные темы, моушн-киты и UI-киты из нашей мастерской. Те же инструменты, на которых собраны проекты выше.', 'ferro' ); ?></p>
+<p class="ferro-foundry__lead"><?php echo esc_html__( 'Блочные темы, моушн-киты и UI-киты из нашей мастерской. Тот же реквизит, на котором сняты проекты выше.', 'ferro' ); ?></p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 

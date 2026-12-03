@@ -1,6 +1,6 @@
 /**
- * Interaction layer: cursor with labels, magnetic buttons, 3D tilt + glow on
- * cards, the sliding navigation pill and the index preview.
+ * Interaction layer: viewfinder cursor with labels, magnetic buttons, 3D
+ * tilt + glow on cards, the gooey navigation pill and the index preview.
  * Pointer-only effects are skipped on touch devices.
  */
 ( function ( Ferro ) {
@@ -23,13 +23,16 @@
 
 		if ( Ferro.touch || Ferro.reduced ) return;
 
-		/* Cursor: squash & stretch by velocity, contextual labels ------------ */
+		/* Cursor: a viewfinder. The dot follows tightly, the focus frame lags
+		   and locks onto links; frames and products show a REC label. ------ */
 		const cursor = document.querySelector( '.ferro-cursor' );
 		if ( cursor ) {
 			html.classList.add( 'has-cursor' );
-			const blob = cursor.querySelector( '.ferro-cursor__blob' );
+			const dot = cursor.querySelector( '.ferro-cursor__dot' );
+			const frame = cursor.querySelector( '.ferro-cursor__frame' );
 			const label = cursor.querySelector( '.ferro-cursor__label' );
-			const pos = { x: innerWidth / 2, y: innerHeight / 2 }, tgt = { ...pos };
+			const tgt = { x: innerWidth / 2, y: innerHeight / 2 };
+			const d = { ...tgt }, f = { ...tgt };
 			let vx = 0, vy = 0;
 			addEventListener( 'pointermove', ( e ) => { tgt.x = e.clientX; tgt.y = e.clientY; }, { passive: true } );
 			addEventListener( 'pointerdown', () => cursor.classList.add( 'is-down' ) );
@@ -38,18 +41,20 @@
 			document.addEventListener( 'pointerenter', () => gsap.to( cursor, { autoAlpha: 1, duration: 0.3 } ) );
 
 			gsap.ticker.add( () => {
-				const dx = tgt.x - pos.x, dy = tgt.y - pos.y;
-				pos.x += dx * 0.2; pos.y += dy * 0.2;
+				const dx = tgt.x - d.x, dy = tgt.y - d.y;
+				d.x += dx * 0.45; d.y += dy * 0.45;
+				f.x += ( tgt.x - f.x ) * 0.16; f.y += ( tgt.y - f.y ) * 0.16;
 				vx += ( dx - vx ) * 0.25; vy += ( dy - vy ) * 0.25;
-				const speed = Math.min( Math.hypot( vx, vy ) / 60, 0.6 );
+				const speed = Math.min( Math.hypot( vx, vy ) / 40, 0.8 );
 				const angle = Math.atan2( vy, vx ) * 180 / Math.PI;
-				cursor.style.transform = `translate3d(${ pos.x }px, ${ pos.y }px, 0)`;
-				blob.style.transform = `rotate(${ angle }deg) scale(${ 1 + speed }, ${ 1 - speed * 0.6 })`;
+				dot.style.transform = `translate3d(${ d.x }px, ${ d.y }px, 0) rotate(${ angle }deg) scale(${ 1 + speed }, ${ 1 - speed * 0.5 })`;
+				frame.style.transform = `translate3d(${ f.x }px, ${ f.y }px, 0)`;
+				label.style.transform = `translate3d(${ f.x }px, ${ f.y }px, 0) translate(-50%, -50%)`;
 			} );
 
 			const labelFor = ( el ) => {
 				if ( el.dataset.cursor ) return el.dataset.cursor;
-				if ( el.closest( '.ferro-card__media, .ferro-card__title, .ferro-reel__item' ) ) return i18n.view;
+				if ( el.closest( '.ferro-frame, .ferro-card__media, .ferro-card__title, .ferro-index__row' ) ) return i18n.play || i18n.view;
 				if ( el.closest( '.ferro-product__media, .ferro-product__title' ) ) return i18n.open;
 				return '';
 			};
@@ -100,10 +105,10 @@
 			const pill = document.createElement( 'span' );
 			pill.className = 'ferro-pill';
 			pill.setAttribute( 'aria-hidden', 'true' );
-			pill.innerHTML = '<i></i>';
+			pill.innerHTML = '<i></i><i></i>';
 			list.prepend( pill );
 			nav.classList.add( 'has-pill' );
-			const [ lead ] = pill.children;
+			const [ lead, trail ] = pill.children;
 			const items = $( ':scope > .wp-block-navigation-item', list );
 			let current = null;
 			items.forEach( ( item ) => {
@@ -114,14 +119,15 @@
 					current?.classList.remove( 'is-pill-hover' );
 					item.classList.add( 'is-pill-hover' );
 					current = item;
-					if ( first ) gsap.set( lead, { x, width: w } );
-					gsap.to( lead, { x, width: w, opacity: 1, duration: 0.5, ease: 'expo.out', overwrite: true } );
+					if ( first ) gsap.set( [ lead, trail ], { x, width: w } );
+					gsap.to( lead, { x, width: w, opacity: 1, duration: 0.45, ease: 'expo.out', overwrite: true } );
+					gsap.to( trail, { x: x + w * 0.2, width: w * 0.6, opacity: 1, duration: 0.9, ease: 'elastic.out(1, .55)', overwrite: true } );
 				} );
 			} );
 			list.addEventListener( 'pointerleave', () => {
 				current?.classList.remove( 'is-pill-hover' );
 				current = null;
-				gsap.to( lead, { opacity: 0, duration: 0.3 } );
+				gsap.to( [ lead, trail ], { opacity: 0, duration: 0.3 } );
 			} );
 		} );
 		/* Index rows: a preview of the project floats after the cursor ------- */

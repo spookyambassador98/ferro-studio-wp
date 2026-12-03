@@ -56,13 +56,13 @@
 .ferro-product__btn { margin-top: 1rem; text-align: left !important; }
 .ferro-product__btn .wp-block-button__link, .ferro-product__btn .wc-block-components-product-button__button {
 	background: transparent !important; color: var(--f-fg) !important; border: 1px solid var(--f-rule) !important;
-	border-radius: 999px !important; font-family: var(--mono); font-size: .75rem !important; text-transform: uppercase; letter-spacing: .08em;
+	border-radius: 0 !important; font-family: var(--mono); font-size: .75rem !important; text-transform: uppercase; letter-spacing: .08em;
 	padding: .9em 1.5em !important; min-height: 44px;
 }
 .ferro-product__btn .wp-block-button__link:hover, .ferro-product__btn .wc-block-components-product-button__button:hover { color: var(--f-bg) !important; border-color: var(--f-fg) !important; }
 .ferro-product__btn .added_to_cart { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; margin-left: .8rem; color: var(--f-magnet); }
 .wc-block-components-product-sale-badge, .onsale {
-	background: var(--f-magnet) !important; color: var(--f-on-magnet) !important; border: 0 !important; border-radius: 999px !important;
+	background: var(--f-magnet) !important; color: var(--f-on-magnet) !important; border: 0 !important; border-radius: 0 !important;
 	font-family: var(--mono); text-transform: uppercase; font-size: .7rem !important; letter-spacing: .08em; padding: .4em .9em !important;
 }
 .wp-block-query-pagination { font-family: var(--mono); margin-top: 4rem; }
@@ -83,11 +83,11 @@
 .ferro-pdp__excerpt { font-size: 1.05rem; max-width: 40ch; margin: 1.5rem 0; }
 .ferro-pdp__buy form.cart { display: flex; gap: .6rem; flex-wrap: wrap; margin: 2rem 0 !important; }
 .ferro-pdp__buy .quantity input {
-	width: 4.2em; min-height: 56px; border-radius: 999px; border: 1px solid var(--f-rule); background: transparent; color: var(--f-fg);
+	width: 4.2em; min-height: 56px; border-radius: 0; border: 1px solid var(--f-rule); background: transparent; color: var(--f-fg);
 	text-align: center; font-family: var(--mono);
 }
 .ferro-pdp__buy .single_add_to_cart_button, .ferro-pdp__buy button[type=submit] {
-	flex: 1; min-height: 56px; border-radius: 999px !important; background: var(--f-magnet) !important; color: var(--f-on-magnet) !important;
+	flex: 1; min-height: 56px; border-radius: 0 !important; background: var(--f-magnet) !important; color: var(--f-on-magnet) !important;
 	font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; border: 0;
 }
 .ferro-pdp__perks { border-top: 1px solid var(--f-rule); }
@@ -96,7 +96,7 @@
 .ferro-pdp__meta { margin-top: 1.5rem; gap: .5rem 1.5rem; font-family: var(--mono); font-size: .7rem; text-transform: uppercase; color: var(--f-muted); }
 .ferro-pdp__details { padding: clamp(4rem, 8vw, 8rem) var(--g) 0; max-width: 1100px; }
 .ferro-pdp__details .wc-tabs, .ferro-pdp__details ul.tabs { display: flex; gap: .5rem; padding: 0 !important; margin: 0 0 2rem !important; border: 0 !important; list-style: none; }
-.ferro-pdp__details .wc-tabs li { border: 1px solid var(--f-rule) !important; border-radius: 999px !important; background: transparent !important; margin: 0 !important; padding: 0 !important; }
+.ferro-pdp__details .wc-tabs li { border: 1px solid var(--f-rule) !important; border-radius: 0 !important; background: transparent !important; margin: 0 !important; padding: 0 !important; }
 .ferro-pdp__details .wc-tabs li::before, .ferro-pdp__details .wc-tabs li::after, .ferro-pdp__details .wc-tabs::before { display: none !important; }
 .ferro-pdp__details .wc-tabs li a { padding: .7em 1.3em !important; display: block; font-family: var(--mono); font-size: .75rem; text-transform: uppercase; color: var(--f-fg) !important; }
 .ferro-pdp__details .wc-tabs li.active { background: var(--f-fg) !important; }
@@ -127,17 +127,17 @@
 }
 .wc-block-components-text-input input, .wc-block-components-text-input textarea,
 .wc-blocks-components-select__select, .wc-block-components-combobox .wc-block-components-combobox-control input {
-	background: transparent !important; color: var(--f-fg) !important; border-color: var(--f-rule) !important; border-radius: 14px !important;
+	background: transparent !important; color: var(--f-fg) !important; border-color: var(--f-rule) !important; border-radius: 0 !important;
 }
 .wc-block-components-text-input label, .wc-blocks-components-select__label { color: var(--f-muted) !important; }
 .wc-block-components-button:not(.is-link), .wc-block-cart__submit-button, .wc-block-components-checkout-place-order-button {
-	background: var(--f-magnet) !important; color: var(--f-on-magnet) !important; border-radius: 999px !important; border: 0 !important;
+	background: var(--f-magnet) !important; color: var(--f-on-magnet) !important; border-radius: 0 !important; border: 0 !important;
 	font-family: var(--mono); text-transform: uppercase; letter-spacing: .08em; min-height: 56px;
 }
 .wc-block-components-button.is-link, .wc-block-components-button.outlined { background: transparent !important; color: var(--f-fg) !important; }
 .wc-block-components-totals-wrapper, .wc-block-components-panel, .wc-block-cart-items, .wc-block-cart-items td, .wc-block-cart-items th,
 .wc-block-components-order-summary, .wc-block-components-checkout-step { border-color: var(--f-rule) !important; }
-.wc-block-cart-item__image img { border-radius: 12px; }
+.wc-block-cart-item__image img { border-radius: 0; }
 .wc-block-components-product-name { font-family: var(--display); font-size: 1.2rem !important; letter-spacing: -.03em; color: var(--f-fg) !important; }
 .wc-block-components-totals-footer-item .wc-block-components-totals-item__value,
 .wc-block-components-product-price { color: var(--f-magnet); }
@@ -145,15 +145,15 @@
 	font-family: var(--display) !important; letter-spacing: -.04em; font-size: clamp(1.4rem, 2.4vw, 2rem) !important; text-transform: none;
 }
 .wc-block-components-checkout-step__heading-container { border: 0; }
-.wc-block-components-radio-control__option, .wc-block-components-radio-control-accordion-option { border-color: var(--f-rule) !important; border-radius: 14px; }
+.wc-block-components-radio-control__option, .wc-block-components-radio-control-accordion-option { border-color: var(--f-rule) !important; border-radius: 0; }
 .wc-block-components-radio-control__input:checked { border-color: var(--f-magnet) !important; }
 .wc-block-components-radio-control__input:checked::before { background: var(--f-magnet) !important; }
 .wc-block-components-checkbox__input[type=checkbox] { border-color: var(--f-rule) !important; background: transparent !important; }
 .wc-block-components-checkbox__mark { fill: var(--f-magnet) !important; }
-.wc-block-components-quantity-selector { border-radius: 999px !important; border-color: var(--f-rule) !important; }
+.wc-block-components-quantity-selector { border-radius: 0 !important; border-color: var(--f-rule) !important; }
 .wc-block-components-quantity-selector input { background: transparent; color: var(--f-fg); }
 .wc-block-components-quantity-selector__button { color: var(--f-fg) !important; }
-.wc-block-components-notice-banner { border-radius: 14px; font-family: var(--mono); }
+.wc-block-components-notice-banner { border-radius: 0; font-family: var(--mono); }
 .wc-block-mini-cart__drawer .components-modal__content, .wc-block-mini-cart__drawer .wc-block-mini-cart__template-part { background: var(--f-bg) !important; color: var(--f-fg); }
 .wc-block-mini-cart__title { font-family: var(--display); letter-spacing: -.04em; }
 .wc-block-mini-cart__footer { border-color: var(--f-rule) !important; }
@@ -162,7 +162,7 @@
 .wc-block-grid__product-onsale, .wc-block-components-product-badge { border-color: var(--f-magnet) !important; color: var(--f-magnet) !important; }
 .woocommerce-account .woocommerce, .woocommerce-order { padding: 0 var(--g); }
 
-.wc-blocks-components-select .wc-blocks-components-select__container { background: transparent !important; border-radius: 14px; }
+.wc-blocks-components-select .wc-blocks-components-select__container { background: transparent !important; border-radius: 0; }
 .wc-blocks-components-select__select option { background: var(--f-bg); color: var(--f-fg); }
 .wc-blocks-components-select__expand { fill: var(--f-fg); }
 .ferro-cart .wp-block-post-title, .ferro-checkout .wp-block-post-title { font-size: clamp(2.2rem, 10.5vw, 11rem) !important; }

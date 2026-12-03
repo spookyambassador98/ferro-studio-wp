@@ -37,15 +37,15 @@ add_action( 'init', function () {
 			'ferro-drift'   => __( 'Drifts sideways on scroll', 'ferro' ),
 		),
 		'core/paragraph' => array(
-			'ferro-fill'    => __( 'Scroll fill (word by word)', 'ferro' ),
-			'ferro-label'   => __( 'Index label (mono)', 'ferro' ),
+			'ferro-fill'    => __( 'Develops word by word on scroll', 'ferro' ),
+			'ferro-label'   => __( 'Label (mono)', 'ferro' ),
 		),
 		'core/image'     => array(
-			'ferro-liquid'  => __( 'Shutter reveal on scroll', 'ferro' ),
+			'ferro-liquid'  => __( 'Clip reveal on scroll', 'ferro' ),
 			'ferro-parallax' => __( 'Parallax', 'ferro' ),
 		),
 		'core/button'    => array(
-			'ferro-magnet'  => __( 'Signal (filled)', 'ferro' ),
+			'ferro-magnet'  => __( 'REC (signal, filled)', 'ferro' ),
 			'ferro-ghost'   => __( 'Ghost', 'ferro' ),
 		),
 		'core/group'     => array(
@@ -98,8 +98,9 @@ remove_action( 'wp_head', 'rsd_link' );
 
 /**
  * Color scheme bootstrap — runs before first paint so there is no flash.
- * Also flags returning visitors (skip preloader) and in-flight page
- * transitions (start with the curtain closed).
+ * Also flags returning visitors (skip preloader), in-flight page
+ * transitions (start with the curtain closed) and arrivals through the
+ * frame → case-cover morph (view transition).
  */
 add_action( 'wp_head', function () {
 	?>
@@ -115,6 +116,7 @@ add_action( 'wp_head', function () {
 		try {
 			if (s.getItem('ferro:seen')) h.classList.add('is-returning');
 			if (s.getItem('ferro:transit')) h.classList.add('is-transit');
+			if (s.getItem('ferro:morph')) { h.classList.add('is-morph'); s.removeItem('ferro:morph'); }
 		} catch (e) {}
 	})(document, sessionStorage);
 	</script>

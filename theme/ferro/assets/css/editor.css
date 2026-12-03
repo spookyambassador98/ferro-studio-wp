@@ -1,14 +1,23 @@
-/* Editor-only adjustments: show final states (no JS motion in the editor). */
+/* Editor-only adjustments: show the final state of every scene (no motion,
+   no pins) so the page is easy to edit in the block editor. */
 .editor-styles-wrapper { background: var(--f-bg); color: var(--f-fg); }
-.editor-styles-wrapper .ferro-hero { min-height: 70vh; }
-.editor-styles-wrapper .ferro-hero__side { position: relative; top: 0; width: auto; }
-.editor-styles-wrapper .ferro-cycle em { white-space: normal; }
-.editor-styles-wrapper .ferro-reel .wp-block-query { display: block; width: auto; }
-.editor-styles-wrapper .ferro-reel__row { flex-wrap: wrap; }
+.editor-styles-wrapper .ferro-header-wrap { position: relative; }
+.editor-styles-wrapper .ferro-hero { height: auto; min-height: 0; overflow: visible; --mt: 0px; --mb: 0px; --ml: 0px; padding: 1rem var(--g) 2rem !important; }
+.editor-styles-wrapper .ferro-hero__top,
+.editor-styles-wrapper .ferro-hero__bottom,
+.editor-styles-wrapper .ferro-hero__title { position: relative; inset: auto; height: auto; }
+.editor-styles-wrapper .ferro-hero__title { mix-blend-mode: normal; color: var(--f-fg); margin-top: 1rem !important; }
+.editor-styles-wrapper .ferro-monitor { position: relative; inset: auto; aspect-ratio: 2.39; clip-path: none; margin-top: 1rem !important; }
+.editor-styles-wrapper .ferro-hud { inset: 0; }
+.editor-styles-wrapper .ferro-monitor__frames > li:not(:first-child) { display: none; }
+.editor-styles-wrapper .ferro-film__track { width: auto; flex-wrap: wrap; }
+.editor-styles-wrapper .ferro-film__track > li { width: 30%; }
+.editor-styles-wrapper .ferro-film__ghost { position: relative; transform: none; top: 0; font-size: 6rem !important; }
+.editor-styles-wrapper .ferro-step { position: relative; top: 0; }
+.editor-styles-wrapper .ferro-service { --p: 1; }
+.editor-styles-wrapper .ferro-clapper__stick { transform: none; }
+.editor-styles-wrapper .ferro-marquee__row + .ferro-marquee__row { display: none; }
 .editor-styles-wrapper .ferro-hscroll__track > .block-editor-block-list__layout { display: flex; }
 .editor-styles-wrapper .ferro-panel { min-height: 40vh; }
 .editor-styles-wrapper .is-style-ferro-stack > li { position: relative; top: 0; }
-.editor-styles-wrapper .ferro-cta__band { transform: none; }
-.editor-styles-wrapper .ferro-marquee__row + .ferro-marquee__row { display: none; }
 .editor-styles-wrapper :is(.is-style-ferro-reveal, .is-style-ferro-chars) { visibility: visible !important; animation: none !important; }
-.editor-styles-wrapper .ferro-header-wrap { position: relative; }

@@ -1,5 +1,5 @@
 /**
- * Boot order: core (GSAP, native scroll) → wait for fonts (so SplitText measures the
+ * Boot order: core (GSAP, Lenis) → wait for fonts (so SplitText measures the
  * real glyphs, max 1.2s) → run every registered module in load order.
  * A module that throws never takes the rest of the site down with it.
  */

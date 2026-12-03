@@ -51,5 +51,5 @@ $wrapper = get_block_wrapper_attributes( array( 'class' => 'ferro-form' ) );
 		}
 		?></p>
 	</div>
-	<div class="ferro-form__stamp" aria-hidden="true"><span><?php esc_html_e( 'Принято', 'ferro' ); ?></span></div>
+	<div class="ferro-form__stamp" aria-hidden="true"><span><?php esc_html_e( 'Снято!', 'ferro' ); ?></span></div>
 </form>
