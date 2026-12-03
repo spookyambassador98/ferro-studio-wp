@@ -1,0 +1,22 @@
+{
+	"$schema": "https://playground.wordpress.net/blueprint-schema.json",
+	"meta": {
+		"title": "FERRO — studio site + WooCommerce store",
+		"description": "Block theme FERRO with demo content: 6 case studies, studio pages and the «Литейная» store.",
+		"author": "FERRO"
+	},
+	"landingPage": "/",
+	"preferredVersions": { "php": "8.3", "wp": "latest" },
+	"features": { "networking": true },
+	"login": true,
+	"steps": [
+		{ "step": "setSiteLanguage", "language": "ru_RU" },
+		{
+			"step": "installPlugin",
+			"pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" },
+			"options": { "activate": true }
+		},
+		{ "step": "activateTheme", "themeFolderName": "ferro" },
+		{ "step": "wp-cli", "command": "wp ferro seed" }
+	]
+}

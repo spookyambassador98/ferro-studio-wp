@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ferro/contact-form",
+	"title": "Бриф-форма",
+	"category": "ferro",
+	"icon": "email",
+	"description": "Форма брифа: чипы задач, бюджет, сообщение. Без reCAPTCHA — honeypot + time-trap.",
+	"textdomain": "ferro",
+	"attributes": {
+		"kinds": {
+			"type": "string",
+			"default": "Сайт · Магазин · WebGL / 3D · Дизайн-система · Поддержка"
+		},
+		"budgets": {
+			"type": "string",
+			"default": "до 500 тыс. ₽ · 0,5–1 млн ₽ · 1–3 млн ₽ · 3 млн ₽ +"
+		},
+		"button": {
+			"type": "string",
+			"default": "Отправить бриф"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"align": [
+			"wide"
+		]
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

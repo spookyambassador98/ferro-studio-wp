@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ferro/clock",
+	"title": "Часы студии",
+	"category": "ferro",
+	"icon": "clock",
+	"description": "Живое время студии в выбранном часовом поясе.",
+	"textdomain": "ferro",
+	"attributes": {
+		"city": {
+			"type": "string",
+			"default": "Москва"
+		},
+		"tz": {
+			"type": "string",
+			"default": "Europe/Moscow"
+		}
+	},
+	"supports": {
+		"color": {
+			"text": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

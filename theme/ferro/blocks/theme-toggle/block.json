@@ -1,0 +1,18 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ferro/theme-toggle",
+	"title": "Переключатель темы",
+	"category": "ferro",
+	"icon": "admin-appearance",
+	"description": "Тёмная/светлая тема: новая заливается чернильной каплей из точки клика.",
+	"textdomain": "ferro",
+	"attributes": {},
+	"supports": {
+		"color": {
+			"text": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

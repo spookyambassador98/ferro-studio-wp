@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ferro/wordmark",
+	"title": "Гигантский вордмарк",
+	"category": "ferro",
+	"icon": "editor-textcolor",
+	"description": "Огромное слово на всю ширину: буквы поднимаются «из пола» по скроллу.",
+	"textdomain": "ferro",
+	"attributes": {
+		"text": {
+			"type": "string",
+			"default": "FERRO"
+		}
+	},
+	"supports": {
+		"align": [
+			"full",
+			"wide"
+		],
+		"anchor": true,
+		"color": {
+			"text": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

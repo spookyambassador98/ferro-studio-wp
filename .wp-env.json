@@ -1,0 +1,10 @@
+{
+	"core": null,
+	"phpVersion": "8.3",
+	"plugins": [ "https://downloads.wordpress.org/plugin/woocommerce.latest-stable.zip" ],
+	"themes": [ "./theme/ferro" ],
+	"config": { "WP_DEBUG": false },
+	"lifecycleScripts": {
+		"afterStart": "npx wp-env run cli wp theme activate ferro && npx wp-env run cli wp language core install ru_RU --activate && npx wp-env run cli wp language plugin install woocommerce ru_RU && npx wp-env run cli wp ferro seed"
+	}
+}

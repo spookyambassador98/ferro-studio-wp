@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ferro/ferrofluid",
+	"title": "Ферро-сцена (WebGL)",
+	"category": "ferro",
+	"icon": "admin-site-alt3",
+	"description": "Живая ферро-жидкость на WebGL: тянется шипами к курсору. Внутри — любые блоки.",
+	"textdomain": "ferro",
+	"attributes": {
+		"intensity": {
+			"type": "number",
+			"default": 1
+		},
+		"tall": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"align": [
+			"full"
+		],
+		"anchor": true,
+		"html": false,
+		"spacing": {
+			"padding": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

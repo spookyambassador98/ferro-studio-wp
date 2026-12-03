@@ -1,0 +1,39 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ferro/counter",
+	"title": "Счётчик",
+	"category": "ferro",
+	"icon": "performance",
+	"description": "Число, которое прокручивается до значения при появлении.",
+	"textdomain": "ferro",
+	"attributes": {
+		"value": {
+			"type": "number",
+			"default": 120
+		},
+		"prefix": {
+			"type": "string",
+			"default": ""
+		},
+		"suffix": {
+			"type": "string",
+			"default": "+"
+		},
+		"label": {
+			"type": "string",
+			"default": "запусков"
+		}
+	},
+	"supports": {
+		"anchor": true,
+		"color": {
+			"text": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

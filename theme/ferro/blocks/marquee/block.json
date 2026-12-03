@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "ferro/marquee",
+	"title": "Бегущая строка (скорость скролла)",
+	"category": "ferro",
+	"icon": "editor-insertmore",
+	"description": "Бесконечная строка: ускоряется и наклоняется от скорости скролла, разворачивается при скролле вверх.",
+	"textdomain": "ferro",
+	"attributes": {
+		"items": {
+			"type": "string",
+			"default": "Сайты · Магазины · WebGL · Моушн · WordPress · WooCommerce"
+		},
+		"speed": {
+			"type": "number",
+			"default": 1
+		},
+		"outline": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"align": [
+			"full",
+			"wide"
+		],
+		"anchor": true,
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}
