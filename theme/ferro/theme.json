@@ -1,508 +1,6 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/theme.json",
 	"version": 3,
-	"settings": {
-		"appearanceTools": true,
-		"useRootPaddingAwareAlignments": true,
-		"layout": {
-			"contentSize": "760px",
-			"wideSize": "1680px"
-		},
-		"color": {
-			"defaultPalette": false,
-			"defaultGradients": false,
-			"defaultDuotone": false,
-			"custom": true,
-			"palette": [
-				{
-					"slug": "base",
-					"name": "Сцена (фон темы)",
-					"color": "var(--f-bg)"
-				},
-				{
-					"slug": "surface",
-					"name": "Поверхность",
-					"color": "var(--f-surface)"
-				},
-				{
-					"slug": "contrast",
-					"name": "Текст (контраст)",
-					"color": "var(--f-fg)"
-				},
-				{
-					"slug": "muted",
-					"name": "Приглушённый",
-					"color": "var(--f-muted)"
-				},
-				{
-					"slug": "rec",
-					"name": "REC (действие)",
-					"color": "var(--f-rec)"
-				},
-				{
-					"slug": "marker",
-					"name": "Маркер (плейхед)",
-					"color": "var(--f-marker)"
-				},
-				{
-					"slug": "ink",
-					"name": "Плёнка (всегда тёмный)",
-					"color": "#0A0A0B"
-				},
-				{
-					"slug": "paper",
-					"name": "Ракорд (всегда светлый)",
-					"color": "#ECE8DF"
-				}
-			]
-		},
-		"typography": {
-			"defaultFontSizes": false,
-			"fluid": true,
-			"customFontSize": true,
-			"fontFamilies": [
-				{
-					"slug": "display",
-					"name": "Unbounded (заголовки)",
-					"fontFamily": "\"Unbounded\", \"Arial Black\", system-ui, sans-serif",
-					"fontFace": [
-						{
-							"fontFamily": "Unbounded",
-							"fontStyle": "normal",
-							"fontWeight": "200 900",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/Unbounded-latin.woff2"
-							],
-							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-						},
-						{
-							"fontFamily": "Unbounded",
-							"fontStyle": "normal",
-							"fontWeight": "200 900",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/Unbounded-latin-ext.woff2"
-							],
-							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
-						},
-						{
-							"fontFamily": "Unbounded",
-							"fontStyle": "normal",
-							"fontWeight": "200 900",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/Unbounded-cyrillic.woff2"
-							],
-							"unicodeRange": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116"
-						},
-						{
-							"fontFamily": "Unbounded",
-							"fontStyle": "normal",
-							"fontWeight": "200 900",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/Unbounded-cyrillic-ext.woff2"
-							],
-							"unicodeRange": "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F"
-						}
-					]
-				},
-				{
-					"slug": "sans",
-					"name": "Onest (текст)",
-					"fontFamily": "\"Onest\", system-ui, -apple-system, \"Segoe UI\", sans-serif",
-					"fontFace": [
-						{
-							"fontFamily": "Onest",
-							"fontStyle": "normal",
-							"fontWeight": "100 900",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/Onest-latin.woff2"
-							],
-							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-						},
-						{
-							"fontFamily": "Onest",
-							"fontStyle": "normal",
-							"fontWeight": "100 900",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/Onest-latin-ext.woff2"
-							],
-							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
-						},
-						{
-							"fontFamily": "Onest",
-							"fontStyle": "normal",
-							"fontWeight": "100 900",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/Onest-cyrillic.woff2"
-							],
-							"unicodeRange": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116"
-						},
-						{
-							"fontFamily": "Onest",
-							"fontStyle": "normal",
-							"fontWeight": "100 900",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/Onest-cyrillic-ext.woff2"
-							],
-							"unicodeRange": "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F"
-						}
-					]
-				},
-				{
-					"slug": "serif",
-					"name": "Cormorant Garamond (акцент)",
-					"fontFamily": "\"Cormorant Garamond\", Georgia, serif",
-					"fontFace": [
-						{
-							"fontFamily": "Cormorant Garamond",
-							"fontStyle": "italic",
-							"fontWeight": "300 700",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/CormorantGaramond-italic-latin.woff2"
-							],
-							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-						},
-						{
-							"fontFamily": "Cormorant Garamond",
-							"fontStyle": "italic",
-							"fontWeight": "300 700",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/CormorantGaramond-italic-latin-ext.woff2"
-							],
-							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
-						},
-						{
-							"fontFamily": "Cormorant Garamond",
-							"fontStyle": "italic",
-							"fontWeight": "300 700",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/CormorantGaramond-italic-cyrillic.woff2"
-							],
-							"unicodeRange": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116"
-						},
-						{
-							"fontFamily": "Cormorant Garamond",
-							"fontStyle": "italic",
-							"fontWeight": "300 700",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/CormorantGaramond-italic-cyrillic-ext.woff2"
-							],
-							"unicodeRange": "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F"
-						}
-					]
-				},
-				{
-					"slug": "mono",
-					"name": "JetBrains Mono (интерфейс)",
-					"fontFamily": "\"JetBrains Mono\", ui-monospace, Menlo, monospace",
-					"fontFace": [
-						{
-							"fontFamily": "JetBrains Mono",
-							"fontStyle": "normal",
-							"fontWeight": "100 800",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/JetBrainsMono-latin.woff2"
-							],
-							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
-						},
-						{
-							"fontFamily": "JetBrains Mono",
-							"fontStyle": "normal",
-							"fontWeight": "100 800",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/JetBrainsMono-latin-ext.woff2"
-							],
-							"unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF"
-						},
-						{
-							"fontFamily": "JetBrains Mono",
-							"fontStyle": "normal",
-							"fontWeight": "100 800",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/JetBrainsMono-cyrillic.woff2"
-							],
-							"unicodeRange": "U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116"
-						},
-						{
-							"fontFamily": "JetBrains Mono",
-							"fontStyle": "normal",
-							"fontWeight": "100 800",
-							"fontDisplay": "swap",
-							"src": [
-								"file:./assets/fonts/JetBrainsMono-cyrillic-ext.woff2"
-							],
-							"unicodeRange": "U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F"
-						}
-					]
-				}
-			],
-			"fontSizes": [
-				{
-					"slug": "xs",
-					"name": "XS",
-					"size": "0.6875rem",
-					"fluid": false
-				},
-				{
-					"slug": "sm",
-					"name": "S",
-					"size": "0.8125rem",
-					"fluid": false
-				},
-				{
-					"slug": "md",
-					"name": "M",
-					"size": "1rem",
-					"fluid": {
-						"min": "0.95rem",
-						"max": "1.05rem"
-					}
-				},
-				{
-					"slug": "lg",
-					"name": "L",
-					"size": "1.5rem",
-					"fluid": {
-						"min": "1.25rem",
-						"max": "1.75rem"
-					}
-				},
-				{
-					"slug": "xl",
-					"name": "XL",
-					"size": "3rem",
-					"fluid": {
-						"min": "1.9rem",
-						"max": "3.6rem"
-					}
-				},
-				{
-					"slug": "xxl",
-					"name": "XXL",
-					"size": "6rem",
-					"fluid": {
-						"min": "2.4rem",
-						"max": "7rem"
-					}
-				},
-				{
-					"slug": "display",
-					"name": "Дисплей",
-					"size": "clamp(3rem, 15vw, 17rem)",
-					"fluid": false
-				}
-			]
-		},
-		"spacing": {
-			"units": [
-				"px",
-				"rem",
-				"vw",
-				"vh",
-				"%"
-			],
-			"defaultSpacingSizes": false,
-			"spacingSizes": [
-				{
-					"slug": "10",
-					"name": "2XS",
-					"size": "clamp(0.375rem, 0.3rem + 0.3vw, 0.5rem)"
-				},
-				{
-					"slug": "20",
-					"name": "XS",
-					"size": "clamp(0.75rem, 0.6rem + 0.5vw, 1rem)"
-				},
-				{
-					"slug": "30",
-					"name": "S",
-					"size": "clamp(1rem, 0.8rem + 1vw, 1.75rem)"
-				},
-				{
-					"slug": "40",
-					"name": "M",
-					"size": "clamp(1.5rem, 1rem + 2vw, 3rem)"
-				},
-				{
-					"slug": "50",
-					"name": "L",
-					"size": "clamp(2.5rem, 1.5rem + 4vw, 6rem)"
-				},
-				{
-					"slug": "60",
-					"name": "XL",
-					"size": "clamp(4rem, 2rem + 8vw, 10rem)"
-				},
-				{
-					"slug": "70",
-					"name": "2XL",
-					"size": "clamp(6rem, 3rem + 12vw, 16rem)"
-				}
-			]
-		},
-		"custom": {
-			"ease": {
-				"out": "cubic-bezier(.16,1,.3,1)",
-				"cut": "cubic-bezier(.76,0,.24,1)",
-				"snap": "cubic-bezier(.65,.05,0,1)"
-			},
-			"gutter": "clamp(16px, 2.2vw, 40px)"
-		},
-		"blocks": {
-			"core/button": {
-				"border": {
-					"radius": true
-				}
-			}
-		}
-	},
-	"styles": {
-		"color": {
-			"background": "var:preset|color|base",
-			"text": "var:preset|color|contrast"
-		},
-		"spacing": {
-			"padding": {
-				"left": "var:custom|gutter",
-				"right": "var:custom|gutter"
-			},
-			"blockGap": "var:preset|spacing|30"
-		},
-		"typography": {
-			"fontFamily": "var:preset|font-family|sans",
-			"fontSize": "var:preset|font-size|md",
-			"lineHeight": "1.5"
-		},
-		"elements": {
-			"heading": {
-				"typography": {
-					"fontFamily": "var:preset|font-family|display",
-					"fontWeight": "600",
-					"lineHeight": "0.95",
-					"letterSpacing": "-0.035em",
-					"textTransform": "uppercase"
-				}
-			},
-			"h1": {
-				"typography": {
-					"fontSize": "var:preset|font-size|xxl"
-				}
-			},
-			"h2": {
-				"typography": {
-					"fontSize": "var:preset|font-size|xl"
-				}
-			},
-			"h3": {
-				"typography": {
-					"fontSize": "var:preset|font-size|lg",
-					"letterSpacing": "-0.02em",
-					"lineHeight": "1.05"
-				}
-			},
-			"h4": {
-				"typography": {
-					"fontSize": "var:preset|font-size|md",
-					"letterSpacing": "0",
-					"lineHeight": "1.2"
-				}
-			},
-			"link": {
-				"color": {
-					"text": "currentColor"
-				},
-				"typography": {
-					"textDecoration": "none"
-				}
-			},
-			"button": {
-				"color": {
-					"background": "var:preset|color|contrast",
-					"text": "var:preset|color|base"
-				},
-				"border": {
-					"radius": "0"
-				},
-				"typography": {
-					"fontFamily": "var:preset|font-family|mono",
-					"fontSize": "var:preset|font-size|xs",
-					"textTransform": "uppercase",
-					"letterSpacing": "0.08em"
-				},
-				"spacing": {
-					"padding": {
-						"top": "1.05em",
-						"bottom": "1.05em",
-						"left": "1.9em",
-						"right": "1.9em"
-					}
-				}
-			},
-			"caption": {
-				"typography": {
-					"fontSize": "var:preset|font-size|xs",
-					"textTransform": "uppercase",
-					"letterSpacing": "0.08em"
-				},
-				"color": {
-					"text": "var:preset|color|muted"
-				}
-			}
-		},
-		"blocks": {
-			"core/site-title": {
-				"typography": {
-					"fontFamily": "var:preset|font-family|display",
-					"fontWeight": "700",
-					"fontSize": "1rem",
-					"letterSpacing": "-0.02em",
-					"textTransform": "uppercase"
-				}
-			},
-			"core/navigation": {
-				"typography": {
-					"fontSize": "var:preset|font-size|xs",
-					"textTransform": "uppercase",
-					"letterSpacing": "0.08em"
-				}
-			},
-			"core/separator": {
-				"color": {
-					"text": "var:preset|color|contrast"
-				},
-				"border": {
-					"width": "1px"
-				}
-			},
-			"core/quote": {
-				"typography": {
-					"fontFamily": "var:preset|font-family|serif",
-					"fontStyle": "italic",
-					"fontSize": "var:preset|font-size|xl",
-					"lineHeight": "1.05"
-				}
-			},
-			"core/post-title": {
-				"typography": {
-					"fontFamily": "var:preset|font-family|display"
-				}
-			}
-		}
-	},
 	"templateParts": [
 		{
 			"name": "header",
@@ -523,5 +21,500 @@
 				"page"
 			]
 		}
-	]
+	],
+	"settings": {
+		"appearanceTools": true,
+		"useRootPaddingAwareAlignments": true,
+		"layout": {
+			"contentSize": "780px",
+			"wideSize": "1600px"
+		},
+		"color": {
+			"defaultPalette": false,
+			"defaultGradients": false,
+			"defaultDuotone": false,
+			"custom": true,
+			"palette": [
+				{
+					"slug": "base",
+					"name": "Фон (бумага)",
+					"color": "#ECEDF0"
+				},
+				{
+					"slug": "surface",
+					"name": "Поверхность",
+					"color": "#F7F7F5"
+				},
+				{
+					"slug": "contrast",
+					"name": "Текст (тушь)",
+					"color": "#0E1219"
+				},
+				{
+					"slug": "muted",
+					"name": "Вторичный текст",
+					"color": "#5B616E"
+				},
+				{
+					"slug": "line",
+					"name": "Линии",
+					"color": "#C9CCD3"
+				},
+				{
+					"slug": "cobalt",
+					"name": "Кобальт (сигнал)",
+					"color": "#2B44FF"
+				},
+				{
+					"slug": "lime",
+					"name": "Лайм (живое)",
+					"color": "#C8F03C"
+				},
+				{
+					"slug": "kraft",
+					"name": "Крафт",
+					"color": "#E6DCC9"
+				},
+				{
+					"slug": "blueprint",
+					"name": "Чертёж",
+					"color": "#1C34C9"
+				}
+			]
+		},
+		"typography": {
+			"defaultFontSizes": false,
+			"fluid": true,
+			"customFontSize": true,
+			"lineHeight": true,
+			"letterSpacing": true,
+			"textTransform": true,
+			"writingMode": false,
+			"fontFamilies": [
+				{
+					"slug": "sans",
+					"name": "Geologica",
+					"fontFamily": "\"Geologica\", ui-sans-serif, system-ui, sans-serif",
+					"fontFace": [
+						{
+							"fontFamily": "Geologica",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116",
+							"src": [
+								"file:./assets/fonts/Geologica-cyrillic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Geologica",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F",
+							"src": [
+								"file:./assets/fonts/Geologica-cyrillic-ext.woff2"
+							]
+						},
+						{
+							"fontFamily": "Geologica",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+							"src": [
+								"file:./assets/fonts/Geologica-latin.woff2"
+							]
+						},
+						{
+							"fontFamily": "Geologica",
+							"fontStyle": "normal",
+							"fontWeight": "100 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
+							"src": [
+								"file:./assets/fonts/Geologica-latin-ext.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "serif",
+					"name": "Playfair (курсив)",
+					"fontFamily": "\"Playfair\", \"Georgia\", serif",
+					"fontFace": [
+						{
+							"fontFamily": "Playfair",
+							"fontStyle": "italic",
+							"fontWeight": "300 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116",
+							"src": [
+								"file:./assets/fonts/Playfair-italic-cyrillic.woff2"
+							]
+						},
+						{
+							"fontFamily": "Playfair",
+							"fontStyle": "italic",
+							"fontWeight": "300 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F",
+							"src": [
+								"file:./assets/fonts/Playfair-italic-cyrillic-ext.woff2"
+							]
+						},
+						{
+							"fontFamily": "Playfair",
+							"fontStyle": "italic",
+							"fontWeight": "300 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+							"src": [
+								"file:./assets/fonts/Playfair-italic-latin.woff2"
+							]
+						},
+						{
+							"fontFamily": "Playfair",
+							"fontStyle": "italic",
+							"fontWeight": "300 900",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
+							"src": [
+								"file:./assets/fonts/Playfair-italic-latin-ext.woff2"
+							]
+						}
+					]
+				},
+				{
+					"slug": "mono",
+					"name": "IBM Plex Mono",
+					"fontFamily": "\"IBM Plex Mono\", ui-monospace, monospace",
+					"fontFace": [
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116",
+							"src": [
+								"file:./assets/fonts/PlexMono-400-cyrillic.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F",
+							"src": [
+								"file:./assets/fonts/PlexMono-400-cyrillic-ext.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+							"src": [
+								"file:./assets/fonts/PlexMono-400-latin.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "400",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
+							"src": [
+								"file:./assets/fonts/PlexMono-400-latin-ext.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116",
+							"src": [
+								"file:./assets/fonts/PlexMono-500-cyrillic.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0460-052F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F",
+							"src": [
+								"file:./assets/fonts/PlexMono-500-cyrillic-ext.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD",
+							"src": [
+								"file:./assets/fonts/PlexMono-500-latin.woff2"
+							]
+						},
+						{
+							"fontFamily": "IBM Plex Mono",
+							"fontStyle": "normal",
+							"fontWeight": "500",
+							"fontDisplay": "swap",
+							"unicodeRange": "U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF",
+							"src": [
+								"file:./assets/fonts/PlexMono-500-latin-ext.woff2"
+							]
+						}
+					]
+				}
+			],
+			"fontSizes": [
+				{
+					"slug": "xs",
+					"name": "XS (метки)",
+					"size": "0.72rem",
+					"fluid": false
+				},
+				{
+					"slug": "s",
+					"name": "S",
+					"size": "0.875rem",
+					"fluid": false
+				},
+				{
+					"slug": "m",
+					"name": "M (текст)",
+					"size": "1.0625rem",
+					"fluid": {
+						"min": "1rem",
+						"max": "1.125rem"
+					}
+				},
+				{
+					"slug": "l",
+					"name": "L (лид)",
+					"size": "1.5rem",
+					"fluid": {
+						"min": "1.25rem",
+						"max": "1.75rem"
+					}
+				},
+				{
+					"slug": "xl",
+					"name": "XL",
+					"size": "2.75rem",
+					"fluid": {
+						"min": "2rem",
+						"max": "3.5rem"
+					}
+				},
+				{
+					"slug": "xxl",
+					"name": "XXL",
+					"size": "5rem",
+					"fluid": {
+						"min": "2.75rem",
+						"max": "6.5rem"
+					}
+				},
+				{
+					"slug": "display",
+					"name": "Display",
+					"size": "9rem",
+					"fluid": {
+						"min": "3.4rem",
+						"max": "12rem"
+					}
+				}
+			]
+		},
+		"spacing": {
+			"defaultSpacingSizes": false,
+			"units": [
+				"px",
+				"rem",
+				"vw",
+				"vh",
+				"%"
+			],
+			"spacingSizes": [
+				{
+					"slug": "10",
+					"name": "2XS",
+					"size": "0.5rem"
+				},
+				{
+					"slug": "20",
+					"name": "XS",
+					"size": "clamp(0.75rem, 1vw, 1rem)"
+				},
+				{
+					"slug": "30",
+					"name": "S",
+					"size": "clamp(1rem, 1.6vw, 1.5rem)"
+				},
+				{
+					"slug": "40",
+					"name": "M",
+					"size": "clamp(1.5rem, 2.6vw, 2.5rem)"
+				},
+				{
+					"slug": "50",
+					"name": "L",
+					"size": "clamp(2.5rem, 5vw, 5rem)"
+				},
+				{
+					"slug": "60",
+					"name": "XL",
+					"size": "clamp(4rem, 9vw, 9rem)"
+				},
+				{
+					"slug": "70",
+					"name": "2XL",
+					"size": "clamp(6rem, 14vw, 14rem)"
+				}
+			]
+		},
+		"custom": {
+			"ease": {
+				"out": "cubic-bezier(.16,1,.3,1)",
+				"inout": "cubic-bezier(.76,0,.24,1)",
+				"spring": "cubic-bezier(.34,1.56,.64,1)"
+			},
+			"gutter": "clamp(16px, 2.4vw, 40px)",
+			"radius": {
+				"s": "10px",
+				"m": "18px",
+				"l": "28px",
+				"pill": "999px"
+			}
+		},
+		"blocks": {
+			"core/button": {
+				"border": {
+					"radius": true
+				}
+			}
+		}
+	},
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--base)",
+			"text": "var(--wp--preset--color--contrast)"
+		},
+		"spacing": {
+			"padding": {
+				"left": "var(--wp--custom--gutter)",
+				"right": "var(--wp--custom--gutter)",
+				"top": "0",
+				"bottom": "0"
+			},
+			"blockGap": "1.25rem"
+		},
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--sans)",
+			"fontSize": "var(--wp--preset--font-size--m)",
+			"lineHeight": "1.55",
+			"fontWeight": "400"
+		},
+		"elements": {
+			"link": {
+				"color": {
+					"text": "currentColor"
+				},
+				"typography": {
+					"textDecoration": "none"
+				}
+			},
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--sans)",
+					"fontWeight": "760",
+					"lineHeight": "0.95",
+					"letterSpacing": "-0.04em"
+				}
+			},
+			"h1": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xxl)"
+				}
+			},
+			"h2": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--xl)"
+				}
+			},
+			"h3": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--l)",
+					"letterSpacing": "-0.02em",
+					"lineHeight": "1.1"
+				}
+			},
+			"h4": {
+				"typography": {
+					"fontSize": "var(--wp--preset--font-size--m)",
+					"letterSpacing": "-0.01em",
+					"lineHeight": "1.2"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--preset--color--contrast)",
+					"text": "var(--wp--preset--color--base)"
+				},
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--mono)",
+					"fontSize": "var(--wp--preset--font-size--xs)",
+					"fontWeight": "500",
+					"letterSpacing": "0.08em",
+					"textTransform": "uppercase",
+					"lineHeight": "1"
+				},
+				"border": {
+					"radius": "999px"
+				},
+				"spacing": {
+					"padding": {
+						"top": "1.05rem",
+						"bottom": "1.05rem",
+						"left": "1.6rem",
+						"right": "1.6rem"
+					}
+				}
+			}
+		},
+		"blocks": {
+			"core/site-title": {
+				"typography": {
+					"fontWeight": "800",
+					"fontSize": "1.05rem",
+					"letterSpacing": "-0.03em",
+					"textTransform": "uppercase"
+				}
+			},
+			"core/quote": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--serif)",
+					"fontStyle": "italic",
+					"fontSize": "var(--wp--preset--font-size--xl)",
+					"lineHeight": "1.05",
+					"fontWeight": "400"
+				}
+			},
+			"core/separator": {
+				"color": {
+					"text": "var(--wp--preset--color--line)"
+				},
+				"border": {
+					"width": "1px"
+				}
+			}
+		}
+	}
 }

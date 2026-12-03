@@ -1,23 +1,30 @@
-/* Editor-only adjustments: show the final state of every scene (no motion,
-   no pins) so the page is easy to edit in the block editor. */
-.editor-styles-wrapper { background: var(--f-bg); color: var(--f-fg); }
-.editor-styles-wrapper .ferro-header-wrap { position: relative; }
-.editor-styles-wrapper .ferro-hero { height: auto; min-height: 0; overflow: visible; --mt: 0px; --mb: 0px; --ml: 0px; padding: 1rem var(--g) 2rem !important; }
-.editor-styles-wrapper .ferro-hero__top,
-.editor-styles-wrapper .ferro-hero__bottom,
-.editor-styles-wrapper .ferro-hero__title { position: relative; inset: auto; height: auto; }
-.editor-styles-wrapper .ferro-hero__title { mix-blend-mode: normal; color: var(--f-fg); margin-top: 1rem !important; }
-.editor-styles-wrapper .ferro-monitor { position: relative; inset: auto; aspect-ratio: 2.39; clip-path: none; margin-top: 1rem !important; }
-.editor-styles-wrapper .ferro-hud { inset: 0; }
-.editor-styles-wrapper .ferro-monitor__frames > li:not(:first-child) { display: none; }
-.editor-styles-wrapper .ferro-film__track { width: auto; flex-wrap: wrap; }
-.editor-styles-wrapper .ferro-film__track > li { width: 30%; }
-.editor-styles-wrapper .ferro-film__ghost { position: relative; transform: none; top: 0; font-size: 6rem !important; }
-.editor-styles-wrapper .ferro-step { position: relative; top: 0; }
-.editor-styles-wrapper .ferro-service { --p: 1; }
-.editor-styles-wrapper .ferro-clapper__stick { transform: none; }
-.editor-styles-wrapper .ferro-marquee__row + .ferro-marquee__row { display: none; }
-.editor-styles-wrapper .ferro-hscroll__track > .block-editor-block-list__layout { display: flex; }
-.editor-styles-wrapper .ferro-panel { min-height: 40vh; }
-.editor-styles-wrapper .is-style-ferro-stack > li { position: relative; top: 0; }
-.editor-styles-wrapper :is(.is-style-ferro-reveal, .is-style-ferro-chars) { visibility: visible !important; animation: none !important; }
+/* ==========================================================================
+   FERRO — editor canvas
+   The editor shows every block in its final, readable state: no scroll
+   scenes, no hidden starts, no sticky pins. Colour worlds still apply, so a
+   section styled «Мир: синий» looks blue while you edit it.
+   ========================================================================== */
+
+.editor-styles-wrapper { background: var(--bg); color: var(--ink); font-family: var(--sans); }
+
+/* Scroll scenes are flat in the editor. */
+.editor-styles-wrapper .ferro-hero { min-height: 0; }
+.editor-styles-wrapper .ferro-hero__pin { position: relative; top: auto; min-height: 0; padding-top: 40px; }
+.editor-styles-wrapper .ferro-build__sticky,
+.editor-styles-wrapper .ferro-contact__aside,
+.editor-styles-wrapper .ferro-pdp__media { position: relative; top: auto; }
+.editor-styles-wrapper .ferro-step { min-height: 0; padding: 40px 0; }
+.editor-styles-wrapper .ferro-pagehead { padding-top: 60px; }
+
+/* Worlds: in the front end the whole page changes colour; in the editor the
+   section simply wears its own palette. */
+.editor-styles-wrapper [class*="is-style-world-"] { background: var(--bg); color: var(--ink); }
+.editor-styles-wrapper .is-style-world-paper { --bg: #E7DECD; --surface: #F3EDE1; --ink: #241C14; --ink-2: #6F604C; --line: rgba(36, 28, 20, .16); }
+.editor-styles-wrapper .is-style-world-blueprint { --bg: #1D35C8; --surface: #2540D8; --ink: #F3F5FF; --ink-2: #B7C1F6; --line: rgba(243, 245, 255, .22); --signal: #C8F03C; }
+.editor-styles-wrapper .is-style-world-ink { --bg: #0C0E13; --surface: #151922; --ink: #E8E9ED; --ink-2: #8E94A1; --line: rgba(232, 233, 237, .14); --signal: #C8F03C; }
+.editor-styles-wrapper .is-style-world-cobalt { --bg: #2B44FF; --surface: #3A52FF; --ink: #FFFFFF; --ink-2: #D3D9FF; --line: rgba(255, 255, 255, .26); --signal: #C8F03C; }
+
+/* Effects never hide anything while editing. */
+.editor-styles-wrapper :is(.ferro-reveal-lines, .is-style-ferro-lines, .is-style-ferro-chars, .ferro-intro) { visibility: visible !important; }
+.editor-styles-wrapper .is-style-ferro-develop { opacity: 1; }
+.editor-styles-wrapper .is-style-ferro-reveal { clip-path: none !important; }

@@ -96,9 +96,9 @@ function ferro_seed_demo() {
 		list( $slug, $title, $sector, $lead, $client, $year, $role, $result, $accent, $terms ) = $p;
 		$cover   = ferro_demo_image( "work/$slug.jpg" );
 		$screens = ferro_demo_image( "work/$slug-screens.jpg" );
-		$content = '<!-- wp:paragraph {"className":"ferro-project__lead"} --><p class="ferro-project__lead">' . esc_html( $lead ) . '</p><!-- /wp:paragraph -->'
+		$content = '<!-- wp:paragraph {"className":"ferro-project__lead"} --><p class="ferro-project__lead">Задача — ' . esc_html( mb_strtolower( $sector ) ) . ' без компромиссов: сайт, который выглядит как презентация, а правится как обычный WordPress. Итог — ' . esc_html( $result ) . '.</p><!-- /wp:paragraph -->'
 			. "\n\n" . '<!-- wp:paragraph --><p>Мы начали с одного вопроса: как должен ощущаться ' . esc_html( $title ) . ' в руке? Ответ стал концептом, концепт — дизайн-системой, а система — блочной темой, которую команда клиента редактирует без нас.</p><!-- /wp:paragraph -->'
-			. "\n\n" . '<!-- wp:image {"id":' . $screens . ',"sizeSlug":"full","align":"wide","className":"is-style-ferro-liquid"} --><figure class="wp-block-image alignwide size-full is-style-ferro-liquid"><img src="' . esc_url( wp_get_attachment_url( $screens ) ) . '" alt="' . esc_attr( $title ) . ' — экраны" class="wp-image-' . $screens . '"/></figure><!-- /wp:image -->'
+			. "\n\n" . '<!-- wp:image {"id":' . $screens . ',"sizeSlug":"full","align":"wide","className":"is-style-ferro-reveal"} --><figure class="wp-block-image alignwide size-full is-style-ferro-reveal"><img src="' . esc_url( wp_get_attachment_url( $screens ) ) . '" alt="' . esc_attr( $title ) . ' — экраны" class="wp-image-' . $screens . '"/></figure><!-- /wp:image -->'
 			. "\n\n" . '<!-- wp:quote --><blockquote class="wp-block-quote"><!-- wp:paragraph --><p>Это первый сайт, который мы правим сами — и он всё ещё выглядит как на презентации.</p><!-- /wp:paragraph --><cite>' . esc_html( $client ) . '</cite></blockquote><!-- /wp:quote -->'
 			. "\n\n" . '<!-- wp:paragraph --><p>Сайт собран на WordPress: свои Gutenberg-блоки, theme.json, анимации на GSAP и шейдеры, которые засыпают вне экрана. Lighthouse — 96 на десктопе.</p><!-- /wp:paragraph -->';
 		$id = ferro_demo_upsert( array(
@@ -209,6 +209,11 @@ function ferro_seed_demo() {
 			$product->set_downloadable( true );
 			$product->set_menu_order( $i );
 			$product->set_category_ids( array( $cats[ $cat ] ) );
+			// One shared tag so «Из той же Литейной» always has neighbours to show.
+			$tag = term_exists( 'ferro', 'product_tag' ) ?: wp_insert_term( 'FERRO', 'product_tag', array( 'slug' => 'ferro' ) );
+			if ( ! is_wp_error( $tag ) ) {
+				$product->set_tag_ids( array( (int) $tag['term_id'] ) );
+			}
 			$product->set_image_id( ferro_demo_image( 'foundry/' . $images[ $slug ] . '.jpg' ) );
 			$product->set_status( 'publish' );
 			$product->save();

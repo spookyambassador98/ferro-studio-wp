@@ -70,8 +70,9 @@
 
 		// Brand curves — the same names as the CSS tokens.
 		CustomEase.create( 'ferro.out', '0.16, 1, 0.3, 1' );
-		CustomEase.create( 'ferro.cut', '0.76, 0, 0.24, 1' );
+		CustomEase.create( 'ferro.inout', '0.76, 0, 0.24, 1' );
 		CustomEase.create( 'ferro.snap', '0.65, 0.05, 0, 1' );
+		CustomEase.create( 'ferro.spring', '0.34, 1.56, 0.64, 1' );
 		gsap.defaults( { ease: 'ferro.out', duration: 1 } );
 
 		if ( Ferro.reduced ) {
