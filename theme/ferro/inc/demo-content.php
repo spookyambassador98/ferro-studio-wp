@@ -48,9 +48,17 @@ function ferro_demo_image( $rel ) {
  * Create or update a post matched by slug.
  */
 function ferro_demo_upsert( $args ) {
-	$found = get_page_by_path( $args['post_name'], OBJECT, $args['post_type'] );
+	// Not get_page_by_path(): it also matches attachments, so a cover image
+	// named like the project would be turned into the project post.
+	$found = get_posts( array(
+		'post_type'   => $args['post_type'],
+		'name'        => $args['post_name'],
+		'post_status' => 'any',
+		'numberposts' => 1,
+		'fields'      => 'ids',
+	) );
 	if ( $found ) {
-		$args['ID'] = $found->ID;
+		$args['ID'] = $found[0];
 	}
 	$args['post_status'] = 'publish';
 	return wp_insert_post( wp_slash( $args ) );
