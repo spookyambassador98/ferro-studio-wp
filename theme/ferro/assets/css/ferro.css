@@ -38,6 +38,7 @@
 	:root:not([data-theme]) {
 		--f-bg: #ece9e2; --f-surface: #e1ddd3; --f-fg: #0e0e0f; --f-muted: #5c5953;
 		--f-rule: rgb(14 14 15 / 0.16); --f-magnet: #ec4512; --f-glass: rgb(236 233 226 / 0.7);
+		color-scheme: light;
 	}
 }
 :root {
@@ -50,7 +51,10 @@
 	--display: var(--wp--preset--font-family--display);
 	--serif: var(--wp--preset--font-family--serif);
 	--mono: var(--wp--preset--font-family--mono);
+	--sans: var(--wp--preset--font-family--sans);
 	--accent: var(--f-magnet);
+	--wd: 34%;      /* display width: Roboto Flex is variable 25–151% */
+	--wd-text: 82%; /* semi-condensed for long display paragraphs */
 }
 
 /* 02 — Base --------------------------------------------------------------- */
@@ -67,11 +71,15 @@ body {
 	-webkit-font-smoothing: antialiased;
 	transition: background-color .6s var(--ease-out), color .6s var(--ease-out);
 }
+html.has-ambient body { background: transparent; }
+.ferro-ambient { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -1; pointer-events: none; display: block; }
 ::selection { background: var(--f-magnet); color: var(--f-on-magnet); }
 :focus-visible { outline: 2px solid var(--f-magnet); outline-offset: 4px; border-radius: 4px; }
 img { max-width: 100%; height: auto; }
-em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em; }
-h1 em, h2 em, h3 em { font-size: 1.08em; line-height: 0; }
+em { font-family: var(--serif); font-style: italic; font-weight: 500; letter-spacing: -0.01em; text-transform: none; }
+h1, h2, h3, h4, h5, h6 { font-stretch: var(--wd); font-optical-sizing: auto; }
+h1 em, h2 em, h3 em { font-size: 1.04em; line-height: 0; font-weight: 400; letter-spacing: -.035em; }
+strong, b { font-weight: 650; }
 a { transition: color .3s var(--ease-out); }
 p a:not(.wp-element-button), .ferro-link {
 	background: linear-gradient(currentColor 0 0) 0 100% / 100% 1px no-repeat;
@@ -106,7 +114,7 @@ main.ferro-main { margin: 0; }
 }
 .is-style-ferro-outline, .ferro-outline { color: transparent; -webkit-text-stroke: 1px var(--f-fg); }
 .ferro-giant {
-	font-family: var(--display); font-size: clamp(2.2rem, 12.5vw, 17rem) !important;
+	font-family: var(--display); font-stretch: var(--wd); font-size: clamp(2.2rem, 12.5vw, 17rem) !important;
 	line-height: .82; letter-spacing: -.065em; font-weight: 700; text-transform: uppercase; margin: 0;
 }
 .ferro-center { justify-content: center; }
@@ -140,10 +148,10 @@ html.js:not(.is-returning):not(.reduced-motion):not(.is-transit) .ferro-preloade
 }
 .ferro-preloader__word {
 	align-self: center; margin: 0; display: flex; justify-content: space-between;
-	font-family: var(--display); font-weight: 800; font-size: 21vw; line-height: .8; letter-spacing: -.06em;
+	font-family: var(--display); font-stretch: var(--wd); font-weight: 800; font-size: 21vw; line-height: .8; letter-spacing: -.06em;
 }
 .ferro-preloader__word .ferro-mask > span { transform: translateY(105%); }
-.ferro-preloader__num { font-size: clamp(2.5rem, 6vw, 5rem); font-family: var(--display); font-weight: 300; letter-spacing: -.04em; }
+.ferro-preloader__num { font-size: clamp(2.5rem, 6vw, 5rem); font-family: var(--display); font-stretch: var(--wd); font-weight: 300; letter-spacing: -.04em; }
 .ferro-preloader__bar { flex: 1; height: 1px; margin-left: 2rem; background: rgb(11 11 12 / .2); position: relative; }
 .ferro-preloader__bar i { position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
 
@@ -155,7 +163,7 @@ html.is-transit .ferro-curtain::before { content: ""; position: absolute; inset:
 .ferro-curtain.is-busy { pointer-events: all; }
 .ferro-curtain__label {
 	position: absolute; left: var(--g); right: var(--g); bottom: var(--g); margin: 0;
-	color: var(--f-bg); font-family: var(--display); font-weight: 700; text-transform: uppercase;
+	color: var(--f-bg); font-family: var(--display); font-stretch: var(--wd); font-weight: 700; text-transform: uppercase;
 	font-size: clamp(2.5rem, 9vw, 9rem); letter-spacing: -.05em; line-height: .9;
 }
 .ferro-curtain__label .ferro-mask > span { transform: translateY(110%); }
@@ -249,7 +257,13 @@ html.is-transit .ferro-curtain::before { content: ""; position: absolute; inset:
 
 .ferro-nav { position: relative; font-family: var(--mono); }
 .ferro-nav .wp-block-navigation__container { gap: 0; position: relative; }
-.ferro-nav .wp-block-navigation-item__content { padding: .7em 1.1em; position: relative; z-index: 1; display: block; }
+.ferro-nav .wp-block-navigation-item__content { padding: .62em 1.05em; position: relative; z-index: 1; display: block; }
+@media (min-width: 600px) {
+	.ferro-nav .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation__container {
+		border: 1px solid var(--f-rule); border-radius: 999px; padding: 4px;
+		background: var(--f-glass); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+	}
+}
 .ferro-nav .current-menu-item > a, .ferro-nav a[aria-current] { color: var(--f-magnet); }
 .ferro-goo { position: absolute; inset: 0; filter: url(#ferro-goo); pointer-events: none; z-index: 0; }
 .ferro-goo i { position: absolute; top: 50%; left: 0; height: 2.3em; margin-top: -1.15em; border-radius: 999px; background: var(--f-fg); opacity: 0; }
@@ -287,7 +301,7 @@ html.is-transit .ferro-curtain::before { content: ""; position: absolute; inset:
 .ferro-nav .is-menu-open .wp-block-navigation__responsive-container-content { padding-top: 5rem !important; align-items: flex-start !important; }
 .ferro-nav .is-menu-open .wp-block-navigation__container { gap: .2rem !important; align-items: flex-start !important; }
 .ferro-nav .is-menu-open .wp-block-navigation-item__content {
-	font-family: var(--display); font-size: clamp(2.6rem, 14vw, 5rem) !important; font-weight: 700;
+	font-family: var(--display); font-stretch: var(--wd); font-size: clamp(2.6rem, 14vw, 5rem) !important; font-weight: 700;
 	letter-spacing: -.05em; text-transform: uppercase; line-height: 1; padding: 0 !important;
 }
 .ferro-nav .is-menu-open .wp-block-navigation-item { overflow: hidden; }
@@ -310,7 +324,7 @@ html.is-transit .ferro-curtain::before { content: ""; position: absolute; inset:
 }
 
 /* 07 — Hero / ferrofluid stage ------------------------------------------- */
-.ferro-fluid { position: relative; overflow: hidden; isolation: isolate; padding: calc(var(--header-h) + 3rem) var(--g) var(--g); margin: 0 !important; }
+.ferro-fluid { position: relative; overflow: hidden; padding: calc(var(--header-h) + 3rem) var(--g) var(--g); margin: 0 !important; }
 .ferro-fluid.is-tall { min-height: 100svh; display: flex; flex-direction: column; }
 .ferro-fluid__canvas, .ferro-fluid__poster { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
 .ferro-fluid__canvas { opacity: 0; transition: opacity 1.2s var(--ease-out); }
@@ -332,32 +346,73 @@ html.is-transit .ferro-curtain::before { content: ""; position: absolute; inset:
 .ferro-fluid__scroll { animation: ferro-bob 2s var(--ease-liquid) infinite; }
 @keyframes ferro-bob { 50% { transform: translateY(4px); } }
 
-.ferro-hero__meta { gap: 1rem; color: #ece9e2; mix-blend-mode: difference; }
-.ferro-hero__meta .is-style-ferro-label { color: inherit; opacity: .75; }
-.ferro-hero__meta p { margin: 0; }
-.ferro-hero__title {
-	margin: auto 0 0 !important; font-size: clamp(3rem, min(11.5vw, 19svh), 15.5rem) !important; font-weight: 600;
-	line-height: .84; letter-spacing: -.06em; color: #ece9e2; mix-blend-mode: difference;
+/* Hero composition: status grid → title with a side note → foot */
+.ferro-hero .ferro-fluid__content { gap: 0; }
+.ferro-hero__meta {
+	display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--g);
+	border-top: 1px solid var(--f-rule); padding-top: .9rem;
 }
-.ferro-hero__title em { font-weight: 400; letter-spacing: -.035em; padding-right: .05em; }
-.ferro-hero__foot { gap: 1.5rem 3rem; }
+.ferro-meta { margin: 0 !important; }
+.ferro-meta p { margin: 0; }
+.ferro-meta .is-style-ferro-label { margin-bottom: .35rem; }
+/* Text that may sit over the black liquid inverts against it (both themes). */
+.ferro-hero__meta, .ferro-hero__side { color: #ece9e2; mix-blend-mode: difference; }
+.ferro-hero__meta .is-style-ferro-label { color: inherit; opacity: .6; }
+.ferro-hero__side .ferro-tags li { background: none; backdrop-filter: none; border-color: rgb(236 233 226 / .35); }
+.ferro-hero__side .ferro-tags li::before { background: currentColor; }
+.ferro-meta__v { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; line-height: 1.4; }
+.ferro-meta__v.is-live { display: inline-flex; align-items: center; gap: .55em; }
+.ferro-meta__v.is-live::before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; animation: ferro-ping 2s infinite; box-shadow: 0 0 0 0 rgb(61 220 132 / .5); }
+
+.ferro-hero__stage { position: relative; margin: auto 0 0 !important; padding-top: clamp(2rem, 6vh, 5rem); }
+.ferro-hero__title {
+	margin: 0 !important; font-size: clamp(3.4rem, min(9.6vw, 19svh), 13rem) !important; font-weight: 800;
+	line-height: .8; letter-spacing: -.01em; color: #ece9e2; mix-blend-mode: difference;
+}
+.ferro-hero__title em {
+	display: block; font-size: 1.02em; font-weight: 400; letter-spacing: -.045em; line-height: .92;
+	padding-right: .06em; margin-left: 4.2ch;
+}
+.ferro-hero__title .ferro-ch { will-change: transform; }
+.ferro-hero__side {
+	position: absolute; right: 0; top: clamp(2rem, 6vh, 5rem); width: min(26rem, 30vw); margin: 0 !important;
+	display: grid; gap: 1.1rem;
+}
+.ferro-hero__note {
+	margin: 0; font-family: var(--serif); font-style: italic; font-weight: 500;
+	font-size: clamp(1.3rem, 1.9vw, 2.1rem); line-height: 1.05; letter-spacing: -.02em;
+}
+.ferro-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.ferro-tags li {
+	font-family: var(--mono); font-size: .65rem; text-transform: uppercase; letter-spacing: .08em;
+	border: 1px solid var(--f-rule); border-radius: 999px; padding: .45em .9em; display: inline-flex; align-items: center; gap: .5em;
+	background: color-mix(in oklab, var(--f-bg) 55%, transparent); backdrop-filter: blur(6px);
+}
+.ferro-tags li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--f-magnet); }
+.ferro-hero__foot { gap: 1.25rem 3rem; margin-top: clamp(1.5rem, 4vh, 3rem) !important; align-items: flex-end; }
+.ferro-hero__lead { max-width: 38ch; margin: 0; color: var(--f-fg); font-size: .95rem; line-height: 1.5; }
+.ferro-hero .wp-block-buttons { margin: 0; }
+@media (max-width: 1100px) {
+	.ferro-hero__side { position: relative; top: 0; width: auto; max-width: 30rem; margin-top: 1.5rem !important; }
+}
 @media (max-width: 781px) {
-	.ferro-hero__title { font-size: clamp(2.6rem, 15.5vw, 6rem) !important; line-height: .88; }
-	.ferro-hero__title em { font-size: 1.16em; }
-	.ferro-hero__meta { gap: .2rem 1rem; }
+	.ferro-hero__meta { grid-template-columns: 1fr 1fr; row-gap: 1rem; }
+	.ferro-hero__title { font-size: clamp(3rem, 19vw, 7rem) !important; line-height: .82; }
+	.ferro-hero__title em { margin-left: 0; font-size: .92em; }
+	.ferro-fluid__hint span:first-child { display: none; }
+	.ferro-fluid__hint { justify-content: flex-end; }
+	.ferro-hero__note { font-size: 1.35rem; }
 	.ferro-hero .wp-block-buttons { width: 100%; }
 	.ferro-hero .wp-block-button { flex: 1 1 auto; }
 	.ferro-hero .wp-block-button__link { width: 100%; justify-content: center; }
 }
-.ferro-hero__lead { max-width: 34ch; margin: 0; color: var(--f-fg); }
-.ferro-hero .wp-block-buttons { margin: 0; }
 
 /* 08 — Manifesto ---------------------------------------------------------- */
 .ferro-manifesto { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); row-gap: 3rem; }
 .ferro-manifesto > .is-style-ferro-label { grid-column: 1 / span 3; margin: .6em 0 0; }
 .ferro-manifesto__text {
-	grid-column: 4 / -1; margin: 0; font-family: var(--display); font-weight: 400;
-	font-size: clamp(1.55rem, 3.5vw, 4.1rem); line-height: 1.12; letter-spacing: -.035em; text-indent: 3em;
+	grid-column: 4 / -1; margin: 0; font-family: var(--display); font-stretch: var(--wd-text); font-weight: 620;
+	font-size: clamp(1.6rem, 3.4vw, 4.2rem); line-height: 1.02; letter-spacing: -.03em; text-indent: 3em;
 }
 .ferro-manifesto__text em { color: var(--f-magnet); }
 .ferro-manifesto__aside { grid-column: 4 / -1; gap: var(--g); align-items: flex-start; }
@@ -393,7 +448,7 @@ html.is-transit .ferro-curtain::before { content: ""; position: absolute; inset:
 .ferro-panel--intro h2 em { color: var(--f-magnet); }
 .ferro-panel--intro > p:last-child { max-width: 30ch; color: var(--f-muted); }
 .ferro-panel__n {
-	margin: 0 0 auto; font-family: var(--display); font-weight: 800; font-size: clamp(6rem, 15vw, 16rem);
+	margin: 0 0 auto; font-family: var(--display); font-stretch: var(--wd); font-weight: 800; font-size: clamp(6rem, 15vw, 16rem);
 	line-height: .8; letter-spacing: -.08em; color: transparent; -webkit-text-stroke: 1px var(--f-fg);
 	transition: -webkit-text-stroke-color .5s;
 }
@@ -443,10 +498,64 @@ html.is-transit .ferro-curtain::before { content: ""; position: absolute; inset:
 .ferro-card__excerpt { padding: 0 clamp(1rem, 2vw, 2rem) clamp(1rem, 2vw, 2rem); margin: 0; color: var(--f-muted); font-size: .85rem; }
 .ferro-work .ferro-center { margin-top: clamp(3rem, 6vw, 6rem); }
 
+/* Index: rows with a floating preview (desktop) / inline thumb (touch) */
+.ferro-index { margin-top: clamp(5rem, 10vw, 10rem); }
+.ferro-index__head { margin-bottom: clamp(1.5rem, 3vw, 3rem); gap: 1rem; }
+.ferro-index__title { margin: 0; font-size: clamp(2.4rem, 6vw, 6.5rem) !important; }
+.ferro-index__title em { color: var(--f-magnet); }
+.ferro-index__list { list-style: none; padding: 0; margin: 0; counter-reset: idx; border-bottom: 1px solid var(--f-rule); }
+.ferro-index__list > li { margin: 0; counter-increment: idx; }
+.ferro-index__row {
+	position: relative; isolation: isolate; display: grid; align-items: baseline;
+	grid-template-columns: 3.5rem minmax(0, 1.6fr) minmax(0, 1fr) minmax(0, 1fr) 4rem; gap: 1rem var(--g);
+	padding: 1.15rem 0; border-top: 1px solid var(--f-rule); transition: color .5s var(--ease-out);
+}
+.ferro-index__row::before {
+	content: counter(idx, decimal-leading-zero); font-family: var(--mono); font-size: .7rem; color: var(--f-muted); letter-spacing: .06em;
+}
+.ferro-index__row::after {
+	content: ""; position: absolute; inset: 0 calc(var(--g) * -1); z-index: -1; background: var(--f-fg);
+	clip-path: inset(50% 0 50% 0); transition: clip-path .7s var(--ease-liquid);
+}
+.ferro-index__row > * { margin: 0 !important; }
+.ferro-index__img { display: none; }
+.ferro-index__name { font-size: clamp(1.6rem, 3.4vw, 3.6rem) !important; line-height: .9; transition: transform .7s var(--ease-out), font-stretch .7s var(--ease-out); }
+.ferro-index__name a::after { content: ""; position: absolute; inset: 0; }
+.ferro-index__client, .ferro-index__tags, .ferro-index__year { font-family: var(--mono); font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; }
+.ferro-index__client { color: var(--f-muted); }
+.ferro-index__year { text-align: right; }
+.ferro-index__tags a { pointer-events: none; }
+@media (hover: hover) {
+	.ferro-index__row:hover { color: var(--f-bg); }
+	.ferro-index__row:hover::after { clip-path: inset(0 0 0 0); }
+	.ferro-index__row:hover::before, .ferro-index__row:hover .ferro-index__client { color: var(--f-magnet); }
+	.ferro-index__row:hover .ferro-index__name { transform: translateX(1.2rem); font-stretch: 60%; }
+}
+.ferro-index__more { margin-top: 2.5rem; justify-content: flex-end; }
+@media (max-width: 781px) {
+	.ferro-index__row { grid-template-columns: 4.6rem 1fr auto; padding: .9rem 0; }
+	.ferro-index__row::before { display: none; }
+	.ferro-index__img { display: block; grid-row: span 2; margin: 0; }
+	.ferro-index__img img { width: 4.6rem; aspect-ratio: 1; object-fit: cover; border-radius: 8px; display: block; }
+	.ferro-index__name { font-size: 1.7rem !important; }
+	.ferro-index__tags { display: none; }
+	.ferro-index__client { grid-column: 2 / span 2; }
+	.ferro-index__year { grid-row: 1; grid-column: 3; }
+}
+.ferro-preview { display: none; }
+@media (hover: hover) and (pointer: fine) {
+	html.has-cursor .ferro-preview {
+		display: block; position: fixed; left: 0; top: 0; z-index: 40; pointer-events: none;
+		width: clamp(220px, 22vw, 380px); aspect-ratio: 4 / 3; visibility: hidden;
+	}
+}
+.ferro-preview__inner { position: absolute; inset: 0; overflow: hidden; border-radius: 14px; box-shadow: 0 30px 80px rgb(0 0 0 / .35); }
+.ferro-preview__inner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
 /* Marquee */
 .ferro-marquee {
 	overflow: hidden; padding: clamp(1.5rem, 3vw, 3rem) 0; margin: 0 !important; border-block: 1px solid var(--f-rule);
-	font-family: var(--display); font-weight: 700; text-transform: uppercase; letter-spacing: -.04em;
+	font-family: var(--display); font-stretch: var(--wd); font-weight: 700; text-transform: uppercase; letter-spacing: -.04em;
 	font-size: clamp(2.6rem, 8vw, 9rem); line-height: 1;
 }
 .ferro-marquee__track { display: flex; width: max-content; will-change: transform; }
@@ -462,7 +571,7 @@ html.js .ferro-marquee__row { animation: none; }
 .ferro-process { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--g); }
 .ferro-process__aside { grid-column: 1 / span 5; position: sticky; top: calc(var(--header-h) + 2rem); align-self: start; }
 .ferro-process__big {
-	font-family: var(--display); font-weight: 800; font-size: clamp(8rem, 22vw, 24rem); line-height: .8;
+	font-family: var(--display); font-stretch: var(--wd); font-weight: 800; font-size: clamp(8rem, 22vw, 24rem); line-height: .8;
 	letter-spacing: -.08em; margin: 2rem 0 1rem; color: var(--f-magnet); font-variant-numeric: tabular-nums;
 }
 .ferro-process__note { color: var(--f-muted); font-size: .85rem; }
@@ -484,7 +593,7 @@ html.js .ferro-step.is-active { opacity: 1; }
 @media (max-width: 960px) { .ferro-numbers__grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 .ferro-counter { padding: 2rem var(--g) 2rem 0; border-bottom: 1px solid var(--f-rule); }
 .ferro-counter__num {
-	margin: 0; font-family: var(--display); font-weight: 300; font-size: clamp(3.4rem, 8vw, 8.5rem);
+	margin: 0; font-family: var(--display); font-stretch: var(--wd); font-weight: 300; font-size: clamp(3.4rem, 8vw, 8.5rem);
 	line-height: .9; letter-spacing: -.07em; font-variant-numeric: tabular-nums; white-space: nowrap;
 }
 .ferro-counter__num sup { font-family: var(--mono); font-size: .9rem; letter-spacing: 0; color: var(--f-magnet); vertical-align: top; margin-left: .4em; top: .6em; position: relative; }
@@ -527,7 +636,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .ferro-footer__cols a:hover { color: var(--f-magnet); }
 .ferro-wordmark {
 	display: flex; justify-content: space-between; overflow: hidden; margin: clamp(3rem, 6vw, 6rem) calc(var(--g) * -1) 0 !important;
-	padding: 0 var(--g); font-family: var(--display); font-weight: 800; font-size: 23.4vw; line-height: .74; letter-spacing: -.07em;
+	padding: 0 var(--g); font-family: var(--display); font-stretch: var(--wd); font-weight: 800; font-size: 23.4vw; line-height: .74; letter-spacing: -.07em;
 	user-select: none;
 }
 .ferro-wordmark__ch { display: inline-block; will-change: transform; }
@@ -593,7 +702,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .ferro-project__content { padding: clamp(4rem, 9vw, 9rem) var(--g); }
 .ferro-project__content > * { margin-inline: auto; }
 .ferro-project__content > .alignwide { max-width: 1680px; margin-block: clamp(3rem, 7vw, 7rem); }
-.ferro-project__lead { font-family: var(--display); font-size: clamp(1.5rem, 3vw, 3rem); line-height: 1.1; letter-spacing: -.04em; max-width: 26ch !important; }
+.ferro-project__lead { font-family: var(--display); font-stretch: var(--wd); font-size: clamp(1.5rem, 3vw, 3rem); line-height: 1.1; letter-spacing: -.04em; max-width: 26ch !important; }
 .ferro-project__content .wp-block-quote { border: 0; padding: 0; max-width: 1100px !important; }
 .ferro-project__content .wp-block-quote p { font-size: clamp(2rem, 5vw, 5.4rem); line-height: 1; letter-spacing: -.02em; }
 .ferro-project__content .wp-block-quote p::before { content: "«"; color: var(--accent); }
@@ -603,7 +712,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .is-style-ferro-liquid img { display: block; width: 100%; }
 .ferro-next { padding: clamp(4rem, 8vw, 8rem) var(--g); border-top: 1px solid var(--f-rule); }
 .ferro-next__link a {
-	display: block; font-family: var(--display); font-weight: 700; text-transform: uppercase;
+	display: block; font-family: var(--display); font-stretch: var(--wd); font-weight: 700; text-transform: uppercase;
 	font-size: clamp(2.6rem, 11vw, 14rem); line-height: .85; letter-spacing: -.065em; margin-top: 1.5rem;
 }
 .ferro-next__link a:hover { color: var(--accent); }
@@ -611,7 +720,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .ferro-next__link a:hover .wp-block-post-navigation-link__arrow-next { transform: translateX(.2em) rotate(-45deg); }
 .ferro-next__prev { margin-top: 2rem; font-family: var(--mono); font-size: .8rem; text-transform: uppercase; color: var(--f-muted); }
 .ferro-next:has(.ferro-next__link a) .ferro-next__prev { display: none; }
-.ferro-next:not(:has(.ferro-next__link a)) .ferro-next__prev a { font-family: var(--display); font-size: clamp(2.6rem, 11vw, 14rem); line-height: .85; letter-spacing: -.065em; color: var(--f-fg); text-transform: uppercase; display: block; }
+.ferro-next:not(:has(.ferro-next__link a)) .ferro-next__prev a { font-family: var(--display); font-stretch: var(--wd); font-size: clamp(2.6rem, 11vw, 14rem); line-height: .85; letter-spacing: -.065em; color: var(--f-fg); text-transform: uppercase; display: block; }
 
 /* Studio */
 .ferro-studio-hero { padding: calc(var(--header-h) + clamp(3rem, 8vw, 8rem)) var(--g) clamp(4rem, 8vw, 8rem); }
@@ -634,7 +743,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .ferro-row::before { content: ""; position: absolute; inset: 0 calc(var(--g) * -1); background: var(--f-magnet); z-index: -1; transform: scaleY(0); transform-origin: bottom; transition: transform .6s var(--ease-liquid); }
 .ferro-row:hover { color: var(--f-on-magnet); padding-inline: 1rem; }
 .ferro-row:hover::before { transform: scaleY(1); }
-.ferro-row__a { font-family: var(--display); font-size: clamp(1.4rem, 3.2vw, 3.2rem); letter-spacing: -.045em; line-height: 1; }
+.ferro-row__a { font-family: var(--display); font-stretch: var(--wd); font-size: clamp(1.4rem, 3.2vw, 3.2rem); letter-spacing: -.045em; line-height: 1; }
 .ferro-row__b, .ferro-row__c { font-family: var(--mono); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
 .ferro-row__c { text-align: right; }
 .ferro-table .ferro-row:has(.ferro-row__c:first-child) { grid-template-columns: 6rem 1.4fr 1fr; }
@@ -649,7 +758,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .ferro-contact__aside { grid-column: 1 / span 5; align-self: start; position: sticky; top: calc(var(--header-h) + 2rem); }
 .ferro-contact__title { font-size: clamp(2.6rem, 5.2vw, 7rem) !important; line-height: .86; letter-spacing: -.06em; margin: 1.5rem 0 2.5rem; font-weight: 600; }
 .ferro-contact__title em { color: var(--f-magnet); }
-.ferro-contact__lines { font-family: var(--display); font-size: clamp(1.1rem, 1.8vw, 1.6rem); line-height: 1.5; letter-spacing: -.02em; }
+.ferro-contact__lines { font-family: var(--display); font-stretch: var(--wd); font-size: clamp(1.1rem, 1.8vw, 1.6rem); line-height: 1.5; letter-spacing: -.02em; }
 .ferro-contact > .ferro-form { grid-column: 7 / -1; }
 @media (max-width: 960px) {
 	.ferro-contact > * { grid-column: 1 / -1 !important; position: relative !important; top: 0 !important; }
@@ -659,7 +768,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .ferro-form__set { border: 0; padding: 0; margin: 0; min-width: 0; }
 .ferro-form__set legend {
 	display: flex; gap: 1rem; align-items: baseline; padding: 0; margin-bottom: 1.2rem;
-	font-family: var(--display); font-size: clamp(1.4rem, 2.4vw, 2.2rem); letter-spacing: -.04em;
+	font-family: var(--display); font-stretch: var(--wd); font-size: clamp(1.4rem, 2.4vw, 2.2rem); letter-spacing: -.04em;
 }
 .ferro-form__n { font-family: var(--mono); font-size: .75rem; color: var(--f-magnet); }
 .ferro-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
@@ -678,7 +787,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .ferro-field--wide { grid-column: 1 / -1; }
 .ferro-field span { font-family: var(--mono); font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--f-muted); }
 .ferro-field input, .ferro-field textarea {
-	font: inherit; font-family: var(--display); font-size: clamp(1.2rem, 2vw, 1.7rem); letter-spacing: -.03em;
+	font: inherit; font-family: var(--display); font-stretch: var(--wd); font-size: clamp(1.2rem, 2vw, 1.7rem); letter-spacing: -.03em;
 	background: transparent; color: var(--f-fg); border: 0; border-bottom: 1px solid var(--f-rule);
 	padding: .5rem 0; border-radius: 0; transition: border-color .4s; width: 100%; resize: vertical;
 }
@@ -690,7 +799,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .ferro-form__stamp {
 	position: absolute; left: 50%; top: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%;
 	display: grid; place-items: center; border: 3px solid var(--f-magnet); color: var(--f-magnet); pointer-events: none;
-	font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; letter-spacing: -.04em;
+	font-family: var(--display); font-stretch: var(--wd); font-weight: 800; text-transform: uppercase; font-size: 1.6rem; letter-spacing: -.04em;
 	transform: rotate(-14deg) scale(2); opacity: 0;
 }
 .ferro-form.is-sent .ferro-form__set { filter: url(#ferro-melt); }
@@ -700,7 +809,7 @@ html.js .ferro-flood.is-pinned .is-style-ferro-ghost .wp-block-button__link { co
 .ferro-404 .ferro-fluid { min-height: 100svh; justify-content: center; }
 .ferro-404 .ferro-giant { font-size: 38vw !important; color: #ece9e2; mix-blend-mode: difference; }
 .ferro-search .wp-block-search__inside-wrapper { border: 0; border-bottom: 1px solid var(--f-rule); max-width: 560px; }
-.ferro-search input { background: transparent; color: var(--f-fg); border: 0; font-family: var(--display); font-size: 1.4rem; }
+.ferro-search input { background: transparent; color: var(--f-fg); border: 0; font-family: var(--display); font-stretch: var(--wd); font-size: 1.4rem; }
 .ferro-list { list-style: none; padding: 0; }
 .ferro-list__row { border-top: 1px solid var(--f-rule); padding: 1.2rem 0; }
 .ferro-list__row h2 { font-size: clamp(1.4rem, 3vw, 2.8rem); margin: 0; }

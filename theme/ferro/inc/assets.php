@@ -33,10 +33,10 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_register_script( 'lenis', "$uri/vendor/lenis.min.js", array(), '1.3.30', $arg );
 
 	wp_register_script( 'ferro-core', "$uri/js/core.js", array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'gsap-customease', 'gsap-flip', 'lenis' ), $v, $arg );
-	foreach ( array( 'preloader', 'curtain', 'ferrofluid', 'scroll', 'interaction', 'ui' ) as $mod ) {
+	foreach ( array( 'preloader', 'curtain', 'ambient', 'ferrofluid', 'type', 'scroll', 'interaction', 'ui' ) as $mod ) {
 		wp_register_script( "ferro-$mod", "$uri/js/$mod.js", array( 'ferro-core' ), $v, $arg );
 	}
-	wp_enqueue_script( 'ferro-app', "$uri/js/app.js", array( 'ferro-preloader', 'ferro-curtain', 'ferro-ferrofluid', 'ferro-scroll', 'ferro-interaction', 'ferro-ui' ), $v, $arg );
+	wp_enqueue_script( 'ferro-app', "$uri/js/app.js", array( 'ferro-preloader', 'ferro-curtain', 'ferro-ambient', 'ferro-ferrofluid', 'ferro-type', 'ferro-scroll', 'ferro-interaction', 'ferro-ui' ), $v, $arg );
 
 	wp_add_inline_script( 'ferro-core', 'window.FERRO_CONFIG = ' . wp_json_encode( array(
 		'home'     => home_url( '/' ),
@@ -61,7 +61,7 @@ add_action( 'wp_enqueue_scripts', function () {
  * Preload the two display subsets used above the fold.
  */
 add_action( 'wp_head', function () {
-	foreach ( array( 'Unbounded-latin', 'Unbounded-cyrillic', 'JetBrainsMono-cyrillic' ) as $f ) {
+	foreach ( array( 'RobotoFlex-latin', 'RobotoFlex-cyrillic', 'JetBrainsMono-cyrillic' ) as $f ) {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 			esc_url( FERRO_URI . "/assets/fonts/$f.woff2" )

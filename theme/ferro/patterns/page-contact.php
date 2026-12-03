@@ -15,7 +15,7 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:heading {"level":1,"className":"ferro-contact__title is-style-ferro-reveal"} -->
-<h1 class="wp-block-heading ferro-contact__title is-style-ferro-reveal">Расскажите<br>о <em>задаче</em></h1>
+<h1 class="wp-block-heading ferro-contact__title is-style-ferro-reveal">Расскажите<br>о&nbsp;<em>задаче</em></h1>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"ferro-contact__lines"} -->

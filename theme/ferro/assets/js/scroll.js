@@ -23,26 +23,40 @@
 
 		/* Text reveals ------------------------------------------------------ */
 		$( '.is-style-ferro-reveal, .is-style-ferro-chars' ).forEach( ( el ) => {
-			const chars = el.classList.contains( 'is-style-ferro-chars' );
+			const liquid = el.matches( '.ferro-hero__title, .ferro-liquid-type' );
+			const chars = liquid || el.classList.contains( 'is-style-ferro-chars' );
 			const inHero = el.closest( '.ferro-hero, .ferro-page__head, .ferro-archive__head, .ferro-shop__head, .ferro-project__head, .ferro-studio-hero, .ferro-contact' );
 			SplitText.create( el, {
-				type: chars ? 'lines,chars' : 'lines',
-				mask: chars ? 'chars' : 'lines',
+				type: chars ? 'lines,words,chars' : 'lines',
+				mask: 'lines',
 				linesClass: 'ferro-line',
+				charsClass: 'ferro-ch',
 				autoSplit: true,
 				onSplit( self ) {
 					el.classList.add( 'is-split' );
-					const targets = chars ? self.chars : self.lines;
 					if ( Ferro.reduced ) return;
-					gsap.set( targets, { yPercent: chars ? 105 : 110 } );
-					const play = () => gsap.to( targets, { yPercent: 0, duration: chars ? 1.15 : 1.3, ease: 'expo.out', stagger: chars ? 0.035 : 0.09 } );
+					const done = () => liquid && Ferro.liquidType( el, self.chars );
+					let play;
+					if ( chars ) {
+						// Letters spring up out of the mask, each with a little twist.
+						gsap.set( self.chars, { yPercent: 115, rotate: ( i ) => ( i % 2 ? 9 : -6 ), transformOrigin: '0% 100%' } );
+						play = () => gsap.to( self.chars, {
+							yPercent: 0, rotate: 0, duration: 1.25, ease: 'expo.out',
+							stagger: { each: liquid ? 0.028 : 0.022, from: 'start' }, onComplete: done,
+						} );
+					} else {
+						// Lines rise with a skew that settles, like liquid finding its level.
+						gsap.set( self.lines, { yPercent: 112, skewY: 4, transformOrigin: '0% 0%' } );
+						play = () => gsap.to( self.lines, { yPercent: 0, skewY: 0, duration: 1.35, ease: 'expo.out', stagger: 0.1 } );
+					}
 					if ( inHero ) {
-						return Ferro.entered.then( () => gsap.delayedCall( 0.15, play ) );
+						return Ferro.entered.then( () => gsap.delayedCall( 0.1, play ) );
 					}
 					ScrollTrigger.create( { trigger: el, start: 'top 88%', once: true, onEnter: play } );
 				},
 			} );
 		} );
+
 
 		if ( Ferro.reduced ) return;
 
@@ -60,7 +74,7 @@
 			const content = hero.querySelector( '.ferro-fluid__content' );
 			const title = hero.querySelector( '.ferro-hero__title' );
 			gsap.timeline( { scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } } )
-				.to( content, { yPercent: 18, scale: 0.92, transformOrigin: '50% 100%', ease: 'none' }, 0 )
+				.to( content, { yPercent: 8, scale: 0.94, transformOrigin: '50% 100%', ease: 'none' }, 0 )
 				.to( content, { autoAlpha: 0.15, ease: 'power1.in' }, 0 );
 			Ferro.entered.then( () => gsap.delayedCall( 1.6, () => {
 				const lines = $( '.ferro-line', title );
@@ -72,9 +86,9 @@
 				} );
 			} ) );
 			// Meta + foot fade in after the title.
-			const bits = $( '.ferro-hero__meta > *, .ferro-hero__foot > *, .ferro-fluid__hint', hero );
+			const bits = $( '.ferro-hero__meta > *, .ferro-hero__side, .ferro-tags li, .ferro-hero__foot .wp-block-button, .ferro-hero__lead, .ferro-fluid__hint', hero );
 			gsap.set( bits, { autoAlpha: 0, y: 24 } );
-			Ferro.entered.then( () => gsap.to( bits, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.08, delay: 0.7 } ) );
+			Ferro.entered.then( () => gsap.to( bits, { autoAlpha: 1, y: 0, duration: 1.2, stagger: 0.05, delay: 0.55 } ) );
 		} );
 
 		/* Horizontal passage (desktop pin, mobile swipe) --------------------- */
@@ -112,14 +126,14 @@
 				const next = items[ i + 1 ];
 				if ( ! next ) return;
 				gsap.to( li.firstElementChild, {
-					scale: 0.88, yPercent: -4, rotateX: 6, filter: 'brightness(.45)', ease: 'none', transformPerspective: 1200,
+					scale: 0.9, yPercent: -4, rotateX: 6, filter: 'brightness(.62)', ease: 'none', transformPerspective: 1200,
 					scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 15%', scrub: true },
 				} );
 			} );
 		} );
 
 		/* Image reveals: clip from below + scale settle ---------------------- */
-		$( '.is-style-ferro-liquid, .ferro-grid .ferro-card__media, .ferro-product__media' ).forEach( ( fig ) => {
+		$( '.is-style-ferro-liquid, .ferro-grid .ferro-card__media, .ferro-product__media, .is-style-ferro-stack .ferro-card__media' ).forEach( ( fig ) => {
 			const img = fig.querySelector( 'img' );
 			gsap.timeline( { scrollTrigger: { trigger: fig, start: 'top 90%', once: true } } )
 				.fromTo( fig, { clipPath: 'inset(100% 0% 0% 0% round var(--r))' }, { clipPath: 'inset(0% 0% 0% 0% round var(--r))', duration: 1.4, ease: 'ferro.liquid' } )

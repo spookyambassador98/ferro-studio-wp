@@ -151,5 +151,41 @@
 				gsap.to( [ lead, tail ], { opacity: 0, duration: 0.35 } );
 			} );
 		} );
+		/* Index rows: a preview of the project floats after the cursor ------- */
+		const preview = document.querySelector( '.ferro-preview' );
+		const rows = $( '.ferro-index__row' );
+		if ( preview && rows.length ) {
+			const inner = preview.firstElementChild;
+			const imgs = rows.map( ( row ) => {
+				const src = row.querySelector( '.ferro-index__img img' );
+				const img = document.createElement( 'img' );
+				img.alt = '';
+				img.decoding = 'async';
+				if ( src ) img.src = src.currentSrc || src.src;
+				inner.appendChild( img );
+				return img;
+			} );
+			const px = gsap.quickTo( preview, 'x', { duration: 0.75, ease: 'power3.out' } );
+			const py = gsap.quickTo( preview, 'y', { duration: 0.75, ease: 'power3.out' } );
+			const rot = gsap.quickTo( preview, 'rotation', { duration: 0.9, ease: 'power3.out' } );
+			let lastX = 0, z = 1;
+			addEventListener( 'pointermove', ( e ) => {
+				px( e.clientX ); py( e.clientY );
+				rot( gsap.utils.clamp( -14, 14, ( e.clientX - lastX ) * 0.6 ) );
+				lastX = e.clientX;
+			}, { passive: true } );
+			gsap.set( preview, { xPercent: -50, yPercent: -50, scale: 0.4, autoAlpha: 0 } );
+			rows.forEach( ( row, i ) => {
+				row.addEventListener( 'pointerenter', () => {
+					gsap.to( preview, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'expo.out', overwrite: 'auto' } );
+					const img = imgs[ i ];
+					img.style.zIndex = ++z;
+					gsap.fromTo( img, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.25 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.8, ease: 'expo.out', overwrite: true } );
+				} );
+			} );
+			rows[ 0 ].closest( '.ferro-index__list' )?.addEventListener( 'pointerleave', () => {
+				gsap.to( preview, { scale: 0.4, autoAlpha: 0, duration: 0.5, ease: 'power3.in', overwrite: 'auto' } );
+			} );
+		}
 	} );
 } )( window.Ferro );

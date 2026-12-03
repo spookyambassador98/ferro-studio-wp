@@ -34,6 +34,9 @@ add_action( 'wp_body_open', function () {
 		<p class="ferro-curtain__label"><span class="ferro-mask"><span></span></span></p>
 	</div>
 
+	<canvas class="ferro-ambient" aria-hidden="true"></canvas>
+	<div class="ferro-preview" aria-hidden="true"><div class="ferro-preview__inner"></div></div>
+
 	<div class="ferro-cursor" aria-hidden="true"><span class="ferro-cursor__blob"></span><span class="ferro-cursor__label"></span></div>
 	<div class="ferro-grain" aria-hidden="true"></div>
 	<div class="ferro-progress" aria-hidden="true"><i></i></div>

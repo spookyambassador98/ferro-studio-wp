@@ -110,18 +110,15 @@ void main(){
 	float w = fwidth(F) * 1.2 + 1e-3;
 	float mask = smoothstep(1. - w, 1. + w, F);
 
-	// Stage: background with a soft contact shadow and the magnet's glow.
-	vec3 bg = uBg;
+	// Stage is transparent so the page's ambient smoke shows through:
+	// only the liquid, its contact shadow and the magnet glow are painted.
 	float shadow = smoothstep(.35, 1., F) * (1. - mask);
-	bg = mix(bg, bg * (uLight > .5 ? .78 : .55), shadow * .5);
 	float glow = exp(-dot(p - uMouse, p - uMouse) * 9.) * uPower;
-	bg += uMagnet * glow * (uLight > .5 ? .05 : .09);
-	// Vignette.
-	bg *= 1. - .18 * dot(uv - .5, uv - .5) * (1. - uLight * .6);
-
-	vec3 col = mix(bg, liquid, mask);
-	col += (hash(gl_FragCoord.xy + uTime) - .5) * .018; // dither
-	gl_FragColor = vec4(col, 1.);
+	vec3 glowCol = uMagnet * glow * (uLight > .5 ? .10 : .16);
+	float a = mask + (1. - mask) * clamp(shadow * (uLight > .5 ? .22 : .45) + glow * .12, 0., 1.);
+	vec3 col = liquid * mask + glowCol * (1. - mask);
+	col += (hash(gl_FragCoord.xy + uTime) - .5) * .018 * mask; // dither
+	gl_FragColor = vec4(col, a);
 }`;
 
 	function compile( gl, type, src ) {
@@ -137,7 +134,7 @@ void main(){
 
 	function Stage( section ) {
 		const canvas = section.querySelector( '.ferro-fluid__canvas' );
-		const gl = canvas.getContext( 'webgl', { antialias: false, alpha: false, powerPreference: 'high-performance', preserveDrawingBuffer: false } );
+		const gl = canvas.getContext( 'webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance', preserveDrawingBuffer: false } );
 		if ( ! gl ) return;
 		gl.getExtension( 'OES_standard_derivatives' );
 		const frag = '#extension GL_OES_standard_derivatives : enable\n' + FRAG;
