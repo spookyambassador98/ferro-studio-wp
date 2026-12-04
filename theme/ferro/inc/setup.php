@@ -103,17 +103,18 @@ add_action( 'wp_head', function () {
 	?>
 	<meta name="color-scheme" content="dark light">
 	<script>
-	(function (d, s) {
+	(function (d) {
 		var h = d.documentElement, t = null;
 		try { t = localStorage.getItem('ferro:theme'); } catch (e) {}
 		if (t !== 'dark') t = 'light'; // light is the designed default; dark is opt-in
 		h.dataset.theme = t;
 		h.classList.add('js');
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('reduced-motion'); return; }
-		try {
-			if (s.getItem('ferro:transit')) h.classList.add('is-transit');
-		} catch (e) {}
-	})(document, sessionStorage);
+		var seen = /ferro-seen/.test(window.name || '');
+		try { if (sessionStorage.getItem('ferro:transit')) h.classList.add('is-transit'); } catch (e) {}
+		if (seen) h.classList.add('is-returning');
+		else try { window.name = ((window.name || '') + ' ferro-seen').trim(); } catch (e) {}
+	})(document);
 	</script>
 	<?php
 }, 0 );

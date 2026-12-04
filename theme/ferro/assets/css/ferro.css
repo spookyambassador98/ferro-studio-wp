@@ -215,8 +215,10 @@ html[data-theme="dark"] .ferro-grain, html[data-world="ink"] .ferro-grain { opac
 
 /* Preloader — only with JS, first visit of the session. */
 .ferro-preloader { display: none; }
+@keyframes ferro-preloader-failsafe { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 .js:not(.reduced-motion):not(.is-returning):not(.is-transit) .ferro-preloader {
 	position: fixed; inset: 0; z-index: 400; display: grid; grid-template-rows: auto 1fr auto;
+	animation: ferro-preloader-failsafe .4s 7s forwards;
 	padding: 22px var(--gutter); background: #ECEDF0; color: #0E1219;
 }
 html[data-theme="dark"] .ferro-preloader { background: #0B0D12 !important; color: #E8E9ED !important; }

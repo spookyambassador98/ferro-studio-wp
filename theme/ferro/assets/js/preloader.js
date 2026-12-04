@@ -20,6 +20,7 @@
 		}
 		try { sessionStorage.setItem( 'ferro:seen', '1' ); } catch ( e ) {}
 
+		el.style.animation = 'none';
 		const { gsap } = window;
 		const num = el.querySelector( '.ferro-preloader__num' );
 		const bar = el.querySelector( '.ferro-preloader__bar i' );
