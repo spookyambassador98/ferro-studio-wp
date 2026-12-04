@@ -20,7 +20,7 @@
 	const Ferro = ( window.Ferro = {
 		config: window.FERRO_CONFIG || {},
 		reduced: html.classList.contains( 'reduced-motion' ) || matchMedia( '(prefers-reduced-motion: reduce)' ).matches,
-		touch: matchMedia( '(hover: none), (pointer: coarse)' ).matches,
+		touch: ! matchMedia( '(any-pointer: fine)' ).matches,
 		mobile: () => innerWidth < 782,
 		modules: [],
 		velocity: 0,

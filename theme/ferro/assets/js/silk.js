@@ -116,10 +116,9 @@ void main(){
 		let last = 0, flow = 0, vel = 0;
 		window.gsap.ticker.add( () => {
 			if ( ! on ) return;
-			// 30fps is plenty for something this slow, also on 120Hz screens,
-			// and it leaves the GPU to the scrolling page.
+			// ~60fps at most (also on 120Hz screens); phones get 30fps.
 			const now = performance.now();
-			if ( now - last < 31 ) return;
+			if ( now - last < ( Ferro.touch ? 31 : 15 ) ) return;
 			last = now;
 			for ( let i = 0; i < 4; i++ ) for ( let k = 0; k < 3; k++ ) cur[ i ][ k ] += ( tgt[ i ][ k ] - cur[ i ][ k ] ) * 0.045;
 			m.x += ( m.tx - m.x ) * 0.05;
@@ -129,7 +128,7 @@ void main(){
 			// Scroll speed makes the liquid surge forward and stretch.
 			const v = Math.max( -1, Math.min( 1, Ferro.velocity / 30 ) );
 			vel += ( v - vel ) * 0.08;
-			flow += Math.abs( vel ) * 0.012;
+			flow += Math.abs( vel ) * 0.008;
 			gl.uniform1f( u.uFlow, flow );
 			gl.uniform1f( u.uV, vel );
 			gl.uniform2f( u.uM, m.x, m.y );
