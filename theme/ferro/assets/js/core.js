@@ -74,6 +74,9 @@
 		CustomEase.create( 'ferro.snap', '0.65, 0.05, 0, 1' );
 		CustomEase.create( 'ferro.spring', '0.34, 1.56, 0.64, 1' );
 		gsap.defaults( { ease: 'ferro.out', duration: 1 } );
+		// Animations follow real time: on a busy page (a heavy first load, the
+		// Playground demo) GSAP would otherwise slow everything down to a crawl.
+		gsap.ticker.lagSmoothing( 0 );
 
 		if ( Ferro.reduced ) {
 			gsap.globalTimeline.timeScale( 100 ); // anything left animates instantly

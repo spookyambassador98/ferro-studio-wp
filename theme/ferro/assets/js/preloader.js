@@ -56,6 +56,8 @@
 		gsap.set( el, { clipPath: 'inset(0% 0% 0% 0%)' } );
 
 		const skip = () => tl.progress() < 0.9 && tl.seek( 'out' ).play();
+		// Hard limit: whatever happens, the page is shown within ~6 seconds.
+		setTimeout( () => tl.progress() < 0.6 && skip(), 6000 );
 		el.addEventListener( 'click', skip );
 		addEventListener( 'keydown', skip, { once: true } );
 	} );
