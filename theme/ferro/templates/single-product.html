@@ -9,9 +9,11 @@
 <!-- /wp:group -->
 
 <!-- wp:group {"className":"ferro-pdp__info","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-pdp__info"><!-- wp:woocommerce/breadcrumbs {"className":"is-style-ferro-label"} /-->
+<div class="wp-block-group ferro-pdp__info"><!-- wp:woocommerce/breadcrumbs /-->
 
-<!-- wp:post-title {"level":1,"className":"ferro-pdp__title is-style-ferro-reveal","__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
+<!-- wp:post-terms {"term":"product_cat","separator":" · ","className":"ferro-pdp__cat"} /-->
+
+<!-- wp:post-title {"level":1,"className":"ferro-pdp__title is-style-ferro-chars","__woocommerceNamespace":"woocommerce/product-query/product-title"} /-->
 
 <!-- wp:woocommerce/product-price {"className":"ferro-pdp__price"} /-->
 
@@ -21,23 +23,21 @@
 
 <!-- wp:group {"className":"ferro-pdp__perks","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-pdp__perks"><!-- wp:paragraph -->
-<p><span>↯</span> Мгновенная загрузка после оплаты</p>
+<p><b>01</b>Скачивание сразу после оплаты</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><span>∞</span> Обновления бесплатно, навсегда</p>
+<p><b>02</b>Обновления бесплатно, навсегда</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
-<p><span>₽</span> Оплата картой РФ, СБП или по счёту для юрлиц</p>
+<p><b>03</b>Карта РФ, СБП или счёт для юрлиц</p>
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
 <!-- wp:woocommerce/product-meta -->
 <div class="wp-block-woocommerce-product-meta"><!-- wp:group {"className":"ferro-pdp__meta","layout":{"type":"flex","flexWrap":"wrap"}} -->
-<div class="wp-block-group ferro-pdp__meta"><!-- wp:woocommerce/product-sku /-->
-
-<!-- wp:post-terms {"term":"product_cat","prefix":"Категория: "} /--></div>
+<div class="wp-block-group ferro-pdp__meta"><!-- wp:woocommerce/product-sku /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:woocommerce/product-meta --></div>
 <!-- /wp:group --></div>
@@ -45,24 +45,36 @@
 
 <!-- wp:woocommerce/product-details {"className":"ferro-pdp__details"} /-->
 
-<!-- wp:group {"className":"ferro-section ferro-related","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-section ferro-related"><!-- wp:heading {"level":2,"className":"is-style-ferro-reveal"} -->
-<h2 class="wp-block-heading is-style-ferro-reveal">Из той же <em>плавки</em></h2>
-<!-- /wp:heading -->
+<!-- wp:group {"tagName":"section","className":"ferro-section ferro-related","layout":{"type":"default"}} -->
+<section class="wp-block-group ferro-section ferro-related"><!-- wp:group {"className":"ferro-kicker","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-kicker"><!-- wp:paragraph -->
+<p>(Ещё)</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:woocommerce/product-collection {"queryId":11,"query":{"perPage":3,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[]},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"collection":"woocommerce/product-collection/related","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"ferro-products"} -->
+<!-- wp:paragraph -->
+<p>Из той же Литейной</p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group -->
+
+<!-- wp:woocommerce/product-collection {"queryId":14,"query":{"perPage":3,"pages":1,"offset":0,"postType":"product","order":"asc","orderBy":"title","search":"","exclude":[],"inherit":false,"taxQuery":{},"isProductCollectionBlock":true,"featured":false,"woocommerceOnSale":false,"woocommerceStockStatus":["instock","outofstock","onbackorder"],"woocommerceAttributes":[],"woocommerceHandPickedProducts":[]},"tagName":"div","displayLayout":{"type":"flex","columns":3,"shrinkColumns":true},"collection":"woocommerce/product-collection/related","hideControls":["inherit"],"queryContextIncludes":["collection"],"className":"ferro-products"} -->
 <div class="wp-block-woocommerce-product-collection ferro-products"><!-- wp:woocommerce/product-template -->
-<!-- wp:group {"className":"ferro-product","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-product"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","aspectRatio":"4/5","className":"ferro-product__media"} /-->
+<!-- wp:group {"className":"ferro-product ferro-tilt","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-product ferro-tilt"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"single","aspectRatio":"4/5","className":"ferro-product__media"} -->
+<!-- wp:woocommerce/product-sale-badge {"align":"right"} /-->
+<!-- /wp:woocommerce/product-image -->
 
-<!-- wp:group {"className":"ferro-product__body","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between","verticalAlignment":"top"}} -->
-<div class="wp-block-group ferro-product__body"><!-- wp:post-title {"level":3,"isLink":true,"className":"ferro-product__title","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+<!-- wp:group {"className":"ferro-product__body","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-product__body"><!-- wp:post-terms {"term":"product_cat","separator":" · ","className":"ferro-product__cat"} /-->
 
-<!-- wp:woocommerce/product-price {"className":"ferro-product__price"} /--></div>
+<!-- wp:post-title {"level":2,"isLink":true,"className":"ferro-product__title","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
+
+<!-- wp:woocommerce/product-price {"className":"ferro-product__price"} /-->
+
+<!-- wp:woocommerce/product-button {"className":"ferro-product__btn"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
 <!-- /wp:woocommerce/product-template --></div>
-<!-- /wp:woocommerce/product-collection --></div>
+<!-- /wp:woocommerce/product-collection --></section>
 <!-- /wp:group --></main>
 <!-- /wp:group -->
 

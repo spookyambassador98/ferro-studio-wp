@@ -18,7 +18,7 @@ add_action( 'after_setup_theme', function () {
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'woocommerce' );
 
-	add_editor_style( array( 'assets/css/ferro.css', 'assets/css/editor.css' ) );
+	add_editor_style( array( 'assets/css/ferro.css', 'assets/css/shop.css', 'assets/css/editor.css' ) );
 
 	add_image_size( 'ferro-cover', 1920, 1200, true );
 	add_image_size( 'ferro-card', 1200, 1500, true );
@@ -31,32 +31,31 @@ add_action( 'after_setup_theme', function () {
 add_action( 'init', function () {
 	$styles = array(
 		'core/heading'   => array(
-			'ferro-reveal'  => __( 'Reveal: lines rise', 'ferro' ),
-			'ferro-chars'   => __( 'Reveal: letters rise', 'ferro' ),
-			'ferro-outline' => __( 'Outline', 'ferro' ),
-			'ferro-drift'   => __( 'Drifts sideways on scroll', 'ferro' ),
+			'ferro-lines' => __( 'Появление: строки', 'ferro' ),
+			'ferro-chars' => __( 'Появление: буквы', 'ferro' ),
 		),
 		'core/paragraph' => array(
-			'ferro-fill'    => __( 'Develops word by word on scroll', 'ferro' ),
-			'ferro-label'   => __( 'Label (mono)', 'ferro' ),
+			'ferro-label'   => __( 'Метка (моно)', 'ferro' ),
+			'ferro-develop' => __( 'Проявляется по словам при скролле', 'ferro' ),
+			'ferro-shout'   => __( 'Слова влетают при скролле', 'ferro' ),
 		),
 		'core/image'     => array(
-			'ferro-liquid'  => __( 'Clip reveal on scroll', 'ferro' ),
-			'ferro-parallax' => __( 'Parallax', 'ferro' ),
+			'ferro-reveal'   => __( 'Раскрытие маской', 'ferro' ),
+			'ferro-parallax' => __( 'Параллакс', 'ferro' ),
 		),
 		'core/button'    => array(
-			'ferro-magnet'  => __( 'REC (signal, filled)', 'ferro' ),
-			'ferro-ghost'   => __( 'Ghost', 'ferro' ),
+			'ferro-signal' => __( 'Сигнал (кобальт)', 'ferro' ),
+			'ferro-ghost'  => __( 'Контур', 'ferro' ),
 		),
 		'core/group'     => array(
-			'ferro-rule'    => __( 'Hairline top rule', 'ferro' ),
-			'ferro-stagger' => __( 'Children reveal in stagger', 'ferro' ),
-		),
-		'core/post-template' => array(
-			'ferro-stack'   => __( 'Stacking cards (sticky)', 'ferro' ),
+			'world-paper'     => __( 'Мир: бумага', 'ferro' ),
+			'world-blueprint' => __( 'Мир: чертёж', 'ferro' ),
+			'world-ink'       => __( 'Мир: тушь (тёмный)', 'ferro' ),
+			'world-cobalt'    => __( 'Мир: кобальт', 'ferro' ),
+			'ferro-stagger'   => __( 'Дети появляются по очереди', 'ferro' ),
 		),
 		'core/separator' => array(
-			'ferro-draw'    => __( 'Draws on scroll', 'ferro' ),
+			'ferro-draw' => __( 'Рисуется при скролле', 'ferro' ),
 		),
 	);
 	foreach ( $styles as $block => $set ) {
@@ -98,27 +97,24 @@ remove_action( 'wp_head', 'rsd_link' );
 
 /**
  * Color scheme bootstrap — runs before first paint so there is no flash.
- * Also flags returning visitors (skip preloader), in-flight page
- * transitions (start with the curtain closed) and arrivals through the
- * frame → case-cover morph (view transition).
+ * Also flags in-flight page transitions (the new page starts under the closed curtain).
  */
 add_action( 'wp_head', function () {
 	?>
 	<meta name="color-scheme" content="dark light">
 	<script>
-	(function (d, s) {
+	(function (d) {
 		var h = d.documentElement, t = null;
 		try { t = localStorage.getItem('ferro:theme'); } catch (e) {}
-		if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+		if (t !== 'dark') t = 'light'; // light is the designed default; dark is opt-in
 		h.dataset.theme = t;
 		h.classList.add('js');
 		if (matchMedia('(prefers-reduced-motion: reduce)').matches) { h.classList.add('reduced-motion'); return; }
-		try {
-			if (s.getItem('ferro:seen')) h.classList.add('is-returning');
-			if (s.getItem('ferro:transit')) h.classList.add('is-transit');
-			if (s.getItem('ferro:morph')) { h.classList.add('is-morph'); s.removeItem('ferro:morph'); }
-		} catch (e) {}
-	})(document, sessionStorage);
+		var seen = /ferro-seen/.test(window.name || '');
+		try { if (sessionStorage.getItem('ferro:transit')) h.classList.add('is-transit'); } catch (e) {}
+		if (seen) h.classList.add('is-returning');
+		else try { window.name = ((window.name || '') + ' ferro-seen').trim(); } catch (e) {}
+	})(document);
 	</script>
 	<?php
 }, 0 );

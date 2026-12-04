@@ -11,7 +11,7 @@
 		const html = document.documentElement;
 
 		/* Theme toggle: the new theme floods out from the click point -------- */
-		const sync = () => $( '.ferro-toggle' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( html.dataset.theme === 'light' ) ) );
+		const sync = () => $( '.ferro-toggle' ).forEach( ( b ) => b.setAttribute( 'aria-pressed', String( html.dataset.theme === 'dark' ) ) );
 		sync();
 		$( '.ferro-toggle' ).forEach( ( btn ) => btn.addEventListener( 'click', ( e ) => {
 			const next = html.dataset.theme === 'light' ? 'dark' : 'light';

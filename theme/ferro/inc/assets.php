@@ -2,25 +2,24 @@
 /**
  * Styles and scripts. Every file is local to the theme — no CDN, no Google.
  *
- * Motion layer (assets/js) is plain, readable ES2020 split by responsibility:
- *   core.js        GSAP registration, Lenis smooth wheel scroll, ready-bus
- *   gl.js          tiny WebGL helper + the hero monitor and film-strip shaders
- *   preloader.js   film-leader countdown 3-2-1, counter 000→100, sheet lifts
- *   curtain.js     sheet page transitions, frame → case-cover view transition
- *   type.js        departure-board label scramble
- *   scroll.js      scenes: monitor, edit timeline, film strip, storyboard…
- *   timeline.js    the fixed bottom timeline: timecode, scene markers
- *   interaction.js viewfinder cursor, magnetic buttons, tilt, goo pills, preview
- *   ui.js          theme ink-drop toggle, clock, contact form send-off
+ * Motion layer (assets/js), plain ES2020 split by responsibility:
+ *   core.js        GSAP registration, Lenis smooth scroll on gsap.ticker, ready-bus
+ *   silk.js        WebGL "silk" backdrop that takes the colour of the current world
+ *   worlds.js      sections with is-style-world-* recolour the page while in view
+ *   preloader.js   counter 000→100 while a site assembles from layers, sheet lifts
+ *   curtain.js     page transitions: a sheet with a curved edge + next page name
+ *   reveal.js      lines / letters / words / masks / counters / drawn rules
+ *   stack.js       hero "site in section": exploded layers that assemble on scroll
+ *   build.js       the «Сборка» scene: brief → blueprint → design → code → launch
+ *   works.js       works index: floating cover preview that follows the cursor
+ *   interaction.js cursor, magnetic buttons, tilt + glare, header pill indicator
+ *   ui.js          theme toggle (ink drop), clock, brief form, mobile menu
  *
  * @package ferro
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/**
- * Register vendor + theme scripts.
- */
 add_action( 'wp_enqueue_scripts', function () {
 	$v   = FERRO_VERSION;
 	$uri = FERRO_URI . '/assets';
@@ -35,23 +34,22 @@ add_action( 'wp_enqueue_scripts', function () {
 	wp_register_script( 'lenis', "$uri/vendor/lenis.min.js", array(), '1.3.30', $arg );
 
 	wp_register_script( 'ferro-core', "$uri/js/core.js", array( 'gsap', 'gsap-scrolltrigger', 'gsap-splittext', 'gsap-customease', 'gsap-flip', 'lenis' ), $v, $arg );
-	foreach ( array( 'gl', 'preloader', 'curtain', 'type', 'scroll', 'timeline', 'interaction', 'ui' ) as $mod ) {
+	$mods = array( 'silk', 'worlds', 'preloader', 'curtain', 'reveal', 'stack', 'build', 'works', 'interaction', 'ui' );
+	foreach ( $mods as $mod ) {
 		wp_register_script( "ferro-$mod", "$uri/js/$mod.js", array( 'ferro-core' ), $v, $arg );
 	}
-	wp_enqueue_script( 'ferro-app', "$uri/js/app.js", array( 'ferro-gl', 'ferro-preloader', 'ferro-curtain', 'ferro-type', 'ferro-scroll', 'ferro-timeline', 'ferro-interaction', 'ferro-ui' ), $v, $arg );
+	wp_enqueue_script( 'ferro-app', "$uri/js/app.js", array_map( fn( $m ) => "ferro-$m", $mods ), $v, $arg );
 
 	wp_add_inline_script( 'ferro-core', 'window.FERRO_CONFIG = ' . wp_json_encode( array(
-		'home'     => home_url( '/' ),
-		'theme'    => FERRO_URI,
-		'isShop'   => function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() ),
-		'i18n'     => array(
-			'view'  => __( 'Смотреть', 'ferro' ),
-			'play'  => __( 'Открыть кейс', 'ferro' ),
-			'scene' => __( 'Сцена', 'ferro' ),
-			'drag'  => __( 'Тяни', 'ferro' ),
-			'open'  => __( 'Открыть', 'ferro' ),
-			'buy'   => __( 'В корзину', 'ferro' ),
-			'sent'  => __( 'Отправлено', 'ferro' ),
+		'home'   => home_url( '/' ),
+		'theme'  => FERRO_URI,
+		'isShop' => function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() ),
+		'i18n'   => array(
+			'view' => __( 'Открыть', 'ferro' ),
+			'case' => __( 'Кейс', 'ferro' ),
+			'drag' => __( 'Тяни', 'ferro' ),
+			'buy'  => __( 'В корзину', 'ferro' ),
+			'home' => __( 'Главная', 'ferro' ),
 		),
 	) ) . ';', 'before' );
 
@@ -62,10 +60,10 @@ add_action( 'wp_enqueue_scripts', function () {
 } );
 
 /**
- * Preload the two display subsets used above the fold.
+ * Preload the fonts used above the fold (Russian text first).
  */
 add_action( 'wp_head', function () {
-	foreach ( array( 'Unbounded-cyrillic', 'Onest-cyrillic', 'JetBrainsMono-latin' ) as $f ) {
+	foreach ( array( 'Geologica-cyrillic', 'Geologica-latin', 'Playfair-italic-cyrillic', 'PlexMono-400-cyrillic' ) as $f ) {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 			esc_url( FERRO_URI . "/assets/fonts/$f.woff2" )

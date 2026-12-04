@@ -14,7 +14,7 @@ $wrapper = get_block_wrapper_attributes( array(
 ) );
 $row = '';
 foreach ( $items as $i => $item ) {
-	$row .= '<span class="ferro-marquee__item">' . esc_html( $item ) . '</span><span class="ferro-marquee__sep" aria-hidden="true">✱</span>';
+	$row .= '<span class="ferro-marquee__item">' . esc_html( $item ) . '</span><span class="ferro-marquee__sep" aria-hidden="true"></span>';
 }
 ?>
 <div <?php echo $wrapper; // phpcs:ignore ?>>

@@ -1,11 +1,10 @@
 <?php
 /**
- * Global "chrome" printed right after <body>: film-leader preloader, page
- * curtain, the editing timeline, viewfinder cursor, grain and vignette, the
- * index preview and the SVG filter used by the gooey pills.
+ * Global "chrome" printed right after <body>: the silk backdrop canvas,
+ * preloader, page curtain, cursor, grain and the scroll progress hairline.
  *
  * None of it carries content, so it is aria-hidden; the preloader and the
- * curtain are hidden without JS or with prefers-reduced-motion (ferro.css).
+ * curtain are hidden without JS and with prefers-reduced-motion (ferro.css).
  *
  * @package ferro
  */
@@ -17,42 +16,31 @@ add_action( 'wp_body_open', function () {
 	?>
 	<a class="ferro-skip" href="#main"><?php esc_html_e( 'К содержанию', 'ferro' ); ?></a>
 
+	<div class="ferro-backdrop" aria-hidden="true"><canvas class="ferro-silk"></canvas></div>
+
 	<div class="ferro-preloader" aria-hidden="true">
-		<svg class="ferro-sheet" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0 H100 V100 Q50 100 0 100 Z"/></svg>
-		<div class="ferro-preloader__inner">
-			<p class="ferro-preloader__meta"><b>REC</b><span><?php esc_html_e( 'Плёнка 35 мм · FERRO', 'ferro' ); ?></span><span class="ferro-preloader__tc">00:00:00:00</span></p>
-			<div class="ferro-preloader__stage">
-				<div class="ferro-leader"><i class="ferro-leader__sweep"></i><i class="ferro-leader__ring"></i><span class="ferro-leader__n">3</span></div>
-				<p class="ferro-preloader__word">
-					<?php foreach ( mb_str_split( $word ) as $ch ) : ?><span class="ferro-mask"><span><?php echo esc_html( $ch ); ?></span></span><?php endforeach; ?>
-				</p>
-			</div>
-			<p class="ferro-preloader__count"><span class="ferro-preloader__num">000</span><span class="ferro-preloader__bar"><i></i></span><span><?php esc_html_e( 'Заряжаем плёнку', 'ferro' ); ?></span></p>
+		<div class="ferro-preloader__top">
+			<span><?php esc_html_e( '(00) Сборка', 'ferro' ); ?></span>
+			<span><?php esc_html_e( 'Веб-студия · Москва', 'ferro' ); ?></span>
+		</div>
+		<div class="ferro-preloader__kit">
+			<i></i><i></i><i></i><i></i>
+		</div>
+		<p class="ferro-preloader__word"><?php foreach ( mb_str_split( $word ) as $ch ) : ?><span class="ferro-mask"><span><?php echo esc_html( $ch ); ?></span></span><?php endforeach; ?><em class="ferro-mask"><span><?php esc_html_e( 'studio', 'ferro' ); ?></span></em></p>
+		<div class="ferro-preloader__bottom">
+			<span class="ferro-preloader__num">000</span>
+			<span class="ferro-preloader__bar"><i></i></span>
+			<span class="ferro-preloader__step"><?php esc_html_e( 'Собираем сайт', 'ferro' ); ?></span>
 		</div>
 	</div>
 
 	<div class="ferro-curtain" aria-hidden="true">
-		<svg class="ferro-sheet" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 H100 V100 Q50 100 0 100 Z"/></svg>
-		<div class="ferro-curtain__slate">
-			<p class="ferro-curtain__meta"><span class="ferro-curtain__clap"><i></i></span><span class="ferro-curtain__scene"><?php esc_html_e( 'Следующая сцена', 'ferro' ); ?></span></p>
-			<p class="ferro-curtain__label"><span class="ferro-mask"><span></span></span></p>
-		</div>
+		<svg class="ferro-curtain__sheet" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 100 L100 100 L100 100 Q50 100 0 100 Z"/></svg>
+		<p class="ferro-curtain__label"><span class="ferro-curtain__k"><?php esc_html_e( 'Дальше', 'ferro' ); ?></span><em class="ferro-mask"><span></span></em></p>
 	</div>
 
-	<div class="ferro-timeline" aria-hidden="true">
-		<span class="ferro-timeline__rec"><i></i>REC</span>
-		<span class="ferro-timeline__tc">00:00:00:00</span>
-		<div class="ferro-timeline__track"><i class="ferro-timeline__fill"></i><i class="ferro-timeline__head"></i></div>
-		<span class="ferro-timeline__scene">—</span>
-	</div>
-
-	<div class="ferro-preview" aria-hidden="true"><div class="ferro-preview__inner"></div></div>
-	<div class="ferro-cursor" aria-hidden="true"><span class="ferro-cursor__frame"></span><span class="ferro-cursor__dot"></span><span class="ferro-cursor__label"></span></div>
-	<div class="ferro-vignette" aria-hidden="true"></div>
+	<div class="ferro-progress" aria-hidden="true"><i></i></div>
+	<div class="ferro-cursor" aria-hidden="true"><span class="ferro-cursor__dot"></span><span class="ferro-cursor__label"></span></div>
 	<div class="ferro-grain" aria-hidden="true"></div>
-
-	<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-		<filter id="ferro-goo"><feGaussianBlur in="SourceGraphic" stdDeviation="5" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -9" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter>
-	</svg>
 	<?php
 }, 1 );

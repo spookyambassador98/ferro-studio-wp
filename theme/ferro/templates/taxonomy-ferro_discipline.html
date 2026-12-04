@@ -1,38 +1,38 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"ferro-header-wrap"} /-->
 
 <!-- wp:group {"tagName":"main","anchor":"main","className":"ferro-main ferro-archive","layout":{"type":"default"}} -->
-<main id="main" class="wp-block-group ferro-main ferro-archive"><!-- wp:group {"className":"ferro-archive__head","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-archive__head"><!-- wp:paragraph {"className":"is-style-ferro-label"} -->
-<p class="is-style-ferro-label">(Индекс) Проекты, которые мы отлили</p>
+<main id="main" class="wp-block-group ferro-main ferro-archive"><!-- wp:group {"tagName":"section","className":"ferro-pagehead","layout":{"type":"default"}} -->
+<section class="wp-block-group ferro-pagehead"><!-- wp:group {"className":"ferro-kicker","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-kicker"><!-- wp:paragraph -->
+<p>(Индекс) Работы</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":1,"className":"ferro-giant is-style-ferro-chars"} -->
-<h1 class="wp-block-heading ferro-giant is-style-ferro-chars">Работы</h1>
-<!-- /wp:heading -->
-
-<!-- wp:categories {"taxonomy":"ferro_discipline","showHierarchy":false,"showPostCounts":true,"showEmpty":false,"className":"ferro-filter"} /--></div>
+<!-- wp:paragraph -->
+<p>Дисциплина</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":4,"query":{"perPage":24,"pages":0,"offset":0,"postType":"ferro_project","order":"asc","orderBy":"menu_order","inherit":true},"className":"ferro-archive__query"} -->
-<div class="wp-block-query ferro-archive__query"><!-- wp:post-template {"className":"ferro-grid"} -->
-<!-- wp:group {"className":"ferro-card ferro-card--grid","layout":{"type":"default"}} -->
-<div class="wp-block-group ferro-card ferro-card--grid"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5","className":"ferro-card__media"} /-->
+<!-- wp:query-title {"type":"archive","showPrefix":false,"className":"ferro-pagehead__title is-style-ferro-chars","level":1} /-->
 
-<!-- wp:group {"className":"ferro-card__body","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
+<!-- wp:categories {"taxonomy":"ferro_discipline","showHierarchy":false,"showPostCounts":false,"showEmpty":false,"className":"ferro-filter"} /--></section>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":5,"query":{"perPage":24,"pages":0,"offset":0,"postType":"ferro_project","order":"asc","orderBy":"menu_order","inherit":true},"className":"ferro-cards"} -->
+<div class="wp-block-query ferro-cards"><!-- wp:post-template {"className":"ferro-grid"} -->
+<!-- wp:group {"className":"ferro-card","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/11","className":"ferro-card__media"} /-->
+
+<!-- wp:group {"className":"ferro-card__body","layout":{"type":"default"}} -->
 <div class="wp-block-group ferro-card__body"><!-- wp:post-title {"level":2,"isLink":true,"className":"ferro-card__title"} /-->
 
-<!-- wp:post-terms {"term":"ferro_discipline","separator":" / ","className":"ferro-card__tags"} /--></div>
-<!-- /wp:group -->
+<!-- wp:post-terms {"term":"ferro_discipline","separator":" · ","className":"ferro-card__tags"} /-->
 
-<!-- wp:post-excerpt {"excerptLength":18,"className":"ferro-card__excerpt"} /--></div>
+<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"core/post-meta","args":{"key":"ferro_year"}}}},"className":"ferro-card__year"} -->
+<p class="ferro-card__year"></p>
+<!-- /wp:paragraph --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->
-<!-- /wp:post-template -->
-
-<!-- wp:query-no-results -->
-<!-- wp:paragraph -->
-<p>Здесь скоро появятся проекты.</p>
-<!-- /wp:paragraph -->
-<!-- /wp:query-no-results --></div>
+<!-- /wp:post-template --></div>
 <!-- /wp:query --></main>
 <!-- /wp:group -->
 

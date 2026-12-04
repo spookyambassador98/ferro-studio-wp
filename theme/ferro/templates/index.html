@@ -1,20 +1,34 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"ferro-header-wrap"} /-->
 
-<!-- wp:group {"tagName":"main","anchor":"main","className":"ferro-main ferro-page","layout":{"type":"constrained"}} -->
-<main id="main" class="wp-block-group ferro-main ferro-page"><!-- wp:group {"align":"wide","className":"ferro-page__head","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide ferro-page__head"><!-- wp:query-title {"type":"archive","showPrefix":false,"className":"ferro-giant"} /--></div>
+<!-- wp:group {"tagName":"main","anchor":"main","className":"ferro-main ferro-page","layout":{"type":"default"}} -->
+<main id="main" class="wp-block-group ferro-main ferro-page"><!-- wp:group {"tagName":"section","className":"ferro-pagehead","layout":{"type":"default"}} -->
+<section class="wp-block-group ferro-pagehead"><!-- wp:group {"className":"ferro-kicker","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-kicker"><!-- wp:paragraph -->
+<p>(Журнал)</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Заметки студии</p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":2,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"align":"wide"} -->
-<div class="wp-block-query alignwide"><!-- wp:post-template {"className":"ferro-list"} -->
-<!-- wp:group {"className":"ferro-list__row","layout":{"type":"flex","flexWrap":"nowrap","justifyContent":"space-between"}} -->
-<div class="wp-block-group ferro-list__row"><!-- wp:post-title {"level":2,"isLink":true} /-->
+<!-- wp:heading {"level":1,"className":"ferro-pagehead__title is-style-ferro-chars"} -->
+<h1 class="wp-block-heading ferro-pagehead__title is-style-ferro-chars">Журнал</h1>
+<!-- /wp:heading --></section>
+<!-- /wp:group -->
 
-<!-- wp:post-date /--></div>
+<!-- wp:query {"queryId":9,"query":{"perPage":12,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true},"className":"ferro-posts"} -->
+<div class="wp-block-query ferro-posts"><!-- wp:post-template {"className":"ferro-posts__list"} -->
+<!-- wp:group {"className":"ferro-posts__row","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-posts__row"><!-- wp:post-date {"format":"d.m.Y","className":"ferro-posts__date"} /-->
+
+<!-- wp:post-title {"level":2,"isLink":true,"className":"ferro-posts__title"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":24,"className":"ferro-posts__excerpt"} /--></div>
 <!-- /wp:group -->
 <!-- /wp:post-template -->
 
-<!-- wp:query-pagination -->
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"space-between"}} -->
 <!-- wp:query-pagination-previous /-->
 
 <!-- wp:query-pagination-numbers /-->
@@ -24,7 +38,7 @@
 
 <!-- wp:query-no-results -->
 <!-- wp:paragraph -->
-<p>Пока пусто.</p>
+<p>Ничего не нашлось. Попробуйте другое слово.</p>
 <!-- /wp:paragraph -->
 <!-- /wp:query-no-results --></div>
 <!-- /wp:query --></main>

@@ -20,7 +20,7 @@
 	const Ferro = ( window.Ferro = {
 		config: window.FERRO_CONFIG || {},
 		reduced: html.classList.contains( 'reduced-motion' ) || matchMedia( '(prefers-reduced-motion: reduce)' ).matches,
-		touch: matchMedia( '(hover: none), (pointer: coarse)' ).matches,
+		touch: ! matchMedia( '(any-pointer: fine)' ).matches,
 		mobile: () => innerWidth < 782,
 		modules: [],
 		velocity: 0,
@@ -70,9 +70,13 @@
 
 		// Brand curves — the same names as the CSS tokens.
 		CustomEase.create( 'ferro.out', '0.16, 1, 0.3, 1' );
-		CustomEase.create( 'ferro.cut', '0.76, 0, 0.24, 1' );
+		CustomEase.create( 'ferro.inout', '0.76, 0, 0.24, 1' );
 		CustomEase.create( 'ferro.snap', '0.65, 0.05, 0, 1' );
+		CustomEase.create( 'ferro.spring', '0.34, 1.56, 0.64, 1' );
 		gsap.defaults( { ease: 'ferro.out', duration: 1 } );
+		// Animations follow real time: on a busy page (a heavy first load, the
+		// Playground demo) GSAP would otherwise slow everything down to a crawl.
+		gsap.ticker.lagSmoothing( 0 );
 
 		if ( Ferro.reduced ) {
 			gsap.globalTimeline.timeScale( 100 ); // anything left animates instantly

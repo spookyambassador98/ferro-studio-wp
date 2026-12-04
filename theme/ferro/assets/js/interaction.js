@@ -1,20 +1,43 @@
 /**
- * Interaction layer: viewfinder cursor with labels, magnetic buttons, 3D
- * tilt + glow on cards, the gooey navigation pill and the index preview.
+ * Interaction layer: a physical cursor (difference blend, squash & stretch
+ * with speed, grows over links, contextual labels), magnetic buttons, the
+ * sliding pill under the header navigation, and tilt + glare on cards.
  * Pointer-only effects are skipped on touch devices.
  */
 ( function ( Ferro ) {
 	'use strict';
 
-	Ferro.module( 'interaction', function () {
+	Ferro.module( 'interaction', () => {
 		const { gsap } = window;
 		const $ = ( s, c = document ) => Array.from( c.querySelectorAll( s ) );
-		const html = document.documentElement;
 		const i18n = Ferro.config.i18n || {};
 
-		/* Card glow follows the pointer (works everywhere, cheap) ----------- */
+		/* Header pill: slides to the hovered item, rests on the current one */
+		$( '.ferro-nav .wp-block-navigation__container' ).forEach( ( list ) => {
+			const pill = document.createElement( 'span' );
+			pill.className = 'ferro-nav__pill';
+			pill.setAttribute( 'aria-hidden', 'true' );
+			list.prepend( pill );
+			const items = $( ':scope > .wp-block-navigation-item', list );
+			const here = items.find( ( li ) => {
+				const a = li.querySelector( 'a' );
+				return a && a.pathname !== '/' && location.pathname.startsWith( a.pathname );
+			} );
+			const moveTo = ( li, instant ) => {
+				items.forEach( ( x ) => x.classList.toggle( 'is-hot', x === li ) );
+				if ( ! li ) return gsap.to( pill, { opacity: 0, duration: 0.3 } );
+				const r = li.getBoundingClientRect(), p = list.getBoundingClientRect();
+				gsap.to( pill, { x: r.left - p.left, width: r.width, opacity: 1, duration: instant ? 0 : 0.55, ease: 'ferro.spring' } );
+			};
+			items.forEach( ( li ) => li.addEventListener( 'pointerenter', () => moveTo( li ) ) );
+			list.addEventListener( 'pointerleave', () => moveTo( here ) );
+			Ferro.entered.then( () => moveTo( here, true ) );
+			addEventListener( 'resize', () => moveTo( here, true ) );
+		} );
+
+		/* Card glare follows the pointer (cheap, everywhere) */
 		document.addEventListener( 'pointermove', ( e ) => {
-			const card = e.target.closest?.( '.ferro-card, .ferro-product__media' );
+			const card = e.target.closest?.( '.ferro-tilt' );
 			if ( ! card ) return;
 			const r = card.getBoundingClientRect();
 			card.style.setProperty( '--mx', `${ e.clientX - r.left }px` );
@@ -23,148 +46,67 @@
 
 		if ( Ferro.touch || Ferro.reduced ) return;
 
-		/* Cursor: a viewfinder. The dot follows tightly, the focus frame lags
-		   and locks onto links; frames and products show a REC label. ------ */
+		/* Cursor ------------------------------------------------------- */
 		const cursor = document.querySelector( '.ferro-cursor' );
 		if ( cursor ) {
-			html.classList.add( 'has-cursor' );
 			const dot = cursor.querySelector( '.ferro-cursor__dot' );
-			const frame = cursor.querySelector( '.ferro-cursor__frame' );
 			const label = cursor.querySelector( '.ferro-cursor__label' );
 			const tgt = { x: innerWidth / 2, y: innerHeight / 2 };
-			const d = { ...tgt }, f = { ...tgt };
+			const c = { ...tgt };
 			let vx = 0, vy = 0;
 			addEventListener( 'pointermove', ( e ) => { tgt.x = e.clientX; tgt.y = e.clientY; }, { passive: true } );
-			addEventListener( 'pointerdown', () => cursor.classList.add( 'is-down' ) );
-			addEventListener( 'pointerup', () => cursor.classList.remove( 'is-down' ) );
 			document.addEventListener( 'pointerleave', () => gsap.to( cursor, { autoAlpha: 0, duration: 0.3 } ) );
 			document.addEventListener( 'pointerenter', () => gsap.to( cursor, { autoAlpha: 1, duration: 0.3 } ) );
-
 			gsap.ticker.add( () => {
-				const dx = tgt.x - d.x, dy = tgt.y - d.y;
-				d.x += dx * 0.45; d.y += dy * 0.45;
-				f.x += ( tgt.x - f.x ) * 0.16; f.y += ( tgt.y - f.y ) * 0.16;
-				vx += ( dx - vx ) * 0.25; vy += ( dy - vy ) * 0.25;
-				const speed = Math.min( Math.hypot( vx, vy ) / 40, 0.8 );
-				const angle = Math.atan2( vy, vx ) * 180 / Math.PI;
-				dot.style.transform = `translate3d(${ d.x }px, ${ d.y }px, 0) rotate(${ angle }deg) scale(${ 1 + speed }, ${ 1 - speed * 0.5 })`;
-				frame.style.transform = `translate3d(${ f.x }px, ${ f.y }px, 0)`;
-				label.style.transform = `translate3d(${ f.x }px, ${ f.y }px, 0) translate(-50%, -50%)`;
+				const dx = tgt.x - c.x, dy = tgt.y - c.y;
+				if ( Math.abs( dx ) + Math.abs( dy ) < 0.1 && Math.abs( vx ) + Math.abs( vy ) < 0.1 ) return;
+				c.x += dx * 0.22; c.y += dy * 0.22;
+				vx += ( dx - vx ) * 0.2; vy += ( dy - vy ) * 0.2;
+				const s = Math.min( Math.hypot( vx, vy ) / 70, 0.45 );
+				const a = Math.atan2( vy, vx ) * 57.2958;
+				cursor.style.transform = `translate3d(${ c.x }px, ${ c.y }px, 0)`;
+				dot.style.rotate = `${ a }deg`;
+				dot.style.scale = `${ 1 + s } ${ 1 - s * 0.6 }`;
 			} );
-
 			const labelFor = ( el ) => {
 				if ( el.dataset.cursor ) return el.dataset.cursor;
-				if ( el.closest( '.ferro-frame, .ferro-card__media, .ferro-card__title, .ferro-index__row' ) ) return i18n.play || i18n.view;
-				if ( el.closest( '.ferro-product__media, .ferro-product__title' ) ) return i18n.open;
+				if ( el.closest( '.ferro-index__row, .ferro-card' ) ) return i18n.case || i18n.view;
+				if ( el.closest( '.ferro-product__media' ) ) return i18n.view;
 				return '';
 			};
 			document.addEventListener( 'pointerover', ( e ) => {
-				const el = e.target.closest( 'a, button, [data-cursor], .ferro-chip, input[type=submit]' );
-				const hscroll = ! el && e.target.closest( '.ferro-hscroll' );
-				const text = el ? labelFor( el ) : hscroll && ! Ferro.mobile() ? i18n.drag || '' : '';
-				cursor.classList.toggle( 'is-hover', !! el && ! text );
+				const el = e.target.closest( 'a, button, [data-cursor], label, input[type=submit], summary' );
+				const shelf = ! el && e.target.closest( '.ferro-shelf' );
+				const text = el ? labelFor( el ) : shelf ? i18n.drag || '' : '';
+				cursor.classList.toggle( 'is-link', !! el && ! text );
 				cursor.classList.toggle( 'is-label', !! text );
 				if ( text ) label.textContent = text;
 			} );
 		}
 
-		/* Magnetic buttons ---------------------------------------------------- */
-		const magnets = $( '.wp-block-button__link, .ferro-toggle, .wc-block-mini-cart__button, .ferro-btn, .wp-block-navigation__responsive-container-open' );
-		magnets.forEach( ( el ) => {
-			el.dataset.magnetic = '';
+		/* Magnetic buttons -------------------------------------------- */
+		$( '.wp-block-button__link, .ferro-toggle, .wc-block-mini-cart__button, .ferro-btn' ).forEach( ( el ) => {
 			const xTo = gsap.quickTo( el, 'x', { duration: 0.6, ease: 'power3.out' } );
 			const yTo = gsap.quickTo( el, 'y', { duration: 0.6, ease: 'power3.out' } );
 			el.addEventListener( 'pointermove', ( e ) => {
 				const r = el.getBoundingClientRect();
-				xTo( ( e.clientX - r.left - r.width / 2 ) * 0.35 );
-				yTo( ( e.clientY - r.top - r.height / 2 ) * 0.45 );
+				xTo( ( e.clientX - r.left - r.width / 2 ) * 0.3 );
+				yTo( ( e.clientY - r.top - r.height / 2 ) * 0.4 );
 			} );
-			el.addEventListener( 'pointerleave', () => {
-				gsap.to( el, { x: 0, y: 0, duration: 1.1, ease: 'elastic.out(1, .35)', overwrite: true } );
-			} );
+			el.addEventListener( 'pointerleave', () => { xTo( 0 ); yTo( 0 ); } );
 		} );
 
-		/* 3D tilt -------------------------------------------------------------- */
-		$( '.ferro-product, .ferro-grid .ferro-card' ).forEach( ( card ) => {
-			const media = card.querySelector( '.ferro-product__media, .ferro-card__media' ) || card;
-			gsap.set( media, { transformPerspective: 900 } );
-			const rx = gsap.quickTo( media, 'rotationX', { duration: 0.8, ease: 'power3.out' } );
-			const ry = gsap.quickTo( media, 'rotationY', { duration: 0.8, ease: 'power3.out' } );
-			card.addEventListener( 'pointermove', ( e ) => {
-				const r = media.getBoundingClientRect();
-				ry( ( ( e.clientX - r.left ) / r.width - 0.5 ) * 9 );
-				rx( -( ( e.clientY - r.top ) / r.height - 0.5 ) * 9 );
+		/* Tilt -------------------------------------------------------- */
+		$( '.ferro-tilt' ).forEach( ( el ) => {
+			const rx = gsap.quickTo( el, 'rotationX', { duration: 0.8, ease: 'power3.out' } );
+			const ry = gsap.quickTo( el, 'rotationY', { duration: 0.8, ease: 'power3.out' } );
+			gsap.set( el, { transformPerspective: 900 } );
+			el.addEventListener( 'pointermove', ( e ) => {
+				const r = el.getBoundingClientRect();
+				ry( ( ( e.clientX - r.left ) / r.width - 0.5 ) * 10 );
+				rx( -( ( e.clientY - r.top ) / r.height - 0.5 ) * 10 );
 			} );
-			card.addEventListener( 'pointerleave', () => { rx( 0 ); ry( 0 ); } );
+			el.addEventListener( 'pointerleave', () => { rx( 0 ); ry( 0 ); } );
 		} );
-
-		/* Nav indicator: a pill slides under the hovered link ---------------- */
-		$( '.ferro-nav .wp-block-navigation__container' ).forEach( ( list ) => {
-			if ( list.closest( '.is-menu-open' ) ) return;
-			const nav = list.closest( '.ferro-nav' );
-			const pill = document.createElement( 'span' );
-			pill.className = 'ferro-pill';
-			pill.setAttribute( 'aria-hidden', 'true' );
-			pill.innerHTML = '<i></i><i></i>';
-			list.prepend( pill );
-			nav.classList.add( 'has-pill' );
-			const [ lead, trail ] = pill.children;
-			const items = $( ':scope > .wp-block-navigation-item', list );
-			let current = null;
-			items.forEach( ( item ) => {
-				item.addEventListener( 'pointerenter', () => {
-					const a = item.querySelector( 'a' );
-					const x = a.offsetLeft + item.offsetLeft - a.offsetLeft, w = a.offsetWidth;
-					const first = ! current;
-					current?.classList.remove( 'is-pill-hover' );
-					item.classList.add( 'is-pill-hover' );
-					current = item;
-					if ( first ) gsap.set( [ lead, trail ], { x, width: w } );
-					gsap.to( lead, { x, width: w, opacity: 1, duration: 0.45, ease: 'expo.out', overwrite: true } );
-					gsap.to( trail, { x: x + w * 0.2, width: w * 0.6, opacity: 1, duration: 0.9, ease: 'elastic.out(1, .55)', overwrite: true } );
-				} );
-			} );
-			list.addEventListener( 'pointerleave', () => {
-				current?.classList.remove( 'is-pill-hover' );
-				current = null;
-				gsap.to( [ lead, trail ], { opacity: 0, duration: 0.3 } );
-			} );
-		} );
-		/* Index rows: a preview of the project floats after the cursor ------- */
-		const preview = document.querySelector( '.ferro-preview' );
-		const rows = $( '.ferro-index__row' );
-		if ( preview && rows.length ) {
-			const inner = preview.firstElementChild;
-			const imgs = rows.map( ( row ) => {
-				const src = row.querySelector( '.ferro-index__img img' );
-				const img = document.createElement( 'img' );
-				img.alt = '';
-				img.decoding = 'async';
-				if ( src ) img.src = src.currentSrc || src.src;
-				inner.appendChild( img );
-				return img;
-			} );
-			const px = gsap.quickTo( preview, 'x', { duration: 0.75, ease: 'power3.out' } );
-			const py = gsap.quickTo( preview, 'y', { duration: 0.75, ease: 'power3.out' } );
-			const rot = gsap.quickTo( preview, 'rotation', { duration: 0.9, ease: 'power3.out' } );
-			let lastX = 0, z = 1;
-			addEventListener( 'pointermove', ( e ) => {
-				px( e.clientX ); py( e.clientY );
-				rot( gsap.utils.clamp( -14, 14, ( e.clientX - lastX ) * 0.6 ) );
-				lastX = e.clientX;
-			}, { passive: true } );
-			gsap.set( preview, { xPercent: -50, yPercent: -50, scale: 0.4, autoAlpha: 0 } );
-			rows.forEach( ( row, i ) => {
-				row.addEventListener( 'pointerenter', () => {
-					gsap.to( preview, { scale: 1, autoAlpha: 1, duration: 0.6, ease: 'expo.out', overwrite: 'auto' } );
-					const img = imgs[ i ];
-					img.style.zIndex = ++z;
-					gsap.fromTo( img, { clipPath: 'inset(100% 0% 0% 0%)', scale: 1.25 }, { clipPath: 'inset(0% 0% 0% 0%)', scale: 1, duration: 0.8, ease: 'expo.out', overwrite: true } );
-				} );
-			} );
-			rows[ 0 ].closest( '.ferro-index__list' )?.addEventListener( 'pointerleave', () => {
-				gsap.to( preview, { scale: 0.4, autoAlpha: 0, duration: 0.5, ease: 'power3.in', overwrite: 'auto' } );
-			} );
-		}
 	} );
 } )( window.Ferro );

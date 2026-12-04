@@ -1,15 +1,21 @@
 <!-- wp:template-part {"slug":"header","tagName":"header","className":"ferro-header-wrap"} /-->
 
-<!-- wp:group {"tagName":"main","anchor":"main","className":"ferro-main ferro-page","layout":{"type":"constrained"}} -->
-<main id="main" class="wp-block-group ferro-main ferro-page"><!-- wp:group {"align":"wide","className":"ferro-page__head","layout":{"type":"default"}} -->
-<div class="wp-block-group alignwide ferro-page__head"><!-- wp:post-date {"className":"is-style-ferro-label"} /-->
+<!-- wp:group {"tagName":"main","anchor":"main","className":"ferro-main ferro-page","layout":{"type":"default"}} -->
+<main id="main" class="wp-block-group ferro-main ferro-page"><!-- wp:group {"tagName":"section","className":"ferro-pagehead","layout":{"type":"default"}} -->
+<section class="wp-block-group ferro-pagehead"><!-- wp:group {"className":"ferro-kicker","layout":{"type":"default"}} -->
+<div class="wp-block-group ferro-kicker"><!-- wp:paragraph -->
+<p>(Журнал)</p>
+<!-- /wp:paragraph -->
 
-<!-- wp:post-title {"level":1,"className":"is-style-ferro-reveal"} /--></div>
+<!-- wp:post-date {"format":"d.m.Y"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:post-featured-image {"align":"wide","className":"is-style-ferro-liquid"} /-->
+<!-- wp:post-title {"level":1,"className":"ferro-pagehead__title is-style-ferro-chars"} /--></section>
+<!-- /wp:group -->
 
-<!-- wp:post-content {"layout":{"type":"constrained"}} /--></main>
+<!-- wp:post-featured-image {"align":"wide","className":"ferro-single__cover is-style-ferro-reveal"} /-->
+
+<!-- wp:post-content {"className":"ferro-prose","layout":{"type":"constrained"}} /--></main>
 <!-- /wp:group -->
 
 <!-- wp:template-part {"slug":"footer","tagName":"footer","className":"ferro-footer-wrap"} /-->
