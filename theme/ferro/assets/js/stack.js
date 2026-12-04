@@ -103,7 +103,7 @@
 				p.y += ( p.ty - p.y ) * 0.06;
 				const k = state.gap / gap; // fades out as the page assembles
 				rig.style.translate = `${ p.x * 18 * k }px ${ p.y * 12 * k }px`;
-				el.style.setProperty( '--ry', ( p.x * 10 * k ).toFixed( 2 ) + 'deg' );
+				rig.style.rotate = `y ${ ( p.x * 10 * k ).toFixed( 2 ) }deg`;
 				layers.forEach( ( l, i ) => {
 					l.style.translate = `0 ${ ( Math.sin( t * 1.1 + i * 0.9 ) * 7 * k ).toFixed( 2 ) }px`;
 				} );

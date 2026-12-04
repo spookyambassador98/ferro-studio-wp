@@ -93,7 +93,8 @@
 			once( el, () => gsap.to( el, { scaleX: 1, duration: 1.4, ease: 'ferro.inout' } ), 'top 94%' );
 		} );
 
-		/* Counters: odometer columns that roll with the scroll ---------- */
+		/* Counters: when a number comes into view its digits spin like a
+		   slot machine and land on the value, once; then it simply stays. */
 		document.querySelectorAll( '[data-count]' ).forEach( ( el ) => {
 			const to = parseFloat( el.dataset.count ) || 0;
 			const dec = parseInt( el.dataset.decimals || '0', 10 );
@@ -103,7 +104,6 @@
 			el.classList.add( 'ferro-odo' );
 			el.setAttribute( 'aria-label', str );
 			const strips = [];
-			const digits = [ ...str ].filter( ( c ) => /\d/.test( c ) ).length;
 			let k = 0;
 			[ ...str ].forEach( ( ch ) => {
 				if ( ! /\d/.test( ch ) ) {
@@ -115,7 +115,7 @@
 					return;
 				}
 				// The further right, the more turns: like a real mechanical counter.
-				const n = ( 1 + digits - k++ ) * 10 + Number( ch );
+				const n = ( ++k ) * 10 + Number( ch );
 				const col = document.createElement( 'span' );
 				col.className = 'ferro-odo__col';
 				col.setAttribute( 'aria-hidden', 'true' );
@@ -127,9 +127,16 @@
 				el.append( col );
 				strips.push( strip );
 			} );
-			gsap.fromTo( strips, { yPercent: 0 }, {
-				yPercent: ( i, t ) => ( -100 * t.dataset.n ) / ( +t.dataset.n + 1 ), ease: 'none',
-				scrollTrigger: { trigger: el, start: 'top 98%', end: 'top 35%', scrub: 0.9 },
+			ScrollTrigger.create( {
+				trigger: el, start: 'top bottom-=30', once: true,
+				onEnter: () => {
+					el.classList.add( 'is-rolling' );
+					gsap.to( strips, {
+						yPercent: ( i, t ) => ( -100 * t.dataset.n ) / ( +t.dataset.n + 1 ),
+						duration: ( i ) => 1.3 + i * 0.25, ease: 'expo.out',
+						onComplete: () => el.classList.remove( 'is-rolling' ),
+					} );
+				},
 			} );
 		} );
 
@@ -146,13 +153,25 @@
 		} );
 
 		/* Big headings lean with scroll speed -------------------------- */
-		if ( ! Ferro.reduced ) {
+		// Only headings on screen are touched, each through its own transform:
+		// a custom property on <html> would restyle the whole page every frame.
+		if ( ! Ferro.reduced && ! Ferro.touch ) {
+			const lean = new Map();
+			const io = new IntersectionObserver( ( list ) => list.forEach( ( en ) => {
+				if ( en.isIntersecting ) lean.set( en.target, gsap.quickSetter( en.target, 'skewY', 'deg' ) );
+				else if ( lean.has( en.target ) ) {
+					lean.get( en.target )( 0 );
+					lean.delete( en.target );
+				}
+			} ) );
+			document.querySelectorAll( '.ferro-h2, .ferro-index__title, .ferro-footer__title, .ferro-pagehead__title, .ferro-manifest__text' ).forEach( ( el ) => io.observe( el ) );
 			let sk = 0;
 			gsap.ticker.add( () => {
-				const t = Math.max( -5, Math.min( 5, -Ferro.velocity * 0.22 ) );
-				if ( Math.abs( t - sk ) < 0.005 ) return;
+				const t = Math.max( -4, Math.min( 4, -Ferro.velocity * 0.2 ) );
+				if ( Math.abs( t - sk ) < 0.01 && Math.abs( t ) < 0.01 ) return;
 				sk += ( t - sk ) * 0.14;
-				html.style.setProperty( '--vskew', sk.toFixed( 3 ) + 'deg' );
+				if ( Math.abs( sk ) < 0.01 ) sk = 0;
+				lean.forEach( ( set ) => set( sk ) );
 			} );
 		}
 

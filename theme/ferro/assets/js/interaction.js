@@ -59,6 +59,7 @@
 			document.addEventListener( 'pointerenter', () => gsap.to( cursor, { autoAlpha: 1, duration: 0.3 } ) );
 			gsap.ticker.add( () => {
 				const dx = tgt.x - c.x, dy = tgt.y - c.y;
+				if ( Math.abs( dx ) + Math.abs( dy ) < 0.1 && Math.abs( vx ) + Math.abs( vy ) < 0.1 ) return;
 				c.x += dx * 0.22; c.y += dy * 0.22;
 				vx += ( dx - vx ) * 0.2; vy += ( dy - vy ) * 0.2;
 				const s = Math.min( Math.hypot( vx, vy ) / 70, 0.45 );

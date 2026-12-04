@@ -205,15 +205,10 @@ p { text-wrap: pretty; }
 .ferro-silk.is-on { opacity: 1; }
 
 .ferro-grain {
-	position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .022;
+	position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .022;
 	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-	animation: ferro-grain 1.2s steps(6) infinite;
 }
 html[data-theme="dark"] .ferro-grain, html[data-world="ink"] .ferro-grain { opacity: .035; mix-blend-mode: screen; filter: invert(1); }
-@keyframes ferro-grain {
-	0% { transform: translate(0, 0); } 20% { transform: translate(-4%, 3%); } 40% { transform: translate(3%, -5%); }
-	60% { transform: translate(-6%, -2%); } 80% { transform: translate(5%, 6%); } 100% { transform: translate(0, 0); }
-}
 
 .ferro-progress { position: fixed; left: 0; right: 0; top: 0; height: 2px; z-index: 120; pointer-events: none; }
 .ferro-progress i { display: block; height: 100%; background: var(--signal); transform-origin: 0 50%; transform: scaleX(0); }
@@ -322,11 +317,11 @@ html[data-theme="dark"].is-transit .ferro-curtain { background: #1C2FC4; }
 .ferro-status { display: flex; align-items: center; gap: 8px; color: var(--ink-2); margin: 0; justify-self: start; }
 .ferro-status::before, .ferro-live::before {
 	content: ""; width: 7px; height: 7px; border-radius: 50%; flex: none;
-	background: var(--live); box-shadow: 0 0 0 0 color-mix(in oklab, var(--live) 60%, transparent);
-	animation: ferro-pulse 2.4s var(--ease-out) infinite;
+	background: var(--live); box-shadow: 0 0 0 3px color-mix(in oklab, var(--live) 28%, transparent);
+	animation: ferro-pulse 2.4s ease-in-out infinite;
 }
 .ferro-live { display: inline-flex; align-items: center; gap: 8px; }
-@keyframes ferro-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in oklab, var(--live) 70%, transparent); } 70%, 100% { box-shadow: 0 0 0 9px transparent; } }
+@keyframes ferro-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.7); } }
 
 /* Pill navigation. */
 .ferro-nav { font: 500 11px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
@@ -467,14 +462,14 @@ html[data-theme="dark"] .ferro-toggle__drop { transform: rotate(180deg); }
 /* «Site in section». Server state = assembled flat page; with JS it starts
    exploded (variables below) and stack.js scrubs it back together. */
 .ferro-stack {
-	--rx: 0deg; --rz: 0deg; --ry: 0deg; --gap: 0px; --tags: 0; --chrome: 0; --lift: 0px;
+	--rx: 0deg; --rz: 0deg; --gap: 0px; --tags: 0; --chrome: 0; --lift: 0px;
 	position: relative; width: 100%; aspect-ratio: 16 / 11; perspective: 2000px; perspective-origin: 50% 30%;
 }
 .js:not(.reduced-motion) .ferro-hero .ferro-stack { --rx: 54deg; --rz: -32deg; --gap: clamp(28px, 3.7vw, 60px); --tags: 1; --chrome: 1; --lift: 7%; }
 .ferro-stack__scene { position: absolute; inset: 0; transform-style: preserve-3d; transform: translateY(var(--lift)); }
 .ferro-stack__rig {
 	position: absolute; inset: 4% 3%; transform-style: preserve-3d;
-	transform: rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz));
+	transform: rotateX(var(--rx)) rotateZ(var(--rz));
 }
 .ferro-stack__layer {
 	position: absolute; inset: 0; border-radius: 14px; transform-style: preserve-3d;
@@ -808,19 +803,20 @@ html:not(.js) .ferro-build :is(.bs-brief, .bs-blue, .bs-code) { display: none; }
 .ferro-manifest__text em { color: var(--signal); letter-spacing: -.03em; text-transform: none; font-size: 1.1em; }
 .is-style-ferro-shout .ferro-w { will-change: transform; }
 
-/* Odometer (counters): digit strips roll inside 1em windows. */
+/* Odometer (counters): digit strips roll inside 1em windows; the soft
+   edges exist only while the digits spin, the landed number is crisp. */
 .ferro-odo { display: inline-flex; align-items: flex-start; }
-.ferro-odo__col {
-	display: inline-block; height: 1em; overflow: hidden; line-height: 1em;
-	-webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+.ferro-odo__col { display: inline-block; height: 1em; overflow: hidden; line-height: 1em; }
+.ferro-odo.is-rolling .ferro-odo__col {
+	-webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
 }
 .ferro-odo__strip { display: block; white-space: pre; line-height: 1em; text-align: center; will-change: transform; }
 .ferro-odo__sep { display: inline-block; line-height: 1em; }
 .ferro-counter__num { font-variant-numeric: tabular-nums; }
 .ferro-counter__num .ferro-odo { line-height: 1em; height: 1em; }
 
-/* Big headings lean with scroll speed (reveal.js sets --vskew). */
-.ferro-h2, .ferro-index__title, .ferro-footer__title, .ferro-pagehead__title, .ferro-manifest__text { transform: skewY(var(--vskew, 0deg)); transform-origin: 0 50%; }
+/* Big headings lean with scroll speed (reveal.js skews the ones on screen). */
+.ferro-h2, .ferro-index__title, .ferro-footer__title, .ferro-pagehead__title, .ferro-manifest__text { transform-origin: 0 50%; }
 .ferro-stats {
 	display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gutter); margin-top: clamp(70px, 12vh, 140px) !important;
 }

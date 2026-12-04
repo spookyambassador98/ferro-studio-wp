@@ -30,7 +30,7 @@ float noise(vec2 p){
 float fbm(vec2 p){
 	float v = 0., a = .5;
 	mat2 r = mat2(.8, .6, -.6, .8);
-	for (int i = 0; i < 4; i++) { v += a * noise(p); p = r * p * 2.03; a *= .5; }
+	for (int i = 0; i < 3; i++) { v += a * noise(p); p = r * p * 2.03; a *= .5; }
 	return v;
 }
 void main(){
@@ -84,8 +84,10 @@ void main(){
 		const u = {};
 		[ 'uRes', 'uT', 'uFlow', 'uV', 'uM', 'uMs', 'uA', 'uB', 'uC', 'uD' ].forEach( ( n ) => ( u[ n ] = gl.getUniformLocation( prog, n ) ) );
 
-		const scale = Ferro.touch ? 0.35 : 0.5;
+		// The liquid is soft, so a small buffer stretched by CSS looks the same
+		// and costs a fraction: at most ~560px wide (~300px on phones).
 		const resize = () => {
+			const scale = Math.min( Ferro.touch ? 0.35 : 0.42, ( Ferro.touch ? 300 : 560 ) / innerWidth );
 			canvas.width = Math.max( 2, Math.round( innerWidth * scale ) );
 			canvas.height = Math.max( 2, Math.round( innerHeight * scale ) );
 			gl.viewport( 0, 0, canvas.width, canvas.height );
@@ -111,11 +113,14 @@ void main(){
 		let on = true;
 		document.addEventListener( 'visibilitychange', () => ( on = ! document.hidden ) );
 		const t0 = performance.now();
-		let frame = 0, flow = 0, vel = 0;
+		let last = 0, flow = 0, vel = 0;
 		window.gsap.ticker.add( () => {
 			if ( ! on ) return;
-			// Touch / weak GPUs: 30fps is plenty for something this slow.
-			if ( Ferro.touch && frame++ % 2 ) return;
+			// 30fps is plenty for something this slow, also on 120Hz screens,
+			// and it leaves the GPU to the scrolling page.
+			const now = performance.now();
+			if ( now - last < 31 ) return;
+			last = now;
 			for ( let i = 0; i < 4; i++ ) for ( let k = 0; k < 3; k++ ) cur[ i ][ k ] += ( tgt[ i ][ k ] - cur[ i ][ k ] ) * 0.045;
 			m.x += ( m.tx - m.x ) * 0.05;
 			m.y += ( m.ty - m.y ) * 0.05;
